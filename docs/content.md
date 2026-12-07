@@ -48,7 +48,7 @@
 
 ```bash
 # 首次：把旧图导入 public/media/<id>/
-python scripts/build-media.py --source ../_ref/blog/picture
+python scripts/build-media.py --source path/to/legacy-picture
 
 # 日常：元数据或原图变更后
 python scripts/build-media.py

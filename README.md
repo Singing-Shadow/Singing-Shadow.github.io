@@ -165,7 +165,7 @@ python scripts/build-media.py
 首次把旧仓库的图片导入：
 
 ```bash
-python scripts/build-media.py --source ../_ref/blog/picture
+python scripts/build-media.py --source path/to/legacy-picture
 ```
 
 完整字段、命名规则与新增作品流程见 [docs/content.md](docs/content.md)。
