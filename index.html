@@ -1,24 +1,58 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>乐！！！</title>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta id="theme-color-meta" name="theme-color" content="#fafbfc" />
+    <meta
+      name="description"
+      content="Pising 是一座私人的插画收藏馆，收录 60 幅来自 Pixiv 的插画，按系列、作者与标签浏览。"
+    />
+    <meta name="author" content="Singing-Shadow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pising" />
+    <meta property="og:title" content="Pising · 私选插画收藏馆" />
+    <meta
+      property="og:description"
+      content="把喜欢的画，收进一座小小的美术馆。60 幅插画，10 个系列，35 位作者。"
+    />
+    <meta property="og:image" content="https://singing-shadow.github.io/og/og-cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pising · 私选插画收藏馆" />
+    <meta
+      name="twitter:description"
+      content="把喜欢的画，收进一座小小的美术馆。60 幅插画，10 个系列，35 位作者。"
+    />
+    <meta name="twitter:image" content="https://singing-shadow.github.io/og/og-cover.jpg" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>Pising · 私选插画收藏馆</title>
     <script>
-        // 重定向函数
-        function redirect() {
-            window.location.href = "https://singing-shadow.github.io/html/main.html";
-            // 调试用
-            // window.location.href = "html/main.html";
+      ;(() => {
+        try {
+          const saved = localStorage.getItem('pising:theme') || 'system'
+          const dark =
+            saved === 'dark' ||
+            (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+          const meta = document.getElementById('theme-color-meta')
+          if (meta) meta.setAttribute('content', dark ? '#0f1217' : '#fafbfc')
+        } catch {
+          document.documentElement.dataset.theme = 'light'
         }
-        // 在1秒（1000毫秒）后调用重定向函数
-        setTimeout(redirect, 1000);
+      })()
     </script>
-</head>
-
-<body>
-    <p>乐！！！</p>
-</body>
-
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>
+      <p style="padding: 2rem; font-family: sans-serif">
+        Pising 需要 JavaScript 才能展示画廊。请在浏览器设置中开启 JavaScript 后重新访问。
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

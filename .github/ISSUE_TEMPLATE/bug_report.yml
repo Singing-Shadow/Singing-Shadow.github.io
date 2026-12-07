@@ -1,0 +1,70 @@
+name: Bug report
+description: 报告站点上的显示、交互或构建问题
+title: '[Bug]: '
+labels: ['bug', 'needs-triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请先确认问题在无痕模式或刷新后仍然存在，并尽量附上截图。
+  - type: textarea
+    id: summary
+    attributes:
+      label: 问题描述
+      description: 发生了什么？你期望发生什么？
+      placeholder: 在画廊页切换系列后……
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开 /gallery
+        2. 点击 Arcaea
+        3. ……
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 页面地址
+      placeholder: https://singing-shadow.github.io/gallery?series=Arcaea
+  - type: dropdown
+    id: area
+    attributes:
+      label: 影响范围
+      options:
+        - 首页
+        - 画廊 / 筛选
+        - 作品详情
+        - 作者 / 系列页
+        - 收藏夹
+        - 搜索面板
+        - 主题 / 响应式
+        - 构建 / CI
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 环境
+      description: 浏览器、操作系统、设备、是否开启减少动效等
+      placeholder: Edge 145 / Windows 11 / 1440×900
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 截图或录屏
+      description: 可直接拖拽图片到此处。
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索过现有 issue，确认这不是重复问题。
+          required: true
+        - label: 这不是作品版权/撤下请求（请通过 Security 或邮件联系）。
+          required: true

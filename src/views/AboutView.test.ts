@@ -1,0 +1,16 @@
+import { describe, expect, it } from 'vitest'
+
+import AboutView from '@/views/AboutView.vue'
+import { mountWithRouter } from '@/test/router'
+
+describe('AboutView', () => {
+  it('renders the story, design, credits and site info', async () => {
+    const { wrapper } = await mountWithRouter(AboutView, { route: '/about' })
+    expect(wrapper.text()).toContain('一座不着急')
+    expect(wrapper.text()).toContain('它是怎么来的')
+    expect(wrapper.text()).toContain('界面与气质')
+    expect(wrapper.findAll('.credit-author')).toHaveLength(35)
+    expect(wrapper.text()).toContain('v1.0.0')
+    expect(wrapper.text()).toContain('MIT')
+  })
+})

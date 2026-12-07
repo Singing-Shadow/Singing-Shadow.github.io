@@ -1,0 +1,8 @@
+dist
+coverage
+node_modules
+public/media
+scripts/source
+src/data/*.json
+package-lock.json
+.media-build.log
