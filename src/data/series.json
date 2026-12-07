@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Arcaea",
+    "count": 25,
+    "popularity": 10000,
+    "coverId": 33,
+    "topAuthor": "MiyU"
+  },
+  {
+    "name": "原创",
+    "count": 15,
+    "popularity": 300000,
+    "coverId": 42,
+    "topAuthor": "Mika Pikazo"
+  },
+  {
+    "name": "Pokemon",
+    "count": 8,
+    "popularity": 5000,
+    "coverId": 3,
+    "topAuthor": "MiyU"
+  },
+  {
+    "name": "Charlotte",
+    "count": 3,
+    "popularity": 1000,
+    "coverId": 60,
+    "topAuthor": "友利厨"
+  },
+  {
+    "name": "东方Project",
+    "count": 3,
+    "popularity": 30000,
+    "coverId": 26,
+    "topAuthor": "Uroam"
+  },
+  {
+    "name": "らき☆すた",
+    "count": 2,
+    "popularity": 5000,
+    "coverId": 27,
+    "topAuthor": "杏飴"
+  },
+  {
+    "name": "四月は君の嘘",
+    "count": 1,
+    "popularity": 0,
+    "coverId": 29,
+    "topAuthor": "カカポ"
+  },
+  {
+    "name": "崩坏：星穹铁道",
+    "count": 1,
+    "popularity": 1000,
+    "coverId": 51,
+    "topAuthor": "CAISENA"
+  },
+  {
+    "name": "推しの子",
+    "count": 1,
+    "popularity": 10000,
+    "coverId": 21,
+    "topAuthor": "そんぶん"
+  },
+  {
+    "name": "轻音少女",
+    "count": 1,
+    "popularity": 5000,
+    "coverId": 58,
+    "topAuthor": "九條"
+  }
+]

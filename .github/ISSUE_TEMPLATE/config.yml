@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 作品版权 / 撤下请求
+    url: https://github.com/Singing-Shadow/Singing-Shadow.github.io/security/advisories/new
+    about: 如果某幅作品的版权方希望撤下内容，请通过私密安全公告联系。
+  - name: 提问与讨论
+    url: https://github.com/Singing-Shadow/Singing-Shadow.github.io/discussions
+    about: 关于使用、部署或内容整理的开放讨论。

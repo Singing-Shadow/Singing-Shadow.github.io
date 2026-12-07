@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+*.local
+.DS_Store
+Thumbs.db
+.media-build.log
+.preview.log
+.npm-install.log
+.vite/
+.env
+.env.*
+!.env.example

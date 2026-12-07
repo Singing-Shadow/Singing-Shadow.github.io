@@ -1,0 +1,42 @@
+import { describe, expect, it } from 'vitest'
+
+import ArtworkGrid from '@/components/ArtworkGrid.vue'
+import ArtworkRow from '@/components/ArtworkRow.vue'
+import { artworks, getArtwork } from '@/data/catalog'
+import { mountWithRouter } from '@/test/router'
+
+const works = artworks.slice(0, 3)
+
+describe('ArtworkGrid', () => {
+  it('renders grid cards', async () => {
+    const { wrapper } = await mountWithRouter(ArtworkGrid, { props: { works, query: '' } })
+    expect(wrapper.findAll('.artwork-card')).toHaveLength(3)
+    expect(wrapper.find('.artwork-list').exists()).toBe(false)
+  })
+
+  it('renders list rows with a header', async () => {
+    const { wrapper } = await mountWithRouter(ArtworkGrid, {
+      props: { works, view: 'list', query: '' },
+    })
+    expect(wrapper.findAll('.artwork-row')).toHaveLength(3)
+    expect(wrapper.find('.artwork-list__head').exists()).toBe(true)
+  })
+})
+
+describe('ArtworkRow', () => {
+  it('renders rank, tags and popularity', async () => {
+    const { wrapper } = await mountWithRouter(ArtworkRow, {
+      props: { artwork: getArtwork(16)!, rank: 1, showTags: true },
+    })
+    expect(wrapper.get('.artwork-row__rank').text()).toBe('01')
+    expect(wrapper.text()).toContain('solo exhibition')
+    expect(wrapper.text()).toContain('4 万')
+  })
+
+  it('can hide tags', async () => {
+    const { wrapper } = await mountWithRouter(ArtworkRow, {
+      props: { artwork: getArtwork(16)!, showTags: false },
+    })
+    expect(wrapper.find('.artwork-row__tags').exists()).toBe(false)
+  })
+})
