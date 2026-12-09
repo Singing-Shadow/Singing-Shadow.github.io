@@ -132,23 +132,31 @@ function exportFavorites(): void {
 }
 
 .favorites-toolbar p {
-  display: inline-flex;
+  display: flex;
+  flex: 1 1 320px;
+  flex-wrap: wrap;
   gap: 6px;
   align-items: center;
+  min-width: 0;
   font-size: 0.78rem;
+  line-height: 1.7;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 .favorites-toolbar p svg {
+  flex: none;
   color: var(--rose);
 }
 
 .favorites-toolbar__clear {
   display: inline-flex;
+  flex: none;
   gap: 5px;
   align-items: center;
   font-size: 0.72rem;
   color: var(--faint);
+  white-space: nowrap;
 }
 
 .favorites-toolbar__clear:hover {
@@ -158,8 +166,8 @@ function exportFavorites(): void {
 .favorites-page__note {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
+  gap: 12px 22px;
+  align-items: flex-start;
   justify-content: space-between;
   padding-top: 30px;
   margin-top: 30px;
@@ -168,7 +176,16 @@ function exportFavorites(): void {
   border-top: 1px solid var(--line);
 }
 
+.favorites-page__note p {
+  flex: 1 1 46ch;
+  min-width: 0;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
 .favorites-page__note a {
+  flex: none;
   color: var(--brand-ink);
+  white-space: nowrap;
 }
 </style>

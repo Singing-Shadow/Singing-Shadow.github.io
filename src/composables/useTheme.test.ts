@@ -25,16 +25,29 @@ describe('useTheme', () => {
     expect(window.localStorage.getItem(THEME_KEY)).toBe('dark')
   })
 
-  it('cycles system → opposite explicit → system', async () => {
+  it('applies the sakura theme as a light color scheme', async () => {
+    const meta = document.createElement('meta')
+    meta.id = 'theme-color-meta'
+    document.head.appendChild(meta)
+    setTheme('sakura')
+    await nextTick()
+    expect(document.documentElement.dataset.theme).toBe('sakura')
+    expect(document.documentElement.style.colorScheme).toBe('light')
+    expect(meta.getAttribute('content')).toBe('#fff7f9')
+    expect(window.localStorage.getItem(THEME_KEY)).toBe('sakura')
+    meta.remove()
+  })
+
+  it('cycles system → sakura → dark → system', async () => {
     const { preference } = useTheme()
     expect(preference.value).toBe('system')
-    expect(cycleTheme()).toBe('dark')
+    expect(cycleTheme()).toBe('sakura')
     await nextTick()
-    expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(document.documentElement.dataset.theme).toBe('sakura')
+    expect(cycleTheme()).toBe('dark')
     expect(cycleTheme()).toBe('system')
     await nextTick()
     expect(document.documentElement.dataset.theme).toBe('light')
-    expect(cycleTheme()).toBe('dark')
   })
 
   it('falls back to system for invalid stored values', () => {
@@ -53,6 +66,11 @@ describe('useTheme', () => {
   })
 
   it('exposes readable labels', () => {
-    expect(THEME_LABELS).toEqual({ light: '浅色', dark: '深色', system: '跟随系统' })
+    expect(THEME_LABELS).toEqual({
+      light: '浅色',
+      dark: '深色',
+      sakura: '樱花粉',
+      system: '跟随系统',
+    })
   })
 })

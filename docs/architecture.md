@@ -4,7 +4,7 @@
 
 Pising 是一个**纯静态、可长期维护的个人插画档案**。目标不是做内容平台，而是：
 
-- 让 60 幅作品的浏览、检索、收藏与分享足够顺手；
+- 让 76 幅作品的浏览、检索、收藏与分享足够顺手；
 - 让新增 / 替换作品只需要改 JSON 与图片，不碰业务代码；
 - 让构建、测试、部署可以完全交给 CI；
 - 保持零后端、零运行时 API、零账号系统。
@@ -12,7 +12,7 @@ Pising 是一个**纯静态、可长期维护的个人插画档案**。目标不
 约束：
 
 - 部署在 GitHub Pages，只有静态文件，没有服务端重写；
-- 仓库同时承载 257 MB 图片，克隆与 Actions 构建都要考虑体积；
+- 仓库同时承载约 280 MB 图片，克隆与 Actions 构建都要考虑体积；
 - 作品版权归原作者，页面必须保留署名与撤下渠道；
 - 没有设计 / 前端团队，组件需要自解释、少依赖。
 
@@ -116,7 +116,7 @@ interface ArtworkImage {
 
 `scripts/build-media.py`：
 
-1. 从 `scripts/source/artworks.meta.json` 读取 60 幅作品与图片文件名；
+1. 从 `scripts/source/artworks.meta.json` 读取 76 幅作品与图片文件名；
 2. 在 `public/media/<id>/` 找到原图；
 3. 为每张图生成 480 / 960 / 1600 / 2400（不超过原宽）的 WebP；
 4. 生成 24px LQIP data URI 与主色；
@@ -139,8 +139,8 @@ flowchart LR
 ```
 
 - `npm run build` = `vite build && node scripts/postbuild.mjs`。
-- postbuild 会把 `index.html` 复制为 `404.html`，并验证 211 个媒体文件确实在 `dist/`。
-- sitemap 包含首页、画廊、排行、关于、60 个作品、35 个作者、10 个系列。
+- postbuild 会把 `index.html` 复制为 `404.html`，并验证全部媒体文件确实在 `dist/`。
+- sitemap 包含首页、画廊、排行、关于、76 个作品、35 个作者、10 个系列。
 - SPA 直接访问深层路径时，Pages 返回 `404.html`，Vue Router 接管。
 
 ## 9. 性能策略
@@ -149,7 +149,7 @@ flowchart LR
 - 响应式 `srcset` + `sizes`，手机不会下载桌面大图。
 - LQIP + 主色背景，加载过程不跳白。
 - 路由级拆分；`vue-vendor` 与 `icons` 单独 chunk。
-- 收藏 / 搜索 / 筛选均为内存计算（60 条数据），不做多余请求。
+- 收藏 / 搜索 / 筛选均为内存计算（76 条数据），不做多余请求。
 - 瀑布流使用 CSS columns，避免 JS 布局计算与滚动抖动。
 
 ## 10. 已知取舍

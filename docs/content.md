@@ -21,6 +21,25 @@
     "category": "Arcaea",
     "author": "MiyU",
     "label": ["対立(Arcaea)", "对立(Arcaea)", "Arcaea", ""]
+  },
+  {
+    "id": 61,
+    "name": "Commission",
+    "href": ["/public/image/original/61.webp"],
+    "thumbnailsHref": [],
+    "category": "Arcaea",
+    "author": "MiyU",
+    "label": ["女孩子", "Arcaea"],
+    "pixiv": {
+      "illustId": "151200000",
+      "url": "https://www.pixiv.net/artworks/151200000",
+      "authorId": "25782197",
+      "authorUrl": "https://www.pixiv.net/users/25782197",
+      "bookmarks": 2900,
+      "views": 18000,
+      "createDate": "2026-01-01T00:00:00+09:00",
+      "pageCount": 1
+    }
   }
 ]
 ```
@@ -36,12 +55,16 @@
 | `category`       | 系列名，决定系列页与筛选                                    |
 | `author`         | 作者名，决定作者页与署名                                    |
 | `label`          | 标签数组；空串与 `*` 会被清理，保留顺序                     |
+| `pixiv`          | 可选：Pixiv 作品 ID、来源 URL、作者主页、书签与浏览数据     |
+
+`pixiv` 字段会在生成时写入 `artworks.json`，并参与热度排序（实际书签数与标签推算取较大值）。作者主页映射单独放在 `scripts/source/pixiv-authors.json`。
 
 ## 3. 图片命名
 
-- 单图：`<id>.<ext>`，例如 `16.jpg`、`45.png`
-- 多图：`<id>-<序号>.<ext>`，例如 `59-1.jpg` … `59-4.jpg`
+- 单图：`<id>.<ext>`，例如 `16.jpg`、`45.png`、`61.webp`
+- 多图：`<id>-<序号>.<ext>`，例如 `59-1.jpg` … `59-4.jpg`、`72-1.webp` … `72-3.webp`
 - 扩展名支持 jpg / jpeg / png / webp；脚本会保留原图并按原格式提供下载。
+- 新导入的 Pixiv 作品会经 `compress-new-originals.py` 转为最长边 3200px、质量 90 的 WebP，避免仓库被超大 PNG 撑大。
 - 多图作品会生成 `public/media/<id>/pising-<id>.zip`。
 
 ## 4. 生成流程
@@ -73,6 +96,21 @@ python scripts/build-media.py --force
 - 主色为缩到 1×1 的平均色（透明图先铺白底）。
 
 ## 5. 新增作品
+
+### 从 Pixiv 补充同作者作品
+
+1. 先用作者名 / 标题在 Pixiv 找到作者主页，把 `作者名 -> pixivUserId / pixivUrl` 写入 `scripts/source/pixiv-authors.json`；
+2. 下载原图到 `public/media/<id>/`，在 `artworks.meta.json` 追加条目，填写 `pixiv` 字段；
+3. 运行：
+
+```bash
+python scripts/compress-new-originals.py
+python scripts/build-media.py
+```
+
+`compress-new-originals.py` 只处理 id >= 61 的新导入文件，不会改写旧归档；`build-media.py` 会为多图作品自动生成 ZIP。
+
+### 手工新增
 
 1. 选一个未使用的 `id`，准备原图。
 2. 把原图放入 `public/media/<id>/`。

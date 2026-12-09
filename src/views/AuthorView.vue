@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronRight, Flame } from '@lucide/vue'
+import { ArrowUpRight, ChevronRight, Flame } from '@lucide/vue'
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 
@@ -71,6 +71,16 @@ const peers = computed(() =>
               <Flame :size="13" aria-hidden="true" />
               最高 {{ formatPopularity(author.popularity) }} 收藏
             </span>
+            <a
+              v-if="author.pixivUrl"
+              :href="author.pixivUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="author-header__pixiv"
+            >
+              Pixiv 主页
+              <ArrowUpRight :size="13" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </header>
@@ -162,7 +172,7 @@ const peers = computed(() =>
   margin-top: 6px;
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 5vw, 3.8rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.1;
   overflow-wrap: anywhere;
 }
@@ -195,7 +205,7 @@ const peers = computed(() =>
 .author-header__stats strong {
   font-family: var(--font-display);
   font-size: 1.25rem;
-  font-weight: 400;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -204,6 +214,16 @@ const peers = computed(() =>
   gap: 4px;
   align-items: center;
   color: var(--gold);
+}
+
+.author-header__pixiv {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  color: var(--brand-ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--brand) 30%, transparent);
+  text-underline-offset: 3px;
 }
 
 .author-page__chips {
@@ -226,7 +246,7 @@ const peers = computed(() =>
 .author-peers h2 {
   font-family: var(--font-display);
   font-size: 1.6rem;
-  font-weight: 400;
+  font-weight: 600;
 }
 
 .author-peers__list {

@@ -200,7 +200,7 @@ const otherSeries = computed(() => series.filter((entry) => entry.name !== name.
   margin-top: 8px;
   font-family: var(--font-display);
   font-size: clamp(3rem, 8vw, 6rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.03em;
 }
@@ -226,7 +226,7 @@ const otherSeries = computed(() => series.filter((entry) => entry.name !== name.
 .series-hero__stats strong {
   font-family: var(--font-display);
   font-size: 1.35rem;
-  font-weight: 400;
+  font-weight: 600;
   color: #fff;
 }
 
@@ -269,7 +269,7 @@ const otherSeries = computed(() => series.filter((entry) => entry.name !== name.
 .series-more h2 {
   font-family: var(--font-display);
   font-size: 1.6rem;
-  font-weight: 400;
+  font-weight: 600;
 }
 
 .series-more__list {

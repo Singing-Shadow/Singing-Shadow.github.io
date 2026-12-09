@@ -1,10 +1,30 @@
 [
   {
     "name": "MiyU",
-    "count": 19,
-    "popularity": 1000,
-    "latestId": 54,
-    "topSeries": "Arcaea"
+    "count": 25,
+    "popularity": 2900,
+    "latestId": 66,
+    "topSeries": "Arcaea",
+    "pixivUserId": "25782197",
+    "pixivUrl": "https://www.pixiv.net/users/25782197"
+  },
+  {
+    "name": "Mechari",
+    "count": 5,
+    "popularity": 27488,
+    "latestId": 68,
+    "topSeries": "Arcaea",
+    "pixivUserId": "2811210",
+    "pixivUrl": "https://www.pixiv.net/users/2811210"
+  },
+  {
+    "name": "羽々斬",
+    "count": 3,
+    "popularity": 51509,
+    "latestId": 73,
+    "topSeries": "东方Project",
+    "pixivUserId": "2179695",
+    "pixivUrl": "https://www.pixiv.net/users/2179695"
   },
   {
     "name": "Mika Pikazo",
@@ -14,18 +34,49 @@
     "topSeries": "原创"
   },
   {
-    "name": "Mechari",
+    "name": "しぐれうい",
     "count": 3,
-    "popularity": 10000,
-    "latestId": 38,
-    "topSeries": "Arcaea"
+    "popularity": 13174,
+    "latestId": 70,
+    "topSeries": "原创",
+    "pixivUserId": "431873",
+    "pixivUrl": "https://www.pixiv.net/users/431873"
   },
   {
     "name": "Enji@新刊委託中",
     "count": 2,
     "popularity": 30000,
     "latestId": 41,
-    "topSeries": "Arcaea"
+    "topSeries": "Arcaea",
+    "pixivUserId": "14205429",
+    "pixivUrl": "https://www.pixiv.net/users/14205429"
+  },
+  {
+    "name": "優子鈴＊初画集発売中",
+    "count": 2,
+    "popularity": 7867,
+    "latestId": 75,
+    "topSeries": "原创",
+    "pixivUserId": "1941986",
+    "pixivUrl": "https://www.pixiv.net/users/1941986"
+  },
+  {
+    "name": "LESYEF",
+    "count": 2,
+    "popularity": 5000,
+    "latestId": 76,
+    "topSeries": "Arcaea",
+    "pixivUserId": "3381542",
+    "pixivUrl": "https://www.pixiv.net/users/3381542"
+  },
+  {
+    "name": "かんな",
+    "count": 2,
+    "popularity": 5000,
+    "latestId": 71,
+    "topSeries": "Pokemon",
+    "pixivUserId": "2433209",
+    "pixivUrl": "https://www.pixiv.net/users/2433209"
   },
   {
     "name": "杏飴",
@@ -33,6 +84,15 @@
     "popularity": 5000,
     "latestId": 28,
     "topSeries": "らき☆すた"
+  },
+  {
+    "name": "カカポ",
+    "count": 2,
+    "popularity": 2025,
+    "latestId": 74,
+    "topSeries": "四月は君の嘘",
+    "pixivUserId": "18971393",
+    "pixivUrl": "https://www.pixiv.net/users/18971393"
   },
   {
     "name": "potg（ぴおてぐ）",
@@ -56,32 +116,11 @@
     "topSeries": "原创"
   },
   {
-    "name": "羽々斬",
-    "count": 1,
-    "popularity": 30000,
-    "latestId": 26,
-    "topSeries": "东方Project"
-  },
-  {
-    "name": "しぐれうい",
-    "count": 1,
-    "popularity": 10000,
-    "latestId": 50,
-    "topSeries": "原创"
-  },
-  {
     "name": "そんぶん",
     "count": 1,
     "popularity": 10000,
     "latestId": 21,
     "topSeries": "推しの子"
-  },
-  {
-    "name": "LESYEF",
-    "count": 1,
-    "popularity": 5000,
-    "latestId": 47,
-    "topSeries": "Arcaea"
   },
   {
     "name": "TM",
@@ -96,13 +135,6 @@
     "popularity": 5000,
     "latestId": 43,
     "topSeries": "Arcaea"
-  },
-  {
-    "name": "かんな",
-    "count": 1,
-    "popularity": 5000,
-    "latestId": 3,
-    "topSeries": "Pokemon"
   },
   {
     "name": "ききのき",
@@ -154,13 +186,6 @@
     "topSeries": "Charlotte"
   },
   {
-    "name": "優子鈴＊初画集発売中",
-    "count": 1,
-    "popularity": 1000,
-    "latestId": 49,
-    "topSeries": "原创"
-  },
-  {
     "name": "雪降つゆ",
     "count": 1,
     "popularity": 1000,
@@ -193,28 +218,27 @@
     "count": 1,
     "popularity": 0,
     "latestId": 14,
-    "topSeries": "Pokemon"
+    "topSeries": "Pokemon",
+    "pixivUserId": "4492539",
+    "pixivUrl": "https://www.pixiv.net/users/4492539"
   },
   {
     "name": "so品",
     "count": 1,
     "popularity": 0,
     "latestId": 32,
-    "topSeries": "原创"
-  },
-  {
-    "name": "カカポ",
-    "count": 1,
-    "popularity": 0,
-    "latestId": 29,
-    "topSeries": "四月は君の嘘"
+    "topSeries": "原创",
+    "pixivUserId": "83967",
+    "pixivUrl": "https://www.pixiv.net/users/83967"
   },
   {
     "name": "友利厨",
     "count": 1,
     "popularity": 0,
     "latestId": 23,
-    "topSeries": "Charlotte"
+    "topSeries": "Charlotte",
+    "pixivUserId": "49622199",
+    "pixivUrl": "https://www.pixiv.net/users/49622199"
   },
   {
     "name": "村カルキ",
@@ -228,7 +252,9 @@
     "count": 1,
     "popularity": 0,
     "latestId": 46,
-    "topSeries": "Arcaea"
+    "topSeries": "Arcaea",
+    "pixivUserId": "30486172",
+    "pixivUrl": "https://www.pixiv.net/users/30486172"
   },
   {
     "name": "金涛",
@@ -242,6 +268,8 @@
     "count": 1,
     "popularity": 0,
     "latestId": 17,
-    "topSeries": "Pokemon"
+    "topSeries": "Pokemon",
+    "pixivUserId": "1799712",
+    "pixivUrl": "https://www.pixiv.net/users/1799712"
   }
 ]

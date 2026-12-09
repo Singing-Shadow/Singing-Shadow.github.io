@@ -107,9 +107,17 @@ def parse_args() -> argparse.Namespace:
 
 def load_metadata() -> list[dict[str, object]]:
     raw = json.loads(META_FILE.read_text(encoding="utf-8"))
-    if not isinstance(raw, list) or len(raw) != 60:
-        raise SystemExit(f"Expected 60 artworks in {META_FILE}, found {len(raw)}")
+    if not isinstance(raw, list) or len(raw) < 60:
+        raise SystemExit(f"Expected at least 60 artworks in {META_FILE}, found {len(raw)}")
     return raw
+
+
+def load_author_links() -> dict[str, dict[str, object]]:
+    path = ROOT / "scripts" / "source" / "pixiv-authors.json"
+    if not path.exists():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    return {str(key): value for key, value in raw.items()}
 
 
 def expected_files(work: dict[str, object]) -> list[str]:
@@ -296,6 +304,7 @@ def write_json(path: Path, payload: object) -> None:
 def main() -> int:
     args = parse_args()
     metadata = load_metadata()
+    author_links = load_author_links()
     MEDIA.mkdir(parents=True, exist_ok=True)
     DATA.mkdir(parents=True, exist_ok=True)
 
@@ -322,20 +331,33 @@ def main() -> int:
         download_zip = None if args.no_zip else build_zip(work_id, title, paths, args.force)
 
         images = [record.as_dict() for record in records]
-        artworks.append(
-            {
-                "id": work_id,
-                "title": title,
-                "author": author,
-                "series": series,
-                "tags": tags,
-                "popularity": popularity,
-                "imageCount": len(images),
-                "downloadZip": download_zip,
-                "cover": images[0],
-                "images": images,
+        pixiv = work.get("pixiv")
+        bookmarks = int(pixiv.get("bookmarks", 0)) if isinstance(pixiv, dict) else 0
+        effective_popularity = max(popularity, bookmarks)
+        artwork: dict[str, object] = {
+            "id": work_id,
+            "title": title,
+            "author": author,
+            "series": series,
+            "tags": tags,
+            "popularity": effective_popularity,
+            "imageCount": len(images),
+            "downloadZip": download_zip,
+            "cover": images[0],
+            "images": images,
+        }
+        if isinstance(pixiv, dict):
+            artwork["pixiv"] = {
+                "illustId": str(pixiv.get("illustId", "")),
+                "url": str(pixiv.get("url", "")),
+                "authorId": str(pixiv.get("authorId", "")),
+                "authorUrl": str(pixiv.get("authorUrl", "")),
+                "bookmarks": int(pixiv.get("bookmarks", 0)),
+                "views": int(pixiv.get("views", 0)),
+                "createDate": pixiv.get("createDate"),
+                "pageCount": int(pixiv.get("pageCount", 1)),
             }
-        )
+        artworks.append(artwork)
         all_tags.update(tags)
 
     by_author: dict[str, dict[str, object]] = {}
@@ -379,12 +401,16 @@ def main() -> int:
     authors = []
     for entry in by_author.values():
         series_counter: Counter[str] = entry.pop("series")  # type: ignore[assignment]
-        authors.append(
-            {
-                **entry,
-                "topSeries": series_counter.most_common(1)[0][0],
-            }
-        )
+        author = str(entry["name"])
+        link = author_links.get(author, {})
+        author_entry = {
+            **entry,
+            "topSeries": series_counter.most_common(1)[0][0],
+        }
+        if link.get("pixivUserId"):
+            author_entry["pixivUserId"] = str(link["pixivUserId"])
+            author_entry["pixivUrl"] = str(link.get("pixivUrl", ""))
+        authors.append(author_entry)
     authors.sort(key=lambda item: (-int(item["count"]), -int(item["popularity"]), str(item["name"])))
 
     series_list = []

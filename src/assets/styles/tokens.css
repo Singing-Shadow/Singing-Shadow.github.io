@@ -53,12 +53,10 @@
   --radius-full: 999px;
 
   --font-ui:
-    'Inter', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
-    'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
-  --font-display:
-    'Instrument Serif', 'Iowan Old Style', 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun',
-    Georgia, serif;
-  --font-mono: 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+    'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Segoe UI', system-ui,
+    sans-serif;
+  --font-display: var(--font-ui);
+  --font-mono: 'Cascadia Code', 'SFMono-Regular', 'JetBrains Mono', Consolas, monospace;
 
   --container: 1240px;
   --container-wide: 1440px;
@@ -67,6 +65,54 @@
 
   --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme='sakura'] {
+  color-scheme: light;
+
+  --bg: #fff7f9;
+  --bg-subtle: #fff0f4;
+  --bg-deep: #ffe4ea;
+  --surface: #fffdfd;
+  --surface-2: #fff7f9;
+  --surface-glass: rgba(255, 250, 251, 0.82);
+  --overlay: rgba(74, 37, 48, 0.48);
+
+  --ink: #342129;
+  --ink-2: #5a3c45;
+  --muted: #7a5a64;
+  --faint: #85656f;
+  --inverse: #ffffff;
+
+  --line: #f2dde3;
+  --line-strong: #e7c7d0;
+
+  --brand: #c84366;
+  --brand-strong: #b23556;
+  --brand-ink: #9c2948;
+  --brand-soft: #ffe5ec;
+  --brand-softer: #fff1f5;
+  --btn-primary-bg: #b23556;
+  --btn-primary-bg-hover: #982845;
+  --btn-primary-fg: #ffffff;
+
+  --rose: #c84366;
+  --rose-strong: #a62b4b;
+  --rose-soft: #ffe5ec;
+
+  --gold: #8a5a0f;
+  --gold-soft: #fff7e6;
+
+  --success: #157f5b;
+  --success-soft: #e9f8f1;
+  --danger: #b73636;
+  --danger-soft: #fff0f0;
+
+  --shadow-xs: 0 1px 2px rgba(80, 35, 48, 0.04);
+  --shadow-sm: 0 4px 12px -6px rgba(80, 35, 48, 0.12);
+  --shadow-md: 0 14px 34px -18px rgba(80, 35, 48, 0.22);
+  --shadow-lg: 0 30px 70px -30px rgba(80, 35, 48, 0.3);
+  --shadow-brand: 0 12px 30px -12px rgba(178, 53, 86, 0.35);
 }
 
 [data-theme='dark'] {

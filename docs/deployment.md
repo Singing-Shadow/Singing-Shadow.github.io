@@ -57,7 +57,7 @@ dist/
 └─ .nojekyll
 ```
 
-`postbuild.mjs` 会验证 211 个响应式文件、原图与 ZIP 都存在，缺失会让构建失败，避免线上出现空图。
+`postbuild.mjs` 会验证 283 个响应式文件、原图与 ZIP 都存在，缺失会让构建失败，避免线上出现空图。
 
 ## 5. 缓存
 
@@ -78,7 +78,7 @@ dist/
 | 深层路由 404     | 缺少 `404.html` 或 Pages Source 不是 Actions | 检查 postbuild 与 Pages 设置               |
 | 页面空白         | JS 资源 404 / base 配置错误                  | 查看 Network，确认 `VITE_BASE`             |
 | 图片 404         | media 未提交 / postbuild 未通过              | 运行 `npm run build` 看校验                |
-| 部署很慢         | 257 MB 站点 artifact                         | 正常；可考虑把原图移到对象存储             |
+| 部署很慢         | 280 MB 站点 artifact                         | 正常；可考虑把原图移到对象存储             |
 | OG 图不更新      | 社交平台缓存                                 | 换文件名或等待抓取缓存过期                 |
 | 下载文件名乱码   | 浏览器对 `download` 的处理                   | 使用 ASCII fallback 或 ZIP                 |
 | Actions 权限错误 | Pages 权限 / environment 未配置              | 检查 workflow `permissions` 与 environment |

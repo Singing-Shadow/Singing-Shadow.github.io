@@ -217,7 +217,7 @@ function submit(): void {
 .download-dialog__heading h2 {
   font-family: var(--font-display);
   font-size: 1.5rem;
-  font-weight: 400;
+  font-weight: 600;
 }
 
 .download-dialog__heading p {

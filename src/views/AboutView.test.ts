@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import AboutView from '@/views/AboutView.vue'
+import { SITE } from '@/data/site'
 import { mountWithRouter } from '@/test/router'
 
 describe('AboutView', () => {
@@ -10,7 +11,7 @@ describe('AboutView', () => {
     expect(wrapper.text()).toContain('它是怎么来的')
     expect(wrapper.text()).toContain('界面与气质')
     expect(wrapper.findAll('.credit-author')).toHaveLength(35)
-    expect(wrapper.text()).toContain('v1.0.0')
+    expect(wrapper.text()).toContain(`v${SITE.version}`)
     expect(wrapper.text()).toContain('MIT')
   })
 })

@@ -51,6 +51,8 @@ function toggle(): void {
 
 <style scoped>
 .favorite-button {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   gap: 7px;
   align-items: center;

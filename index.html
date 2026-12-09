@@ -6,7 +6,7 @@
     <meta id="theme-color-meta" name="theme-color" content="#fafbfc" />
     <meta
       name="description"
-      content="Pising 是一座私人的插画收藏馆，收录 60 幅来自 Pixiv 的插画，按系列、作者与标签浏览。"
+      content="Pising 是一座私人的插画收藏馆，收录 76 幅来自 Pixiv 的插画，按系列、作者与标签浏览。"
     />
     <meta name="author" content="Singing-Shadow" />
     <meta property="og:type" content="website" />
@@ -14,14 +14,14 @@
     <meta property="og:title" content="Pising · 私选插画收藏馆" />
     <meta
       property="og:description"
-      content="把喜欢的画，收进一座小小的美术馆。60 幅插画，10 个系列，35 位作者。"
+      content="把喜欢的画，收进一座小小的美术馆。76 幅插画，86 张图像，10 个系列，35 位作者。"
     />
     <meta property="og:image" content="https://singing-shadow.github.io/og/og-cover.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Pising · 私选插画收藏馆" />
     <meta
       name="twitter:description"
-      content="把喜欢的画，收进一座小小的美术馆。60 幅插画，10 个系列，35 位作者。"
+      content="把喜欢的画，收进一座小小的美术馆。76 幅插画，86 张图像，10 个系列，35 位作者。"
     />
     <meta name="twitter:image" content="https://singing-shadow.github.io/og/og-cover.jpg" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -33,13 +33,19 @@
       ;(() => {
         try {
           const saved = localStorage.getItem('pising:theme') || 'system'
-          const dark =
-            saved === 'dark' ||
-            (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
-          document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-          document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+          const allowed = ['light', 'dark', 'sakura', 'system']
+          const preference = allowed.includes(saved) ? saved : 'system'
+          const theme =
+            preference === 'system'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+              : preference
+          document.documentElement.dataset.theme = theme
+          document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
+          const colors = { light: '#fafbfc', dark: '#0f1217', sakura: '#fff7f9' }
           const meta = document.getElementById('theme-color-meta')
-          if (meta) meta.setAttribute('content', dark ? '#0f1217' : '#fafbfc')
+          if (meta) meta.setAttribute('content', colors[theme] || colors.light)
         } catch {
           document.documentElement.dataset.theme = 'light'
         }

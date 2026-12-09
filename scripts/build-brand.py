@@ -215,6 +215,7 @@ def build_mascots() -> None:
         print(f"mascot {target.relative_to(PUBLIC)}")
 
     for source, name, width in (
+        ("Partner_93.png", "partner-93.webp", 700),
         ("Partner_kou.png", "kou.webp", 900),
         ("Partner_aichan.png", "aichan.webp", 900),
         ("Partner_kou_awaken.png", "kou-awaken.webp", 900),

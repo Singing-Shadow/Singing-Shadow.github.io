@@ -45,6 +45,13 @@ body::before {
     radial-gradient(52rem 32rem at 92% 4%, rgba(255, 128, 155, 0.06), transparent 60%);
 }
 
+[data-theme='sakura'] body::before {
+  background:
+    radial-gradient(60rem 34rem at 12% -8%, rgba(200, 67, 102, 0.1), transparent 62%),
+    radial-gradient(52rem 32rem at 92% 4%, rgba(255, 153, 153, 0.12), transparent 60%);
+  opacity: 0.9;
+}
+
 #app {
   display: flex;
   flex-direction: column;
@@ -105,7 +112,7 @@ h4 {
 h1,
 .font-display {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: -0.012em;
 }
 
@@ -233,7 +240,7 @@ p {
 
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
 }
 
 .btn {
@@ -519,6 +526,21 @@ mark {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 620px) {
+  :root {
+    --header-height: 56px;
+    --gutter: clamp(16px, 3vw, 36px);
+  }
+
+  .section {
+    padding-block: 48px;
+  }
+
+  .section--tight {
+    padding-block: 36px;
   }
 }
 
