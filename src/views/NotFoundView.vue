@@ -91,14 +91,13 @@ function randomWork(): void {
   margin-top: 16px;
   font-family: var(--font-display);
   font-size: clamp(3rem, 7vw, 5.6rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 0.98;
   letter-spacing: -0.03em;
 }
 
 .not-found__copy h1 em {
   color: var(--brand-ink);
-  font-style: italic;
 }
 
 .not-found__copy .lede {
@@ -156,7 +155,7 @@ function randomWork(): void {
   overflow: hidden;
   font-family: var(--font-display);
   font-size: 1.1rem;
-  font-weight: 400;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -173,7 +172,6 @@ function randomWork(): void {
   z-index: 0;
   font-family: var(--font-display);
   font-size: clamp(12rem, 30vw, 34rem);
-  font-style: italic;
   line-height: 0.8;
   color: var(--line);
   pointer-events: none;

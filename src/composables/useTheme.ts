@@ -1,10 +1,16 @@
 import { computed, ref, watch } from 'vue'
 
-export type ThemePreference = 'light' | 'dark' | 'system'
-export type EffectiveTheme = 'light' | 'dark'
+export type ThemePreference = 'light' | 'dark' | 'sakura' | 'system'
+export type EffectiveTheme = 'light' | 'dark' | 'sakura'
 
 export const THEME_KEY = 'pising:theme'
-const VALID: ThemePreference[] = ['light', 'dark', 'system']
+const VALID: ThemePreference[] = ['light', 'dark', 'sakura', 'system']
+
+const THEME_COLORS: Record<EffectiveTheme, string> = {
+  light: '#fafbfc',
+  dark: '#0f1217',
+  sakura: '#fff7f9',
+}
 
 function readPreference(): ThemePreference {
   if (typeof window === 'undefined') return 'system'
@@ -30,9 +36,9 @@ export const effectiveTheme = computed<EffectiveTheme>(() =>
 function applyTheme(theme: EffectiveTheme): void {
   if (typeof document === 'undefined') return
   document.documentElement.dataset.theme = theme
-  document.documentElement.style.colorScheme = theme
+  document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
   const meta = document.getElementById('theme-color-meta')
-  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f1217' : '#fafbfc')
+  if (meta) meta.setAttribute('content', THEME_COLORS[theme])
 }
 
 let initialized = false
@@ -72,10 +78,10 @@ export function setTheme(next: ThemePreference): void {
 export function cycleTheme(): ThemePreference {
   let next: ThemePreference
   if (preference.value === 'system') {
-    // Jump straight to the opposite explicit theme so the first click always
-    // produces a visible change, even when following the system preference.
-    next = effectiveTheme.value === 'dark' ? 'light' : 'dark'
+    next = effectiveTheme.value === 'dark' ? 'light' : 'sakura'
   } else if (preference.value === 'light') {
+    next = 'sakura'
+  } else if (preference.value === 'sakura') {
     next = 'dark'
   } else {
     next = 'system'
@@ -87,8 +93,18 @@ export function cycleTheme(): ThemePreference {
 export const THEME_LABELS: Record<ThemePreference, string> = {
   light: '浅色',
   dark: '深色',
+  sakura: '樱花粉',
   system: '跟随系统',
 }
+
+export const THEME_DESCRIPTIONS: Record<ThemePreference, string> = {
+  light: '干净的白底与 Pixiv 蓝',
+  dark: '低光环境下的深色界面',
+  sakura: '旧站的樱花粉与暖纸色',
+  system: '随系统深浅色自动切换',
+}
+
+export const THEME_ORDER: ThemePreference[] = ['light', 'sakura', 'dark', 'system']
 
 export function useTheme() {
   return {

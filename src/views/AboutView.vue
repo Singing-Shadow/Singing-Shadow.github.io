@@ -45,17 +45,20 @@ const tech = [
 ]
 
 const palette = [
-  { name: 'Pixiv Blue', value: '#0096FA', note: '链接、按钮与焦点' },
-  { name: 'Sakura Rose', value: '#E34F6F', note: '收藏与强调' },
+  { name: 'Pixiv Blue', value: '#0096FA', note: '默认主题的交互色' },
+  { name: 'Sakura Rose', value: '#C84366', note: '樱花粉主题的主色' },
+  { name: 'Sakura Paper', value: '#FFF7F9', note: '樱花粉主题的暖纸底' },
   { name: 'Ink', value: '#1A1E26', note: '正文与标题' },
-  { name: 'Paper', value: '#FAFBFC', note: '页面底色' },
+  { name: 'Paper', value: '#FAFBFC', note: '默认主题底色' },
 ]
 
 const changelog = [
   '重建为 Vue 3 + TypeScript + Vite 的单页应用，替换旧的静态页面与 jQuery 式脚本。',
-  '建立图片管线：64 张原图生成 480 / 960 / 1600 / 2400 像素的 WebP 版本、LQIP 与主色。',
+  `建立图片管线：${stats.images} 张图像生成 480 / 960 / 1600 / 2400 像素的 WebP 版本、LQIP 与主色。`,
   '新增搜索面板、系列与作者页、热度榜、收藏夹、灯箱、下载密码弹窗与 404 页面。',
-  '加入浅色 / 深色 / 跟随系统主题、键盘快捷键、减少动效支持与完整移动端布局。',
+  '新增樱花粉主题，收敛字体与首页 / 排行 / 关于 / 收藏页布局，修复收藏按钮与响应式资源复用。',
+  '通过 Pixiv 补充同作者作品，补充书签数据、来源链接与作者主页。',
+  '加入浅色 / 深色 / 樱花粉 / 跟随系统主题、键盘快捷键、减少动效支持与完整移动端布局。',
   '补齐 ESLint、Prettier、Vitest 覆盖率、GitHub Actions CI 与 Pages 自动部署。',
 ]
 </script>
@@ -186,58 +189,61 @@ const changelog = [
     </section>
 
     <section class="section">
-      <div class="container-wide about-section">
+      <div class="container-wide about-section about-section--wide">
         <div class="about-section__label">
           <p class="eyebrow">Design</p>
           <h2>界面与气质</h2>
         </div>
-        <div class="design-grid">
-          <div class="design-card">
-            <div class="design-card__heading">
-              <Palette :size="17" aria-hidden="true" />
-              <h3>颜色</h3>
-            </div>
-            <p>
-              以 Pixiv 的蓝作为交互色，保留旧站点的樱花粉作为收藏与情绪色；底色是偏暖的纸白，
-              深色模式则回到安静的墨黑。
-            </p>
-            <div class="swatches">
-              <div v-for="color in palette" :key="color.name" class="swatch">
-                <span class="swatch__chip" :style="{ background: color.value }"></span>
-                <span class="swatch__name">{{ color.name }}</span>
-                <span class="swatch__value">{{ color.value }}</span>
-                <span class="swatch__note">{{ color.note }}</span>
+        <div class="about-section__content">
+          <div class="design-grid">
+            <div class="design-card">
+              <div class="design-card__heading">
+                <Palette :size="17" aria-hidden="true" />
+                <h3>颜色</h3>
+              </div>
+              <p>
+                以 Pixiv
+                蓝作为默认交互色，同时提供从旧站延续下来的樱花粉主题：暖纸底、深玫瑰色按钮，
+                保留当初那种柔软但清晰的观感。深色模式则回到安静的墨黑。
+              </p>
+              <div class="swatches">
+                <div v-for="color in palette" :key="color.name" class="swatch">
+                  <span class="swatch__chip" :style="{ background: color.value }"></span>
+                  <span class="swatch__name">{{ color.name }}</span>
+                  <span class="swatch__value">{{ color.value }}</span>
+                  <span class="swatch__note">{{ color.note }}</span>
+                </div>
               </div>
             </div>
+
+            <div class="design-card design-card--type">
+              <div class="design-card__heading">
+                <Sparkles :size="17" aria-hidden="true" />
+                <h3>字体</h3>
+              </div>
+              <p>
+                全站以 Microsoft YaHei / PingFang SC 等系统无衬线为主，标题只做加粗与字号层级，
+                不再使用艺术衬线字体；阅读回到内容本身，也避免额外的字体下载。
+              </p>
+              <p class="type-sample">Pising</p>
+              <p class="type-sample type-sample--cn">把喜欢的画，收进一座小小的美术馆。</p>
+              <p class="type-sample type-sample--body">
+                正文：画廊、标签、说明与所有需要慢慢读的字。
+              </p>
+            </div>
           </div>
 
-          <div class="design-card design-card--type">
-            <div class="design-card__heading">
-              <Sparkles :size="17" aria-hidden="true" />
-              <h3>字体</h3>
-            </div>
-            <p>
-              拉丁标题使用 Instrument Serif，中文回落到系统宋体 / 思源宋体；正文保持系统无衬线，
-              让阅读回到内容本身。
-            </p>
-            <p class="type-sample">Pising</p>
-            <p class="type-sample type-sample--cn">把喜欢的画，收进一座小小的美术馆。</p>
-            <p class="type-sample type-sample--body">
-              正文：画廊、标签、说明与所有需要慢慢读的字。
-            </p>
+          <div class="tech-grid">
+            <article v-for="item in tech" :key="item.title" class="tech-card">
+              <span class="tech-card__icon"
+                ><component :is="item.icon" :size="18" aria-hidden="true"
+              /></span>
+              <div>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.note }}</p>
+              </div>
+            </article>
           </div>
-        </div>
-
-        <div class="tech-grid">
-          <article v-for="item in tech" :key="item.title" class="tech-card">
-            <span class="tech-card__icon"
-              ><component :is="item.icon" :size="18" aria-hidden="true"
-            /></span>
-            <div>
-              <h3>{{ item.title }}</h3>
-              <p>{{ item.note }}</p>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -394,14 +400,13 @@ const changelog = [
   margin-top: 16px;
   font-family: var(--font-display);
   font-size: clamp(3rem, 7vw, 6rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 0.98;
   letter-spacing: -0.035em;
 }
 
 .about-hero__copy h1 em {
   color: var(--brand-ink);
-  font-style: italic;
 }
 
 .about-hero__copy .lede {
@@ -485,7 +490,7 @@ const changelog = [
 .about-stats strong {
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 3vw, 2.5rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -497,9 +502,29 @@ const changelog = [
 
 .about-section {
   display: grid;
-  grid-template-columns: minmax(200px, 0.38fr) minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 70px);
+  grid-template-columns: minmax(180px, 0.28fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
   align-items: start;
+}
+
+.about-section--wide {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.about-section--wide .about-section__label {
+  position: static;
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+}
+
+.about-section--wide .about-section__label h2 {
+  margin-top: 0;
+}
+
+.about-section__content {
+  min-width: 0;
 }
 
 .about-section__label {
@@ -511,7 +536,7 @@ const changelog = [
   margin-top: 8px;
   font-family: var(--font-display);
   font-size: clamp(1.9rem, 3vw, 2.5rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -537,7 +562,6 @@ const changelog = [
 .timeline__year {
   font-family: var(--font-display);
   font-size: 1.7rem;
-  font-style: italic;
   color: var(--brand-ink);
 }
 
@@ -575,7 +599,7 @@ const changelog = [
   margin-top: 12px;
   font-family: var(--font-display);
   font-size: clamp(2rem, 4.6vw, 3.6rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.02em;
 }
@@ -590,7 +614,7 @@ const changelog = [
 
 .design-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   gap: 18px;
 }
 
@@ -906,12 +930,19 @@ const changelog = [
     display: none;
   }
 
-  .about-section {
+  .about-section,
+  .about-section--wide {
     grid-template-columns: 1fr;
   }
 
-  .about-section__label {
+  .about-section__label,
+  .about-section--wide .about-section__label {
     position: static;
+    display: block;
+  }
+
+  .about-section--wide .about-section__label h2 {
+    margin-top: 8px;
   }
 
   .tech-grid {
@@ -945,6 +976,25 @@ const changelog = [
 
   .timeline__year {
     font-size: 1.3rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 620px) {
+  .about-hero {
+    padding-top: 24px;
+    padding-bottom: 28px;
+  }
+
+  .about-hero__mascot {
+    display: none;
+  }
+
+  .about-hero__copy h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+  }
+
+  .manifesto {
+    padding-block: 48px;
   }
 }
 </style>

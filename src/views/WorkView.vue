@@ -285,12 +285,34 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
                 {{ formatBytes(artwork.images.reduce((sum, image) => sum + image.bytes, 0)) }}
               </dd>
             </div>
-            <div v-if="artwork.popularity > 0">
-              <dt>Pixiv 收藏</dt>
+            <div
+              v-if="
+                artwork.popularity > 0 &&
+                (!artwork.pixiv || artwork.pixiv.bookmarks !== artwork.popularity)
+              "
+            >
+              <dt>收藏热度</dt>
               <dd class="work-meta__pop">
                 <Flame :size="13" aria-hidden="true" />
                 {{ formatPopularity(artwork.popularity) }}
               </dd>
+            </div>
+            <div v-if="artwork.pixiv">
+              <dt>Pixiv 来源</dt>
+              <dd>
+                <a
+                  :href="artwork.pixiv.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="work-meta__link"
+                >
+                  #{{ artwork.pixiv.illustId }}
+                </a>
+              </dd>
+            </div>
+            <div v-if="artwork.pixiv && artwork.pixiv.bookmarks > 0">
+              <dt>Pixiv 书签</dt>
+              <dd>{{ formatPopularity(artwork.pixiv.bookmarks) }}</dd>
             </div>
           </dl>
 
@@ -545,7 +567,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   margin-top: 12px;
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3.1rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.1;
   overflow-wrap: anywhere;
 }
@@ -662,6 +684,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   color: var(--gold);
 }
 
+.work-meta__link {
+  color: var(--brand-ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--brand) 35%, transparent);
+  text-underline-offset: 3px;
+}
+
 .work-tags {
   margin-top: 20px;
 }
@@ -749,7 +778,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   overflow: hidden;
   font-family: var(--font-display);
   font-size: 1.1rem;
-  font-weight: 400;
+  font-weight: 600;
   color: var(--ink);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -798,6 +827,43 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     flex-direction: column;
     gap: 2px;
     align-items: flex-start;
+  }
+}
+
+/* Wide and short: use the horizontal space, keep the artwork visible. */
+@media (min-aspect-ratio: 16 / 9) and (min-width: 1000px) {
+  .work-layout {
+    grid-template-columns: minmax(0, 1.62fr) minmax(300px, 0.7fr);
+  }
+
+  .work-stage__main {
+    height: min(74vh, 760px);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 620px) {
+  .work-page {
+    padding-top: 6px;
+  }
+
+  .breadcrumb {
+    padding-bottom: 12px;
+  }
+
+  .work-stage__main {
+    height: 78vh;
+  }
+
+  .work-info {
+    position: static;
+  }
+
+  .work-stage__thumbs {
+    margin-top: 6px;
+  }
+
+  .work-stage__hint {
+    margin-top: 6px;
   }
 }
 </style>

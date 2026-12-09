@@ -21,6 +21,7 @@ withDefaults(
 
   <div v-else class="artwork-list">
     <div class="artwork-list__head" aria-hidden="true">
+      <span></span>
       <span>作品</span>
       <span>作者</span>
       <span>系列</span>
@@ -52,7 +53,7 @@ withDefaults(
 .artwork-list__head {
   display: grid;
   grid-template-columns:
-    minmax(0, 2.2fr) minmax(90px, 0.8fr) minmax(90px, 0.8fr) minmax(0, 1.35fr) 82px
+    82px minmax(0, 2.2fr) minmax(90px, 0.8fr) minmax(90px, 0.8fr) minmax(0, 1.35fr) 82px
     38px;
   gap: 18px;
   padding: 12px 14px;
@@ -79,6 +80,12 @@ withDefaults(
 
   .artwork-grid--ranked {
     columns: 2;
+  }
+}
+
+@media (min-width: 1800px) {
+  .artwork-grid {
+    columns: 5 250px;
   }
 }
 </style>

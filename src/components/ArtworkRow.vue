@@ -51,17 +51,18 @@ const seriesTo = computed(() => ({ name: 'series', params: { name: props.artwork
 
     <RouterLink :to="authorTo" class="artwork-row__author">{{ artwork.author }}</RouterLink>
 
-    <RouterLink :to="seriesTo" class="artwork-row__series">
+    <RouterLink v-if="rank === 0" :to="seriesTo" class="artwork-row__series">
       <span class="artwork-row__dot" :style="{ background: tone }" aria-hidden="true"></span>
       {{ artwork.series }}
     </RouterLink>
 
-    <div v-if="showTags" class="artwork-row__tags">
+    <div v-if="rank === 0 && showTags" class="artwork-row__tags">
       <RouterLink
         v-for="tag in artwork.tags.slice(0, 2)"
         :key="tag"
         :to="{ name: 'gallery', query: { tag } }"
         class="tag"
+        :title="tag"
       >
         {{ tag }}
       </RouterLink>
@@ -86,7 +87,7 @@ const seriesTo = computed(() => ({ name: 'series', params: { name: props.artwork
 .artwork-row {
   display: grid;
   grid-template-columns:
-    minmax(0, 2.2fr) minmax(90px, 0.8fr) minmax(90px, 0.8fr) minmax(0, 1.35fr) 82px
+    82px minmax(0, 2.2fr) minmax(90px, 0.8fr) minmax(90px, 0.8fr) minmax(0, 1.35fr) 82px
     38px;
   gap: 18px;
   align-items: center;
@@ -100,13 +101,12 @@ const seriesTo = computed(() => ({ name: 'series', params: { name: props.artwork
 }
 
 .artwork-row--ranked {
-  grid-template-columns: 48px 82px minmax(0, 2fr) minmax(0, 0.8fr) 90px 38px;
+  grid-template-columns: 48px 82px minmax(0, 2fr) minmax(80px, 0.7fr) 82px 38px;
 }
 
 .artwork-row__rank {
   font-family: var(--font-display);
   font-size: 1.5rem;
-  font-style: italic;
   color: var(--faint);
 }
 
@@ -181,7 +181,9 @@ const seriesTo = computed(() => ({ name: 'series', params: { name: props.artwork
 }
 
 .artwork-row__tags .tag {
-  max-width: 100px;
+  flex: 0 1 auto;
+  max-width: 118px;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -202,7 +204,7 @@ const seriesTo = computed(() => ({ name: 'series', params: { name: props.artwork
 
 @media (max-width: 1080px) {
   .artwork-row {
-    grid-template-columns: minmax(0, 1fr) 90px 38px;
+    grid-template-columns: minmax(0, 1fr) 38px;
   }
 
   .artwork-row--ranked {

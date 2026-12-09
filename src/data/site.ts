@@ -1,28 +1,37 @@
+import statsData from '@/data/stats.json'
+import type { GalleryStats } from '@/data/types'
+
 export interface SeriesMeta {
   description: string
   tone: string
 }
 
+const siteStats = statsData as GalleryStats
+
 export const SITE = {
   name: 'Pising',
   chineseName: '私选插画收藏馆',
   tagline: '把喜欢的画，收进一座小小的美术馆。',
-  description:
-    'Pising 是一座私人的插画收藏馆，收录 60 幅来自 Pixiv 的插画，按系列、作者与标签浏览。',
+  description: `Pising 是一座私人的插画收藏馆，收录 ${siteStats.artworks} 幅来自 Pixiv 的插画，按系列、作者与标签浏览。`,
   author: 'Singing-Shadow',
   url: import.meta.env.VITE_SITE_URL ?? 'https://singing-shadow.github.io',
   github: 'https://github.com/Singing-Shadow/Singing-Shadow.github.io',
   pixiv: 'https://www.pixiv.net',
-  arcaeaWiki: 'https://arcwiki.mcd.blue',
+  arcaeaWiki: 'https://wiki.arcaea.cn/',
   startedYear: 2024,
-  version: '1.0.0',
+  version: '1.1.0',
   downloadPasscode: import.meta.env.VITE_DOWNLOAD_PASSCODE ?? '616',
   heroId: 1,
   featuredIds: [16, 42, 21],
   friendLinks: [
+    {
+      label: '题库答题系统',
+      href: 'http://159.75.85.244/',
+      note: 'Vue 3 + Fastify · Basic Auth（用户名 admin）',
+    },
     { label: 'Dylan Yu', href: 'https://dylanyu233.rbind.io', note: '设计 / 前端' },
     { label: 'MrRightXingYue', href: 'https://github.com/MrRightXingYue', note: 'GitHub' },
-    { label: 'Arcaea Wiki', href: 'https://arcwiki.mcd.blue', note: 'Arcaea 资料站' },
+    { label: 'Arcaea Wiki', href: 'https://wiki.arcaea.cn/', note: 'Arcaea 资料站' },
     { label: 'Pixiv', href: 'https://www.pixiv.net', note: '作品来源' },
   ],
   spotlights: [

@@ -24,13 +24,21 @@ describe('ArtworkGrid', () => {
 })
 
 describe('ArtworkRow', () => {
-  it('renders rank, tags and popularity', async () => {
+  it('renders a rank and hides tag chips in ranked mode', async () => {
     const { wrapper } = await mountWithRouter(ArtworkRow, {
       props: { artwork: getArtwork(16)!, rank: 1, showTags: true },
     })
     expect(wrapper.get('.artwork-row__rank').text()).toBe('01')
-    expect(wrapper.text()).toContain('solo exhibition')
+    expect(wrapper.find('.artwork-row__tags').exists()).toBe(false)
     expect(wrapper.text()).toContain('4 万')
+  })
+
+  it('renders tags in the normal list layout', async () => {
+    const { wrapper } = await mountWithRouter(ArtworkRow, {
+      props: { artwork: getArtwork(16)!, showTags: true },
+    })
+    expect(wrapper.find('.artwork-row__tags').exists()).toBe(true)
+    expect(wrapper.text()).toContain('solo exhibition')
   })
 
   it('can hide tags', async () => {

@@ -4,7 +4,7 @@
 
 **把喜欢的画，收进一座小小的美术馆。**
 
-一座私人的插画收藏馆，收录 **60 幅**来自 Pixiv 的插画、**64 张**图像、**35 位**作者与 **10 个**系列。
+一座私人的插画收藏馆，收录 **76 幅**来自 Pixiv 的插画、**86 张**图像、**35 位**作者与 **10 个**系列。
 
 [![CI](https://github.com/Singing-Shadow/Singing-Shadow.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/Singing-Shadow/Singing-Shadow.github.io/actions/workflows/ci.yml)
 [![Deploy](https://github.com/Singing-Shadow/Singing-Shadow.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/Singing-Shadow/Singing-Shadow.github.io/actions/workflows/deploy.yml)
@@ -25,6 +25,7 @@ Pising 最初是 2024 年的一个手写静态网页，后来用 Vue 重写过�
 - 作品、原图、缩略图、元数据与构建脚本全部在同一个仓库；
 - 前端是 Vue 3 + TypeScript + Vite，部署在 GitHub Pages；
 - 浏览体验参考 Pixiv：系列 / 作者 / 标签、热度、收藏与作品详情；
+- 通过 Pixiv 补充同作者作品，记录实际书签、来源链接与作者主页；
 - 但没有推荐算法、没有账号系统、没有信息流，只有一份私人的偏爱。
 
 > 所有插画版权归原作者所有。本站仅作个人收藏与展示，不提供商业授权。
@@ -37,10 +38,10 @@ Pising 最初是 2024 年的一个手写静态网页，后来用 Vue 重写过�
 | 作品详情   | 多图切换、缩略图、分辨率与体积、标签、作者入口、相关作品、上一幅 / 下一幅       |
 | 搜索       | `Ctrl / Cmd + K` 全局面板，作品 / 作者 / 系列 / 标签分组，方向键 + Enter 操作   |
 | 作者与系列 | 独立的作者页与系列页，按热度或时间浏览                                          |
-| 热度榜     | 从 Pixiv 收藏标签推算的热度排名，明确标注“仅供浏览参考”                         |
+| 热度榜     | 新作品读取 Pixiv 实际书签数，旧作品按收藏标签推算，并明确标注参考性质           |
 | 收藏       | 本地收藏、跨标签同步、收藏筛选、导出 JSON、清空可撤销                           |
 | 观看       | 全屏灯箱、键盘切换、原图直链、下载密码弹窗（多图自动 ZIP）                      |
-| 主题       | 浅色 / 深色 / 跟随系统，首屏无闪烁，同步 `theme-color`                          |
+| 主题       | 浅色 / 樱花粉 / 深色 / 跟随系统，首屏无闪烁，同步 `theme-color`                 |
 | 无障碍     | 跳转链接、语义化标题、焦点管理、弹层焦点锁、键盘操作、减少动效、44px 触控区域   |
 | 性能       | 多尺寸 WebP + `srcset` + LQIP + 主色占位、路由级拆分、图片懒加载                |
 | 工程       | ESLint、Prettier、vue-tsc、Vitest 覆盖率、CI/CD、CodeQL、Dependabot             |
@@ -50,6 +51,12 @@ Pising 最初是 2024 年的一个手写静态网页，后来用 Vue 重写过�
 | 画廊                              | 作品详情                           |
 | --------------------------------- | ---------------------------------- |
 | ![画廊](docs/preview-gallery.png) | ![作品详情](docs/preview-work.png) |
+
+| 本期精选                                     | 热度榜前三                                  |
+| -------------------------------------------- | ------------------------------------------- |
+| ![本期精选](docs/preview-home-spotlight.png) | ![热度榜](docs/preview-ranking-top3.png)    |
+| 界面与气质                                   | 樱花粉主题                                  |
+| ![界面与气质](docs/preview-about-design.png) | ![樱花粉主题](docs/preview-sakura-home.png) |
 
 | 移动端首页                                  | 移动端画廊                                     |
 | ------------------------------------------- | ---------------------------------------------- |
@@ -63,9 +70,9 @@ Pising 最初是 2024 年的一个手写静态网页，后来用 Vue 重写过�
 | -------- | ---------------------------------------------------------------------- |
 | 前端     | Vue 3.5（组合式 API + `<script setup>`）、Vue Router 4、TypeScript 5.9 |
 | 构建     | Vite 7、路由级代码拆分、静态产物                                       |
-| 样式     | 原生 CSS、CSS 变量设计系统、容器与断点、深浅色主题                     |
+| 样式     | 原生 CSS、CSS 变量设计系统、容器与断点、浅色 / 樱花粉 / 深色主题       |
 | 图标     | `@lucide/vue`                                                          |
-| 字体     | 本地 Instrument Serif + 系统中文字体栈                                 |
+| 字体     | Microsoft YaHei / PingFang SC 系统无衬线栈，不加载 Web 字体            |
 | 测试     | Vitest 3、`@vue/test-utils`、jsdom、V8 覆盖率                          |
 | 资源管线 | Python + Pillow：WebP 多尺寸、LQIP、主色、OG 封面、品牌图标            |
 | 交付     | GitHub Actions → GitHub Pages；CodeQL；Dependency Review；Dependabot   |
@@ -155,11 +162,11 @@ python scripts/build-media.py
 
 脚本会：
 
-1. 校验 60 幅作品与图片数量；
+1. 校验作品与图片数量（当前 76 幅 / 86 张）；
 2. 为每张图生成 480 / 960 / 1600 / 2400（按原图宽度裁剪）的 WebP；
 3. 生成 24px LQIP（内联 data URI）与主色；
 4. 写入 `src/data/artworks.json`、`authors.json`、`series.json`、`stats.json`；
-5. 为 59、60 号多图作品生成 ZIP；
+5. 为多图作品生成 ZIP；
 6. 重建品牌图标与 OG 封面可运行 `python scripts/build-brand.py`。
 
 首次把旧仓库的图片导入：
@@ -187,13 +194,13 @@ python scripts/build-media.py --source path/to/legacy-picture
 npm run verify
 ```
 
-当前覆盖：148 个测试，语句 / 行覆盖率约 96%，分支约 86%，函数约 85%。覆盖率门槛写在 `vitest.config.ts`，CI 会强制检查。
+当前覆盖：153 个测试，语句 / 行覆盖率约 96%，分支约 87%，函数约 85%。覆盖率门槛写在 `vitest.config.ts`，CI 会强制检查。
 
 测试覆盖：
 
-- 目录完整性（60 幅 / 64 张 / 文件存在 / 尺寸与来源）；
+- 目录完整性（76 幅 / 86 张 / 文件存在 / 尺寸与来源）；
 - 搜索、筛选、排序、URL 参数往返；
-- 收藏、主题、搜索面板、Toast、滚动锁、焦点陷阱、页面 Meta；
+- 收藏、主题（含樱花粉）、搜索面板、Toast、滚动锁、焦点陷阱、页面 Meta；
 - 卡片、图片、筛选栏、搜索面板、灯箱、下载弹窗、页头页脚；
 - 所有页面的渲染与关键交互。
 
@@ -207,7 +214,14 @@ npm run verify
 - 支持 `prefers-reduced-motion`；
 - 图片使用 `width` / `height` + 宽高比避免 CLS，首屏图 `fetchpriority="high"`；
 - 生产构建按路由拆分，图标与 Vue 运行时单独分包；
-- 主题内联脚本在样式前执行，避免首屏闪白。
+- 主题内联脚本在样式前执行，避免首屏闪白；
+- 横屏 / 竖屏 / 超宽屏使用不同布局；窗口比例切换时复用已加载图片，不重建组件。
+
+## Pixiv 数据维护
+
+- 作者映射在 `scripts/source/pixiv-authors.json`，新作品的来源信息写在 `scripts/source/artworks.meta.json` 的 `pixiv` 字段；
+- 新导入的原图会经 `python scripts/compress-new-originals.py` 转为高质量 WebP（最长边 3200px），避免仓库被超大 PNG 撑大；
+- 作品详情与作者页会展示 Pixiv 来源链接与书签数据。
 
 ## 致谢与版权
 
@@ -224,4 +238,5 @@ npm run verify
 - 旧版本：仓库的 Git 历史（本次重构前的 `main`）
 - 早期 Vue 尝试：<https://github.com/Singing-Shadow/vue-t>
 - Pixiv：<https://www.pixiv.net>
-- Arcaea Wiki：<https://arcwiki.mcd.blue>
+- Arcaea Wiki：<https://wiki.arcaea.cn/>
+- 题库答题系统：<http://159.75.85.244/>

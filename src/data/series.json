@@ -1,24 +1,31 @@
 [
   {
     "name": "Arcaea",
-    "count": 25,
-    "popularity": 10000,
-    "coverId": 33,
+    "count": 34,
+    "popularity": 27488,
+    "coverId": 67,
     "topAuthor": "MiyU"
   },
   {
     "name": "原创",
-    "count": 15,
+    "count": 18,
     "popularity": 300000,
     "coverId": 42,
     "topAuthor": "Mika Pikazo"
   },
   {
     "name": "Pokemon",
-    "count": 8,
+    "count": 9,
     "popularity": 5000,
     "coverId": 3,
-    "topAuthor": "MiyU"
+    "topAuthor": "かんな"
+  },
+  {
+    "name": "东方Project",
+    "count": 5,
+    "popularity": 51509,
+    "coverId": 72,
+    "topAuthor": "羽々斬"
   },
   {
     "name": "Charlotte",
@@ -26,13 +33,6 @@
     "popularity": 1000,
     "coverId": 60,
     "topAuthor": "友利厨"
-  },
-  {
-    "name": "东方Project",
-    "count": 3,
-    "popularity": 30000,
-    "coverId": 26,
-    "topAuthor": "Uroam"
   },
   {
     "name": "らき☆すた",
@@ -43,9 +43,9 @@
   },
   {
     "name": "四月は君の嘘",
-    "count": 1,
-    "popularity": 0,
-    "coverId": 29,
+    "count": 2,
+    "popularity": 2025,
+    "coverId": 74,
     "topAuthor": "カカポ"
   },
   {

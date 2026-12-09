@@ -31,6 +31,8 @@ const spotlights = computed(() =>
     .map((spotlight) => ({ ...spotlight, artwork: artworksById.get(spotlight.id) }))
     .filter((item) => item.artwork !== undefined),
 )
+const featureSpotlight = computed(() => spotlights.value[0])
+const sideSpotlights = computed(() => spotlights.value.slice(1))
 const ranking = computed(() => popularArtworks.slice(0, 5))
 const today = dailyArtwork()
 const recent = computed(() => newestArtworks.slice(0, 8))
@@ -144,15 +146,26 @@ function randomWork(): void {
           link-to="/gallery"
           link-label="浏览全部作品"
         />
-        <div class="spotlight-grid">
+        <div v-if="featureSpotlight" class="spotlight-layout">
           <SpotlightCard
-            v-for="(item, index) in spotlights"
-            :key="item.id"
-            :artwork="item.artwork!"
-            :kicker="item.kicker"
-            :note="item.note"
-            :index="index"
+            class="spotlight-layout__feature"
+            :artwork="featureSpotlight.artwork!"
+            :kicker="featureSpotlight.kicker"
+            :note="featureSpotlight.note"
+            :index="0"
+            variant="feature"
           />
+          <div class="spotlight-layout__side">
+            <SpotlightCard
+              v-for="(item, index) in sideSpotlights"
+              :key="item.id"
+              :artwork="item.artwork!"
+              :kicker="item.kicker"
+              :note="item.note"
+              :index="index + 1"
+              variant="side"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -163,7 +176,7 @@ function randomWork(): void {
           <SectionHeading
             eyebrow="Popular"
             title="被收藏最多的画"
-            description="根据 Pixiv 收藏标签推算的热度，仅供浏览参考。"
+            description="新收录作品读取 Pixiv 实际书签数，旧作品按收藏标签推算，仅供浏览参考。"
             link-to="/ranking"
             link-label="完整排行榜"
           />
@@ -173,6 +186,7 @@ function randomWork(): void {
               :key="artwork.id"
               :artwork="artwork"
               :rank="index + 1"
+              :show-tags="false"
             />
           </div>
         </div>
@@ -180,8 +194,8 @@ function randomWork(): void {
         <aside v-reveal class="about-card">
           <div class="about-card__art">
             <img
-              :src="assetUrl('brand/kou.webp')"
-              alt="Pising 看板娘 Kou"
+              :src="assetUrl('brand/partner-93.webp')"
+              alt="Pising 看板娘"
               width="260"
               height="260"
             />
@@ -274,7 +288,7 @@ function randomWork(): void {
   margin-top: 20px;
   font-family: var(--font-display);
   font-size: clamp(2.9rem, 6vw, 5.4rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.035em;
   color: var(--ink);
@@ -282,7 +296,6 @@ function randomWork(): void {
 
 .hero__title-accent {
   color: var(--brand-ink);
-  font-style: italic;
 }
 
 .hero__lede {
@@ -312,7 +325,7 @@ function randomWork(): void {
 .hero__stat strong {
   font-family: var(--font-display);
   font-size: 1.6rem;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1;
   color: var(--ink);
 }
@@ -489,15 +502,17 @@ function randomWork(): void {
   opacity: 0.7;
 }
 
-.spotlight-grid {
+.spotlight-layout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 3vw, 36px);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(18px, 2.6vw, 34px);
   align-items: start;
 }
 
-.spotlight-grid > :nth-child(2) {
-  margin-top: 52px;
+.spotlight-layout__side {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.4vw, 30px);
 }
 
 .home__split {
@@ -545,7 +560,7 @@ function randomWork(): void {
   margin-top: 60px;
   font-family: var(--font-display);
   font-size: clamp(1.7rem, 2.6vw, 2.2rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.25;
 }
 
@@ -633,18 +648,13 @@ function randomWork(): void {
 }
 
 @media (max-width: 900px) {
-  .spotlight-grid {
+  .spotlight-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .spotlight-layout__side {
+    display: grid;
     grid-template-columns: 1fr 1fr;
-  }
-
-  .spotlight-grid > :nth-child(2) {
-    margin-top: 0;
-  }
-
-  .spotlight-grid > :nth-child(3) {
-    grid-column: span 2;
-    width: min(100%, 420px);
-    margin-inline: auto;
   }
 }
 
@@ -669,12 +679,8 @@ function randomWork(): void {
     flex: 1;
   }
 
-  .spotlight-grid {
+  .spotlight-layout__side {
     grid-template-columns: 1fr;
-  }
-
-  .spotlight-grid > :nth-child(3) {
-    grid-column: auto;
   }
 
   .series-grid {
@@ -687,6 +693,77 @@ function randomWork(): void {
 
   .about-card__art {
     width: 120px;
+  }
+}
+
+/* Landscape phones / short windows: keep the hero above the fold. */
+@media (orientation: landscape) and (max-height: 620px) {
+  .hero {
+    padding-top: 18px;
+    padding-bottom: 32px;
+  }
+
+  .hero__grid {
+    gap: 32px;
+  }
+
+  .hero__title {
+    margin-top: 10px;
+    font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  }
+
+  .hero__lede {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .hero__stats {
+    margin-top: 16px;
+  }
+
+  .hero__actions {
+    margin-top: 18px;
+  }
+
+  .hero__daily {
+    margin-top: 14px;
+  }
+
+  .hero__visual {
+    padding: 0;
+  }
+
+  .hero__art {
+    width: min(100%, 340px);
+  }
+
+  .hero__vertical,
+  .hero__ring {
+    display: none;
+  }
+
+  .spotlight-layout__feature :deep(.spotlight-card__media .artwork-image) {
+    aspect-ratio: 16 / 10 !important;
+  }
+}
+
+/* Ultra-wide: keep the feature and side column proportionate. */
+@media (min-aspect-ratio: 2 / 1) and (min-width: 1200px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  }
+
+  .hero__art {
+    width: min(100%, 460px);
+  }
+
+  .spotlight-layout {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  }
+
+  .series-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 </style>

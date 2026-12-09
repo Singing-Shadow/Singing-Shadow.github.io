@@ -22,6 +22,11 @@ const tone = computed(() => seriesMeta(props.artwork.series).tone)
 const segments = computed(() => highlightSegments(props.artwork.title, props.query))
 const workTo = computed(() => ({ name: 'work', params: { id: props.artwork.id } }))
 const authorTo = computed(() => ({ name: 'author', params: { name: props.artwork.author } }))
+const popularityTitle = computed(() =>
+  props.artwork.pixiv && props.artwork.pixiv.bookmarks === props.artwork.popularity
+    ? 'Pixiv 书签'
+    : 'Pixiv 收藏标签推算',
+)
 </script>
 
 <template>
@@ -65,7 +70,7 @@ const authorTo = computed(() => ({ name: 'author', params: { name: props.artwork
       </RouterLink>
       <div class="artwork-card__sub">
         <RouterLink :to="authorTo" class="artwork-card__author">{{ artwork.author }}</RouterLink>
-        <span v-if="artwork.popularity > 0" class="artwork-card__pop" :title="`Pixiv 收藏标签推算`">
+        <span v-if="artwork.popularity > 0" class="artwork-card__pop" :title="popularityTitle">
           <Flame :size="12" aria-hidden="true" />
           {{ formatPopularity(artwork.popularity) }}
         </span>
@@ -83,10 +88,12 @@ const authorTo = computed(() => ({ name: 'author', params: { name: props.artwork
 
 .artwork-card__frame {
   position: relative;
+  isolation: isolate;
 }
 
 .artwork-card__media {
   position: relative;
+  z-index: 1;
   display: block;
   overflow: hidden;
   background: var(--bg-subtle);
@@ -181,6 +188,7 @@ const authorTo = computed(() => ({ name: 'author', params: { name: props.artwork
   position: absolute;
   right: 10px;
   bottom: 10px;
+  z-index: 6;
   opacity: 0;
   transform: translateY(4px);
   transition:

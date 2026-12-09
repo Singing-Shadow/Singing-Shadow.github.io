@@ -2,6 +2,7 @@ import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 
 import HomeView from '@/views/HomeView.vue'
+import { stats } from '@/data/catalog'
 import { mountWithRouter } from '@/test/router'
 
 describe('HomeView', () => {
@@ -13,7 +14,7 @@ describe('HomeView', () => {
     expect(wrapper.findAll('.series-card')).toHaveLength(10)
     expect(wrapper.findAll('.artwork-card')).toHaveLength(8)
     expect(wrapper.text()).toContain('今日一画')
-    expect(wrapper.text()).toContain('60')
+    expect(wrapper.text()).toContain(String(stats.artworks))
   })
 
   it('navigates to a random artwork', async () => {

@@ -15,6 +15,17 @@ export interface ArtworkImage {
   sources: ImageSource[]
 }
 
+export interface PixivSource {
+  illustId: string
+  url: string
+  authorId: string
+  authorUrl: string
+  bookmarks: number
+  views: number
+  createDate: string | null
+  pageCount: number
+}
+
 export interface Artwork {
   id: number
   title: string
@@ -26,6 +37,7 @@ export interface Artwork {
   downloadZip: string | null
   cover: ArtworkImage
   images: ArtworkImage[]
+  pixiv?: PixivSource
 }
 
 export interface AuthorSummary {
@@ -34,6 +46,8 @@ export interface AuthorSummary {
   popularity: number
   latestId: number
   topSeries: string
+  pixivUserId?: string
+  pixivUrl?: string
 }
 
 export interface SeriesSummary {

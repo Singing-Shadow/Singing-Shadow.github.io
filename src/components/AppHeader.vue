@@ -8,6 +8,7 @@ import ThemeSwitcher from '@/components/ThemeSwitcher.vue'
 import { useBodyScrollLock } from '@/composables/useBodyScrollLock'
 import { useFavorites } from '@/composables/useFavorites'
 import { useSearchPalette } from '@/composables/useSearchPalette'
+import { stats } from '@/data/catalog'
 
 const route = useRoute()
 const favorites = useFavorites()
@@ -125,7 +126,9 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
             </span>
           </RouterLink>
         </nav>
-        <p class="mobile-menu__note">60 幅插画 · 10 个系列 · 35 位作者</p>
+        <p class="mobile-menu__note">
+          {{ stats.artworks }} 幅插画 · {{ stats.series }} 个系列 · {{ stats.authors }} 位作者
+        </p>
       </div>
     </Transition>
   </header>

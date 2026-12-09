@@ -47,7 +47,7 @@ withDefaults(
   margin-top: 14px;
   font-family: var(--font-display);
   font-size: clamp(2.8rem, 6.5vw, 5rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 0.98;
   letter-spacing: -0.03em;
 }

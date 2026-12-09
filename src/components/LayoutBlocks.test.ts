@@ -8,12 +8,13 @@ import SectionHeading from '@/components/SectionHeading.vue'
 import SeriesCard from '@/components/SeriesCard.vue'
 import SpotlightCard from '@/components/SpotlightCard.vue'
 import { getArtwork, series } from '@/data/catalog'
+import { stats } from '@/data/catalog'
 import { mountWithRouter } from '@/test/router'
 
 describe('layout building blocks', () => {
   it('renders the footer navigation and stats', async () => {
     const { wrapper } = await mountWithRouter(AppFooter)
-    expect(wrapper.text()).toContain('60 幅作品')
+    expect(wrapper.text()).toContain(`${stats.artworks} 幅作品`)
     expect(wrapper.text()).toContain('全部作品')
     expect(wrapper.text()).toContain('Vue 3')
   })

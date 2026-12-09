@@ -71,7 +71,7 @@ withDefaults(
 .brand__name {
   font-family: var(--font-display);
   font-size: 1.62rem;
-  font-style: italic;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
 }

@@ -7,12 +7,16 @@ import ArtworkImage from '@/components/ArtworkImage.vue'
 import type { Artwork } from '@/data/types'
 import { seriesMeta } from '@/data/site'
 
-const props = defineProps<{
-  artwork: Artwork
-  kicker: string
-  note: string
-  index: number
-}>()
+const props = withDefaults(
+  defineProps<{
+    artwork: Artwork
+    kicker: string
+    note: string
+    index: number
+    variant?: 'feature' | 'side'
+  }>(),
+  { variant: 'feature' },
+)
 
 const workTo = computed(() => ({ name: 'work', params: { id: props.artwork.id } }))
 const authorTo = computed(() => ({ name: 'author', params: { name: props.artwork.author } }))
@@ -20,12 +24,16 @@ const tone = computed(() => seriesMeta(props.artwork.series).tone)
 </script>
 
 <template>
-  <article class="spotlight-card">
+  <article class="spotlight-card" :class="`spotlight-card--${variant}`">
     <RouterLink :to="workTo" class="spotlight-card__media">
       <ArtworkImage
         :image="artwork.cover"
         :alt="`${artwork.title} — ${artwork.author}`"
-        sizes="(max-width: 700px) 88vw, (max-width: 1100px) 44vw, 31vw"
+        :sizes="
+          variant === 'feature'
+            ? '(max-width: 700px) 88vw, (max-width: 1100px) 90vw, 48vw'
+            : '(max-width: 700px) 88vw, (max-width: 1100px) 46vw, 30vw'
+        "
       />
       <span class="spotlight-card__shade" aria-hidden="true"></span>
       <span class="spotlight-card__kicker">{{ kicker }}</span>
@@ -65,6 +73,25 @@ const tone = computed(() => seriesMeta(props.artwork.series).tone)
 .spotlight-card__media :deep(.artwork-image) {
   aspect-ratio: 4 / 5 !important;
   transition: transform 0.8s var(--ease-out);
+}
+
+.spotlight-card--side .spotlight-card__media :deep(.artwork-image) {
+  aspect-ratio: 4 / 3 !important;
+}
+
+.spotlight-card--side .spotlight-card__body {
+  padding-top: 12px;
+}
+
+.spotlight-card--side .spotlight-card__title {
+  font-size: clamp(1.15rem, 1.7vw, 1.35rem);
+}
+
+.spotlight-card--side .spotlight-card__note {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .spotlight-card__media:hover :deep(.artwork-image) {
@@ -107,7 +134,6 @@ const tone = computed(() => seriesMeta(props.artwork.series).tone)
   right: 14px;
   font-family: var(--font-display);
   font-size: 0.8rem;
-  font-style: italic;
   letter-spacing: 0.04em;
 }
 
@@ -180,11 +206,5 @@ const tone = computed(() => seriesMeta(props.artwork.series).tone)
   font-size: 0.82rem;
   line-height: 1.7;
   color: var(--muted);
-}
-
-@media (max-width: 900px) {
-  .spotlight-card:nth-child(2) {
-    margin-top: 0;
-  }
 }
 </style>
