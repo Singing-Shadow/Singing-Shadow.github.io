@@ -314,6 +314,18 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
               <dt>Pixiv 书签</dt>
               <dd>{{ formatPopularity(artwork.pixiv.bookmarks) }}</dd>
             </div>
+            <div v-if="artwork.pixiv && (artwork.pixiv.likes ?? 0) > 0">
+              <dt>Pixiv 点赞</dt>
+              <dd>{{ formatPopularity(artwork.pixiv.likes ?? 0) }}</dd>
+            </div>
+            <div v-if="artwork.pixiv && artwork.pixiv.views > 0">
+              <dt>Pixiv 浏览</dt>
+              <dd>{{ formatPopularity(artwork.pixiv.views) }}</dd>
+            </div>
+            <div v-if="artwork.pixiv?.rankingSource">
+              <dt>入榜记录</dt>
+              <dd>{{ artwork.pixiv.rankingSource }}</dd>
+            </div>
           </dl>
 
           <div class="work-tags">

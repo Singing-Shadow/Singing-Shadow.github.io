@@ -28,9 +28,12 @@ const segments = computed(() => highlightSegments(props.artwork.title, props.que
 const workTo = computed(() => ({ name: 'work', params: { id: props.artwork.id } }))
 const authorTo = computed(() => ({ name: 'author', params: { name: props.artwork.author } }))
 const popularityTitle = computed(() =>
-  props.artwork.pixiv && props.artwork.pixiv.bookmarks === props.artwork.popularity
+  props.artwork.pixiv?.bookmarks
     ? 'Pixiv 书签'
     : 'Pixiv 收藏标签推算',
+)
+const displayPopularity = computed(
+  () => props.artwork.pixiv?.bookmarks || props.artwork.popularity,
 )
 </script>
 
@@ -88,9 +91,9 @@ const popularityTitle = computed(() =>
       </RouterLink>
       <div class="artwork-card__sub">
         <RouterLink :to="authorTo" class="artwork-card__author">{{ artwork.author }}</RouterLink>
-        <span v-if="artwork.popularity > 0" class="artwork-card__pop" :title="popularityTitle">
+        <span v-if="displayPopularity > 0" class="artwork-card__pop" :title="popularityTitle">
           <Flame :size="12" aria-hidden="true" />
-          {{ formatPopularity(artwork.popularity) }}
+          {{ formatPopularity(displayPopularity) }}
         </span>
       </div>
     </div>

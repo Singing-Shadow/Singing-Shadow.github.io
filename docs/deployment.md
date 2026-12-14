@@ -12,16 +12,18 @@
 `deploy.yml` 会：
 
 - `npm ci`；
-- `npm run build`（含 postbuild 的 404 / sitemap / robots / 资源校验）；
+- `npm run build`（含 postbuild 的 404 / robots / 资源校验；不生成 sitemap）；
 - `actions/configure-pages`；
 - 上传 `dist/` 为 Pages artifact；
 - 使用 `actions/deploy-pages` 发布。
+
+> 站点是私人分享画廊：`index.html` 与运行时 Meta 始终带 `noindex, nofollow, noarchive, nosnippet, noimageindex`，`robots.txt` 为 `Disallow: /`。这不能阻止别人直接转发链接，但会尽量降低被搜索引擎收录的概率。GitHub 仓库本身的公开性无法由前端控制。
 
 ## 2. 环境变量
 
 | 名称                     | 默认                               | 作用                            |
 | ------------------------ | ---------------------------------- | ------------------------------- |
-| `SITE_URL`               | `https://singing-shadow.github.io` | postbuild 生成 sitemap / robots |
+| `SITE_URL`               | `https://singing-shadow.github.io` | 运行时 canonical / 分享链接     |
 | `VITE_SITE_URL`          | 同上                               | 运行时 canonical / OG / Twitter |
 | `VITE_DOWNLOAD_PASSCODE` | `616`                              | 前端下载密码（非安全边界）      |
 
@@ -39,7 +41,7 @@
 如果站点部署在子路径（例如项目页 `/<repo>/`），需要：
 
 - 设置 `VITE_BASE=/<repo>/`；
-- 作者 / 系列 / 作品 URL 与 sitemap 的 `SITE_URL` 使用完整站点地址；
+- 作者 / 系列 / 作品 URL 与 `SITE_URL` 使用完整站点地址；
 - 检查 `public/site.webmanifest` 的 `start_url` 与图标路径；
 - 重新构建并验证刷新深层路由。
 
@@ -49,15 +51,14 @@
 dist/
 ├─ index.html
 ├─ 404.html            # SPA fallback，由 postbuild 生成
-├─ assets/             # 带 hash 的 JS / CSS / 字体
+├─ assets/             # 带 hash 的 JS / CSS
 ├─ media/              # 原图、WebP、ZIP
 ├─ brand/ og/ favicon...
-├─ robots.txt
-├─ sitemap.xml
+├─ robots.txt          # User-agent: * / Disallow: /
 └─ .nojekyll
 ```
 
-`postbuild.mjs` 会验证 283 个响应式文件、原图与 ZIP 都存在，缺失会让构建失败，避免线上出现空图。
+`postbuild.mjs` 会验证所有响应式文件、原图与 ZIP 都存在，缺失会让构建失败，避免线上出现空图。它同时复制 404 fallback、写入禁止抓取的 robots，并删除构建目录里可能残留的 sitemap。
 
 ## 5. 缓存
 

@@ -43,15 +43,22 @@ const tech = [
     note: 'Python + Pillow 生成多尺寸 WebP、LQIP 与 OG 封面。',
   },
   { icon: FileJson, title: '无后端', note: '作品目录是构建期 JSON，搜索与收藏在浏览器内完成。' },
-  { icon: Sparkles, title: '细节', note: '主题、键盘操作、减少动效偏好与移动端适配。' },
+  {
+    icon: Sparkles,
+    title: '细节',
+    note: '8 套主题、36 种字体搭配、随机推荐、置顶收藏与文本目录。',
+  },
 ]
 
 const palette = [
-  { name: 'Pixiv Blue', value: '#0096FA', note: '默认主题的交互色' },
-  { name: 'Sakura Rose', value: '#C84366', note: '樱花粉主题的主色' },
-  { name: 'Sakura Paper', value: '#FFF7F9', note: '樱花粉主题的暖纸底' },
-  { name: 'Ink', value: '#1A1E26', note: '正文与标题' },
-  { name: 'Paper', value: '#FAFBFC', note: '默认主题底色' },
+  { name: 'Sakura Rose', value: '#C13B5C', note: '默认主题：樱花粉' },
+  { name: 'Sky Blue', value: '#0096FA', note: '晴空：Pixiv 蓝' },
+  { name: 'Sea Glass', value: '#0F7B8A', note: '海盐：清透青蓝' },
+  { name: 'Matcha', value: '#4D7A46', note: '抹茶：春绿' },
+  { name: 'Lavender', value: '#6A55B0', note: '暮紫：暮色紫' },
+  { name: 'Sunset', value: '#C25A2E', note: '落日：暖橘' },
+  { name: 'Ink Paper', value: '#7A5A2E', note: '墨纸：赭石' },
+  { name: 'Midnight', value: '#0D1017', note: '深夜：墨蓝' },
 ]
 
 const changelog = [
@@ -60,7 +67,10 @@ const changelog = [
   '新增搜索面板、系列与作者页、热度榜、收藏夹、灯箱、下载密码弹窗与 404 页面。',
   '新增樱花粉主题，收敛字体与首页 / 排行 / 关于 / 收藏页布局，修复收藏按钮与响应式资源复用。',
   '通过 Pixiv 补充同作者作品，补充书签数据、来源链接与作者主页。',
-  '加入浅色 / 深色 / 樱花粉 / 跟随系统主题、键盘快捷键、减少动效支持与完整移动端布局。',
+  '第三轮：樱花粉设为默认主题并扩展至 8 套配色；标题与正文字体独立搭配（36 种组合 + 6 个预设）。',
+  '新增 VIIM 看板娘引路、首页随机推荐、搜索分类与热门词、纯文本总目录、收藏置顶、六类排行榜。',
+  '通过 Pixiv 日 / 周 / 月榜与高人气标签补充高质量作品，完善点赞、收藏、浏览、入榜记录与 95 位作者资料。',
+  '全站默认 noindex、robots 禁止抓取；移除 sitemap，降低被搜索引擎收录的概率。',
   '补齐 ESLint、Prettier、Vitest 覆盖率、GitHub Actions CI 与 Pages 自动部署。',
 ]
 </script>
@@ -132,6 +142,10 @@ const changelog = [
         <div>
           <strong>{{ stats.popular }}</strong>
           <span>幅有热度记录</span>
+        </div>
+        <div>
+          <strong>{{ stats.withPixiv }}</strong>
+          <span>幅有 Pixiv 数据</span>
         </div>
       </div>
     </section>
@@ -261,9 +275,9 @@ const changelog = [
                 <h3>颜色</h3>
               </div>
               <p>
-                以 Pixiv
-                蓝作为默认交互色，同时提供从旧站延续下来的樱花粉主题：暖纸底、深玫瑰色按钮，
-                保留当初那种柔软但清晰的观感。深色模式则回到安静的墨黑。
+                共 8
+                套配色：樱花粉（默认）、晴空、海盐、抹茶、暮紫、落日、墨纸与深夜。每套都重新调过正文、
+                次级文字与按钮的对比度，可以在页头的调色盘菜单里随时切换。
               </p>
               <div class="swatches">
                 <div v-for="color in palette" :key="color.name" class="swatch">
@@ -281,8 +295,9 @@ const changelog = [
                 <h3>字体</h3>
               </div>
               <p>
-                全站以 Microsoft YaHei / PingFang SC 等系统无衬线为主，标题只做加粗与字号层级，
-                不再使用艺术衬线字体；阅读回到内容本身，也避免额外的字体下载。
+                默认使用 Microsoft YaHei / PingFang SC
+                等系统无衬线；标题与正文可以分开选择黑体、宋体、楷体、 圆体、等宽与西文衬线，共 36
+                种组合，也提供 6 个快速预设。全部走系统字体，不额外下载字体文件。
               </p>
               <p class="type-sample">Pising</p>
               <p class="type-sample type-sample--cn">把喜欢的画，收进一座小小的美术馆。</p>
@@ -527,7 +542,7 @@ const changelog = [
 
 .about-stats {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--line);

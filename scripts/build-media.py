@@ -366,6 +366,7 @@ def main() -> int:
                 "views": int(pixiv.get("views", 0)),
                 "createDate": pixiv.get("createDate"),
                 "pageCount": int(pixiv.get("pageCount", 1)),
+                "rankingSource": pixiv.get("rankingSource"),
             }
         artworks.append(artwork)
         all_tags.update(tags)

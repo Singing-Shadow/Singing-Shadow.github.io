@@ -25,6 +25,7 @@ export interface PixivSource {
   views: number
   createDate: string | null
   pageCount: number
+  rankingSource?: string | null
 }
 
 export interface Artwork {

@@ -20,7 +20,7 @@ export const SITE = {
   arcaeaWiki: 'https://wiki.arcaea.cn/',
   arcaeaVimm: 'https://wiki.arcaea.cn/index.php?title=VIIM',
   startedYear: 2024,
-  version: '1.1.0',
+  version: '1.2.0',
   downloadPasscode: import.meta.env.VITE_DOWNLOAD_PASSCODE ?? '616',
   heroId: 1,
   featuredIds: [16, 42, 21],
