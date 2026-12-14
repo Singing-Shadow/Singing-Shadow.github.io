@@ -13,7 +13,9 @@ describe('HomeView', () => {
     expect(wrapper.findAll('.ranking-list .artwork-row')).toHaveLength(5)
     expect(wrapper.findAll('.series-card')).toHaveLength(10)
     expect(wrapper.findAll('.artwork-card')).toHaveLength(8)
-    expect(wrapper.text()).toContain('今日一画')
+    expect(wrapper.find('.random-pick').exists()).toBe(true)
+    expect(wrapper.text()).toContain('今日随机推荐')
+    expect(wrapper.text()).toContain('VIIM')
     expect(wrapper.text()).toContain(String(stats.artworks))
   })
 

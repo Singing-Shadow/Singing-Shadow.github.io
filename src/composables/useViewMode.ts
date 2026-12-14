@@ -7,7 +7,8 @@ export const VIEW_KEY = 'pising:view:v1'
 function readView(): ViewMode {
   if (typeof window === 'undefined') return 'grid'
   try {
-    return window.localStorage.getItem(VIEW_KEY) === 'list' ? 'list' : 'grid'
+    const saved = window.localStorage.getItem(VIEW_KEY)
+    return saved === 'list' || saved === 'text' ? saved : 'grid'
   } catch {
     return 'grid'
   }
@@ -26,7 +27,9 @@ export function useViewMode() {
   }
 
   function toggleView(): void {
-    setView(view.value === 'grid' ? 'list' : 'grid')
+    const order: ViewMode[] = ['grid', 'list', 'text']
+    const next = order[(order.indexOf(view.value) + 1) % order.length] as ViewMode
+    setView(next)
   }
 
   return { view, setView, toggleView }

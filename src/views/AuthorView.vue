@@ -1,6 +1,17 @@
 <script setup lang="ts">
-import { ArrowUpRight, ChevronRight, Flame } from '@lucide/vue'
-import { computed } from 'vue'
+import {
+  ArrowUpRight,
+  BookOpen,
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
+  Flame,
+  Globe,
+  Heart,
+  Link2,
+  ThumbsUp,
+} from '@lucide/vue'
+import { computed, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 
 import ArtworkGrid from '@/components/ArtworkGrid.vue'
@@ -13,6 +24,12 @@ const route = useRoute()
 const name = computed(() => String(route.params.name ?? ''))
 const author = computed(() => getAuthor(name.value))
 const works = computed(() => artworksByAuthor(name.value))
+const bioExpanded = ref(false)
+const bioLong = computed(() => (author.value?.bio?.length ?? 0) > 220)
+const bioShort = computed(() => {
+  const bio = author.value?.bio ?? ''
+  return bioLong.value && !bioExpanded.value ? `${bio.slice(0, 220).trimEnd()}…` : bio
+})
 const seriesList = computed(() => {
   const counts = new Map<string, number>()
   works.value.forEach((work) => counts.set(work.series, (counts.get(work.series) ?? 0) + 1))
@@ -22,7 +39,7 @@ const seriesList = computed(() => {
 })
 
 usePageMeta(() => {
-  if (!author.value) return { title: '作者不存在', noindex: true, path: route.fullPath }
+  if (!author.value) return { title: '作者不存在', path: route.fullPath }
   return {
     title: `${author.value.name} 的作品`,
     description: `Pising 收录的 ${author.value.count} 幅 ${author.value.name} 作品，主要来自 ${author.value.topSeries} 系列。`,
@@ -71,6 +88,14 @@ const peers = computed(() =>
               <Flame :size="13" aria-hidden="true" />
               最高 {{ formatPopularity(author.popularity) }} 收藏
             </span>
+            <span v-if="(author.bookmarks ?? 0) > 0" class="author-header__pop">
+              <Heart :size="13" aria-hidden="true" />
+              {{ formatPopularity(author.bookmarks ?? 0) }} 书签
+            </span>
+            <span v-if="(author.likes ?? 0) > 0" class="author-header__pop">
+              <ThumbsUp :size="13" aria-hidden="true" />
+              {{ formatPopularity(author.likes ?? 0) }} 点赞
+            </span>
             <a
               v-if="author.pixivUrl"
               :href="author.pixivUrl"
@@ -84,6 +109,63 @@ const peers = computed(() =>
           </div>
         </div>
       </header>
+
+      <section v-if="author.bio || author.webpage || author.twitterUrl" class="author-about">
+        <div class="author-about__label">
+          <p class="eyebrow">About the artist</p>
+          <h2>关于 {{ author.name }}</h2>
+        </div>
+        <div class="author-about__body">
+          <p v-if="author.bio" class="author-about__bio">{{ bioShort }}</p>
+          <button
+            v-if="bioLong"
+            type="button"
+            class="author-about__toggle"
+            :aria-expanded="bioExpanded"
+            @click="bioExpanded = !bioExpanded"
+          >
+            {{ bioExpanded ? '收起简介' : '展开完整简介' }}
+            <ChevronUp v-if="bioExpanded" :size="13" aria-hidden="true" />
+            <ChevronDown v-else :size="13" aria-hidden="true" />
+          </button>
+          <div class="author-about__links">
+            <a
+              v-if="author.pixivUrl"
+              :href="author.pixivUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="author-about__link"
+            >
+              <BookOpen :size="14" aria-hidden="true" />
+              Pixiv 主页
+              <span v-if="author.totalIllusts">· {{ author.totalIllusts }} 幅作品</span>
+              <ArrowUpRight :size="12" aria-hidden="true" />
+            </a>
+            <a
+              v-if="author.twitterUrl"
+              :href="author.twitterUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="author-about__link"
+            >
+              <Link2 :size="14" aria-hidden="true" />
+              Twitter / X
+              <ArrowUpRight :size="12" aria-hidden="true" />
+            </a>
+            <a
+              v-if="author.webpage"
+              :href="author.webpage"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="author-about__link"
+            >
+              <Globe :size="14" aria-hidden="true" />
+              个人主页
+              <ArrowUpRight :size="12" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
 
       <div class="author-page__chips">
         <RouterLink
@@ -226,6 +308,85 @@ const peers = computed(() =>
   text-underline-offset: 3px;
 }
 
+.author-about {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.28fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: start;
+  padding: 22px;
+  margin-top: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.author-about__label h2 {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.author-about__body {
+  min-width: 0;
+}
+
+.author-about__bio {
+  max-width: 72ch;
+  font-size: 0.82rem;
+  line-height: 1.85;
+  color: var(--ink-2);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.author-about__toggle {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 0.7rem;
+  color: var(--brand-ink);
+}
+
+.author-about__toggle:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.author-about__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.author-about__link {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  padding: 6px 10px;
+  font-size: 0.7rem;
+  color: var(--muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  transition:
+    color 0.18s var(--ease),
+    border-color 0.18s var(--ease);
+}
+
+.author-about__link:hover {
+  color: var(--brand-ink);
+  border-color: color-mix(in srgb, var(--brand) 28%, var(--line));
+}
+
+.author-about__link span {
+  color: var(--faint);
+}
+
 .author-page__chips {
   display: flex;
   flex-wrap: wrap;
@@ -305,6 +466,11 @@ const peers = computed(() =>
   .author-header {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .author-about {
+    grid-template-columns: 1fr;
+    padding: 18px;
   }
 
   .author-peers__list {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Heart, LayoutGrid, List, RotateCcw, Search, X } from '@lucide/vue'
+import { Heart, LayoutGrid, List, RotateCcw, Search, Text, X } from '@lucide/vue'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 import type { GalleryFilters, ViewMode } from '@/data/types'
@@ -211,6 +211,17 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onGlobalKeydown))
             @click="emit('update:view', 'list')"
           >
             <List :size="16" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            class="view-toggle__btn"
+            :class="{ 'is-active': view === 'text' }"
+            :aria-pressed="view === 'text'"
+            aria-label="文本总列表"
+            title="文本总列表（不加载图片）"
+            @click="emit('update:view', 'text')"
+          >
+            <Text :size="16" aria-hidden="true" />
           </button>
         </div>
       </div>

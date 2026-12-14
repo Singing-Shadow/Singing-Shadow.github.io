@@ -10,7 +10,6 @@ export interface PageMetaOptions {
   type?: 'website' | 'article'
   path?: string
   fullTitle?: boolean
-  noindex?: boolean
 }
 
 function upsertMeta(key: string, content: string, attribute: 'name' | 'property' = 'name'): void {
@@ -32,10 +31,6 @@ function upsertLink(rel: string, href: string): void {
     document.head.appendChild(element)
   }
   element.href = href
-}
-
-function removeMeta(key: string): void {
-  document.head.querySelector(`meta[name="${key}"]`)?.remove()
 }
 
 export function usePageMeta(options: PageMetaOptions | (() => PageMetaOptions)): void {
@@ -63,8 +58,8 @@ export function usePageMeta(options: PageMetaOptions | (() => PageMetaOptions)):
     upsertMeta('twitter:description', description)
     upsertMeta('twitter:image', image)
     upsertLink('canonical', canonical)
-
-    if (value.noindex) upsertMeta('robots', 'noindex, nofollow')
-    else removeMeta('robots')
+    // Private link-shared gallery: every route opts out of indexing.
+    upsertMeta('robots', 'noindex, nofollow, noarchive, nosnippet, noimageindex')
+    upsertMeta('googlebot', 'noindex, nofollow, noarchive, nosnippet, noimageindex')
   })
 }

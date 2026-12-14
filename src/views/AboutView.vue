@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import {
+  ArrowRight,
   ArrowUpRight,
+  BookOpen,
   Code2,
   FileJson,
   Heart,
@@ -97,14 +99,14 @@ const changelog = [
         <div class="about-hero__mascot">
           <div class="about-hero__mascot-frame">
             <img
-              :src="assetUrl('brand/kou-awaken.webp')"
-              alt="Pising 看板娘 Kou 的立绘"
+              :src="assetUrl('brand/partner-93.webp')"
+              alt="Pising 看板娘 VIIM 的立绘"
               width="900"
               height="900"
             />
           </div>
-          <span class="about-hero__mascot-label">KOU · 看板娘</span>
-          <span class="about-hero__mascot-note">来自 Arcaea 的伙伴，替我看守这座小馆。</span>
+          <span class="about-hero__mascot-label">VIIM · 看板娘</span>
+          <span class="about-hero__mascot-note">Arcaea 的原创搭档，也是这座小馆的引路人。</span>
         </div>
       </div>
     </section>
@@ -131,6 +133,63 @@ const changelog = [
           <strong>{{ stats.popular }}</strong>
           <span>幅有热度记录</span>
         </div>
+      </div>
+    </section>
+
+    <section id="mascot" class="section section--tight about-mascot-section">
+      <div class="container-wide about-mascot">
+        <div class="about-mascot__copy">
+          <p class="eyebrow">Mascot · VIIM</p>
+          <h2>看板娘，是 Arcaea 的 VIIM。</h2>
+          <p>
+            VIIM 是 Arcaea 的原创搭档，由画师織平绘制，在 World Parallel
+            中登场，关联曲目为《Paranoid Arc》。她是 World Parallel
+            首批实装的原创搭档之一，立绘里带着一点龙的影子。
+          </p>
+          <p>
+            在
+            Pising，她不负责战斗，只负责引路：首页的随机推荐由她来抽，空状态和搜索无结果时她会出来说话，
+            左下角的 VIIM 也会根据你所在的页面给一句提示。
+          </p>
+          <div class="about-mascot__actions">
+            <a
+              :href="SITE.arcaeaVimm"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--ghost btn--sm"
+            >
+              <BookOpen :size="14" aria-hidden="true" />
+              在 Arcaea Wiki 查看 VIIM
+              <ArrowUpRight :size="13" aria-hidden="true" />
+            </a>
+            <RouterLink to="/gallery" class="btn btn--soft btn--sm">
+              让 VIIM 带你去画廊
+              <ArrowRight :size="14" aria-hidden="true" />
+            </RouterLink>
+          </div>
+        </div>
+        <aside class="about-mascot__facts" aria-label="VIIM 小档案">
+          <div>
+            <span>身份</span>
+            <strong>Arcaea 原创搭档</strong>
+          </div>
+          <div>
+            <span>画师</span>
+            <strong>織平</strong>
+          </div>
+          <div>
+            <span>登场</span>
+            <strong>World Parallel</strong>
+          </div>
+          <div>
+            <span>关联曲目</span>
+            <strong>Paranoid Arc</strong>
+          </div>
+          <div>
+            <span>在 Pising</span>
+            <strong>随机推荐 · 引路 · 提示</strong>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -498,6 +557,81 @@ const changelog = [
   margin-top: 4px;
   font-size: 0.68rem;
   color: var(--faint);
+}
+
+.about-mascot-section {
+  scroll-margin-top: calc(var(--header-height) + 20px);
+}
+
+.about-mascot {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: clamp(26px, 5vw, 64px);
+  align-items: start;
+  padding: clamp(22px, 4vw, 38px);
+  background:
+    radial-gradient(circle at 92% 6%, var(--brand-softer), transparent 46%), var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.about-mascot__copy h2 {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.about-mascot__copy p:not(.eyebrow) {
+  max-width: 58ch;
+  margin-top: 14px;
+  font-size: 0.86rem;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.about-mascot__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.about-mascot__facts {
+  overflow: hidden;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.about-mascot__facts > div {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.about-mascot__facts > div:last-child {
+  border-bottom: 0;
+}
+
+.about-mascot__facts span {
+  flex: none;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+
+.about-mascot__facts strong {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
 }
 
 .about-section {
@@ -935,6 +1069,10 @@ const changelog = [
     grid-template-columns: 1fr;
   }
 
+  .about-mascot {
+    grid-template-columns: 1fr;
+  }
+
   .about-section__label,
   .about-section--wide .about-section__label {
     position: static;
@@ -963,6 +1101,10 @@ const changelog = [
   .tech-grid,
   .friend-links {
     grid-template-columns: 1fr;
+  }
+
+  .about-mascot {
+    padding: 20px;
   }
 
   .site-info {

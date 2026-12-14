@@ -63,6 +63,8 @@ describe('FilterBar', () => {
     expect(lastFilters(wrapper).favoritesOnly).toBe(true)
     await wrapper.get('button[aria-label="列表视图"]').trigger('click')
     expect(wrapper.emitted('update:view')?.[0]).toEqual(['list'])
+    await wrapper.get('button[aria-label="文本总列表"]').trigger('click')
+    expect(wrapper.emitted('update:view')?.[1]).toEqual(['text'])
   })
 
   it('removes individual active filters and resets everything', async () => {

@@ -21,6 +21,16 @@ describe('ArtworkGrid', () => {
     expect(wrapper.findAll('.artwork-row')).toHaveLength(3)
     expect(wrapper.find('.artwork-list__head').exists()).toBe(true)
   })
+
+  it('renders the image-free text table', async () => {
+    const { wrapper } = await mountWithRouter(ArtworkGrid, {
+      props: { works, view: 'text', query: '' },
+    })
+    expect(wrapper.find('.text-table').exists()).toBe(true)
+    expect(wrapper.findAll('.text-table__row')).toHaveLength(3)
+    expect(wrapper.find('img').exists()).toBe(false)
+    expect(wrapper.find('.artwork-card').exists()).toBe(false)
+  })
 })
 
 describe('ArtworkRow', () => {

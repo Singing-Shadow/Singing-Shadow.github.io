@@ -1,20 +1,20 @@
 <script setup lang="ts">
-import { ArrowRight, ArrowUpRight, Shuffle, Sparkles } from '@lucide/vue'
+import { ArrowRight, Shuffle, Sparkles } from '@lucide/vue'
 import { computed } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 
 import ArtworkGrid from '@/components/ArtworkGrid.vue'
 import ArtworkImage from '@/components/ArtworkImage.vue'
 import ArtworkRow from '@/components/ArtworkRow.vue'
+import RandomPickCard from '@/components/RandomPickCard.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import SeriesCard from '@/components/SeriesCard.vue'
 import SpotlightCard from '@/components/SpotlightCard.vue'
-import { artworksById, newestArtworks, popularArtworks, series, stats } from '@/data/catalog'
+import { artworksById, newestArtworks, overallArtworks, series, stats } from '@/data/catalog'
 import { SITE } from '@/data/site'
 import { usePageMeta } from '@/composables/usePageMeta'
-import { assetUrl } from '@/lib/asset'
 import { formatCount } from '@/lib/format'
-import { dailyArtwork, pickRandomArtwork } from '@/lib/random'
+import { pickRandomArtwork } from '@/lib/random'
 
 const router = useRouter()
 
@@ -33,9 +33,9 @@ const spotlights = computed(() =>
 )
 const featureSpotlight = computed(() => spotlights.value[0])
 const sideSpotlights = computed(() => spotlights.value.slice(1))
-const ranking = computed(() => popularArtworks.slice(0, 5))
-const today = dailyArtwork()
+const ranking = computed(() => overallArtworks.slice(0, 5))
 const recent = computed(() => newestArtworks.slice(0, 8))
+const homeSeries = computed(() => series.slice(0, 10))
 const heroTo = computed(() => ({ name: 'work', params: { id: hero.value.id } }))
 
 const statsRow = [
@@ -64,11 +64,7 @@ function randomWork(): void {
             <span class="hero__title-accent">收进一座</span><br />
             小小的美术馆。
           </h1>
-          <p class="lede hero__lede">
-            从 {{ SITE.startedYear }} 年开始，我在 Pixiv
-            上收集那些让我停下来的画。这里没有算法推荐，
-            也没有信息流——只有一份私人的偏爱，按系列、作者与标签，安静地摊开。
-          </p>
+          <p class="lede hero__lede">从 Pixiv 收来的私选插画。按系列、作者或标签，安静地翻。</p>
 
           <div class="hero__stats" aria-label="馆藏统计">
             <div v-for="item in statsRow" :key="item.label" class="hero__stat">
@@ -87,14 +83,6 @@ function randomWork(): void {
               随机看一幅
             </button>
           </div>
-
-          <p class="hero__daily">
-            <span>今日一画</span>
-            <RouterLink :to="{ name: 'work', params: { id: today.id } }">
-              《{{ today.title }}》 · {{ today.author }}
-              <ArrowUpRight :size="13" aria-hidden="true" />
-            </RouterLink>
-          </p>
         </div>
 
         <div class="hero__visual">
@@ -142,7 +130,7 @@ function randomWork(): void {
         <SectionHeading
           eyebrow="Spotlight"
           title="本期精选"
-          description="三幅值得多看一会儿的画。不是排名，只是此刻的偏爱。"
+          description="三幅值得多看一会儿的画。"
           link-to="/gallery"
           link-label="浏览全部作品"
         />
@@ -175,9 +163,9 @@ function randomWork(): void {
         <div class="home__ranking">
           <SectionHeading
             eyebrow="Popular"
-            title="被收藏最多的画"
-            description="新收录作品读取 Pixiv 实际书签数，旧作品按收藏标签推算，仅供浏览参考。"
-            link-to="/ranking"
+            title="本期热门"
+            description="综合书签、点赞与浏览数据。"
+            link-to="/ranking?tab=overall"
             link-label="完整排行榜"
           />
           <div class="ranking-list">
@@ -187,30 +175,12 @@ function randomWork(): void {
               :artwork="artwork"
               :rank="index + 1"
               :show-tags="false"
+              metric="overall"
             />
           </div>
         </div>
 
-        <aside v-reveal class="about-card">
-          <div class="about-card__art">
-            <img
-              :src="assetUrl('brand/partner-93.webp')"
-              alt="Pising 看板娘"
-              width="260"
-              height="260"
-            />
-          </div>
-          <p class="eyebrow">About this archive</p>
-          <h2>不是画廊，<br />是一本私人的画册。</h2>
-          <p>
-            Pising 最初只是 2024 年一个笨拙的静态网页。现在它被重新整理：更快的图片、
-            更清楚的分类，以及一个愿意慢慢逛下去的界面。
-          </p>
-          <RouterLink to="/about" class="about-card__link">
-            读一读它的来历
-            <ArrowUpRight :size="14" aria-hidden="true" />
-          </RouterLink>
-        </aside>
+        <RandomPickCard v-reveal />
       </div>
     </section>
 
@@ -219,12 +189,12 @@ function randomWork(): void {
         <SectionHeading
           eyebrow="Series"
           title="按系列漫游"
-          :description="`${stats.series} 个系列，从 Arcaea 的玻璃世界到幻想乡的午后。`"
+          :description="`${stats.series} 个系列，这里先看作品最多的 10 个。`"
           link-to="/gallery"
           link-label="全部系列"
         />
         <div class="series-grid">
-          <SeriesCard v-for="item in series" :key="item.name" :item="item" />
+          <SeriesCard v-for="item in homeSeries" :key="item.name" :item="item" />
         </div>
       </div>
     </section>
@@ -234,7 +204,7 @@ function randomWork(): void {
         <SectionHeading
           eyebrow="Recently added"
           title="最近收录"
-          description="按收录顺序排列的最新八幅。"
+          description="刚收进来的八幅。"
           link-to="/gallery"
           link-label="进入画廊"
         />
@@ -340,38 +310,6 @@ function randomWork(): void {
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 32px;
-}
-
-.hero__daily {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-  margin-top: 26px;
-  font-size: 0.74rem;
-  color: var(--faint);
-}
-
-.hero__daily > span {
-  padding: 2px 7px;
-  font-size: 0.63rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--rose-strong);
-  background: var(--rose-soft);
-  border-radius: var(--radius-xs);
-}
-
-.hero__daily a {
-  display: inline-flex;
-  gap: 4px;
-  align-items: center;
-  color: var(--muted);
-  transition: color 0.2s var(--ease);
-}
-
-.hero__daily a:hover {
-  color: var(--brand-ink);
 }
 
 .hero__visual {
@@ -529,66 +467,6 @@ function randomWork(): void {
   border-radius: var(--radius-lg);
 }
 
-.about-card {
-  position: relative;
-  padding: 24px;
-  overflow: hidden;
-  background: radial-gradient(circle at 92% 4%, var(--rose-soft), transparent 42%), var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-sm);
-}
-
-.about-card__art {
-  position: absolute;
-  top: -18px;
-  right: -8px;
-  width: 150px;
-  opacity: 0.95;
-  pointer-events: none;
-}
-
-.about-card__art img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 12px 24px rgba(17, 24, 39, 0.12));
-}
-
-.about-card h2 {
-  position: relative;
-  margin-top: 60px;
-  font-family: var(--font-display);
-  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.about-card > p:not(.eyebrow) {
-  position: relative;
-  max-width: 30ch;
-  margin-top: 14px;
-  font-size: 0.85rem;
-  line-height: 1.8;
-  color: var(--muted);
-}
-
-.about-card__link {
-  display: inline-flex;
-  gap: 5px;
-  align-items: center;
-  margin-top: 20px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--brand-ink);
-  border-bottom: 1px solid color-mix(in srgb, var(--brand) 40%, transparent);
-  transition: border-color 0.2s var(--ease);
-}
-
-.about-card__link:hover {
-  border-color: var(--brand);
-}
-
 .series-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -638,8 +516,8 @@ function randomWork(): void {
     grid-template-columns: 1fr;
   }
 
-  .about-card {
-    max-width: 560px;
+  .random-pick {
+    width: min(100%, 560px);
   }
 
   .series-grid {
@@ -687,12 +565,8 @@ function randomWork(): void {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .about-card {
-    padding: 20px;
-  }
-
-  .about-card__art {
-    width: 120px;
+  .random-pick {
+    width: 100%;
   }
 }
 
@@ -724,10 +598,6 @@ function randomWork(): void {
 
   .hero__actions {
     margin-top: 18px;
-  }
-
-  .hero__daily {
-    margin-top: 14px;
   }
 
   .hero__visual {

@@ -21,6 +21,7 @@ export interface PixivSource {
   authorId: string
   authorUrl: string
   bookmarks: number
+  likes?: number
   views: number
   createDate: string | null
   pageCount: number
@@ -44,16 +45,26 @@ export interface AuthorSummary {
   name: string
   count: number
   popularity: number
+  bookmarks: number
+  likes: number
+  views: number
   latestId: number
   topSeries: string
   pixivUserId?: string
   pixivUrl?: string
+  bio?: string
+  webpage?: string
+  twitterUrl?: string
+  totalIllusts?: number
 }
 
 export interface SeriesSummary {
   name: string
   count: number
   popularity: number
+  bookmarks: number
+  likes: number
+  views: number
   coverId: number
   topAuthor: string
 }
@@ -65,10 +76,14 @@ export interface GalleryStats {
   series: number
   tags: number
   popular: number
+  withPixiv: number
+  bookmarks: number
+  likes: number
+  views: number
 }
 
 export type SortMode = 'latest' | 'oldest' | 'popular' | 'title'
-export type ViewMode = 'grid' | 'list'
+export type ViewMode = 'grid' | 'list' | 'text'
 
 export interface GalleryFilters {
   query: string

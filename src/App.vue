@@ -5,6 +5,7 @@ import { RouterView } from 'vue-router'
 import AppFooter from '@/components/AppFooter.vue'
 import AppHeader from '@/components/AppHeader.vue'
 import BackToTop from '@/components/BackToTop.vue'
+import MascotGuide from '@/components/MascotGuide.vue'
 import SearchPalette from '@/components/SearchPalette.vue'
 import ToastHost from '@/components/ToastHost.vue'
 import { useSearchPalette } from '@/composables/useSearchPalette'
@@ -40,4 +41,5 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
   <SearchPalette />
   <ToastHost />
   <BackToTop />
+  <MascotGuide />
 </template>

@@ -8,7 +8,7 @@ import { mountWithRouter } from '@/test/router'
 describe('SearchPalette', () => {
   beforeEach(() => resetSearchPaletteForTests())
 
-  it('shows suggestions and recent searches', async () => {
+  it('shows suggestions, recent searches and hot tags', async () => {
     const palette = useSearchPalette()
     palette.remember('Arcaea')
     palette.open()
@@ -16,6 +16,33 @@ describe('SearchPalette', () => {
     expect(wrapper.text()).toContain('最近搜索')
     expect(wrapper.text()).toContain('Arcaea')
     expect(wrapper.findAll('.palette__recent')).toHaveLength(1)
+    expect(wrapper.text()).toContain('热门标签')
+    expect(wrapper.text()).toContain('热门作者')
+  })
+
+  it('filters results through scope tabs', async () => {
+    const palette = useSearchPalette()
+    palette.open('MiyU')
+    const { wrapper } = await mountWithRouter(SearchPalette)
+    await flushPromises()
+    const authorScope = wrapper
+      .findAll('.palette__scope')
+      .find((item) => item.text().includes('作者'))
+    await authorScope!.trigger('click')
+    await flushPromises()
+    const items = wrapper.findAll('.palette__item')
+    expect(items.length).toBeGreaterThan(0)
+    expect(items.every((item) => item.get('.palette__kind').text() === '作者')).toBe(true)
+  })
+
+  it('clears the query with the clear button', async () => {
+    const palette = useSearchPalette()
+    palette.open('MiyU')
+    const { wrapper } = await mountWithRouter(SearchPalette)
+    await wrapper.get('.palette__clear').trigger('click')
+    await flushPromises()
+    expect(palette.query.value).toBe('')
+    expect(wrapper.text()).toContain('热门标签')
   })
 
   it('searches works and navigates to a result', async () => {

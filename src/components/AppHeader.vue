@@ -19,6 +19,7 @@ const menuOpen = ref(false)
 const navItems = [
   { to: '/gallery', label: '画廊' },
   { to: '/ranking', label: '排行榜' },
+  { to: '/catalog', label: '总目录' },
   { to: '/about', label: '关于' },
 ]
 

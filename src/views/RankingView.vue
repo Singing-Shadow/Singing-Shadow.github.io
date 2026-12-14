@@ -1,151 +1,397 @@
 <script setup lang="ts">
-import { Flame, Info } from '@lucide/vue'
-import { computed } from 'vue'
-import { RouterLink } from 'vue-router'
+import { Eye, Heart, Info, Layers, Sparkles, ThumbsUp, Users } from '@lucide/vue'
+import { computed, ref, watch } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 
 import ArtworkImage from '@/components/ArtworkImage.vue'
 import ArtworkRow from '@/components/ArtworkRow.vue'
 import FavoriteButton from '@/components/FavoriteButton.vue'
 import PageHeader from '@/components/PageHeader.vue'
 import { usePageMeta } from '@/composables/usePageMeta'
-import { popularArtworks } from '@/data/catalog'
+import { artworkRankings, artworksById, authorRanking, seriesRanking } from '@/data/catalog'
 import { seriesMeta } from '@/data/site'
-import { formatPopularity } from '@/lib/format'
+import { formatPopularity, initialOf } from '@/lib/format'
+import { ARTWORK_METRICS, METRIC_META, metricValue, type ArtworkMetric } from '@/lib/ranking'
 
-usePageMeta({
-  title: '排行榜',
-  description: '按 Pixiv 书签数与收藏标签推算的 Pising 作品热度排行，仅供浏览参考。',
-  path: '/ranking',
+type RankingTab = ArtworkMetric | 'authors' | 'series'
+
+const TAB_META: { value: RankingTab; label: string; icon: typeof Heart }[] = [
+  ...ARTWORK_METRICS.map((metric) => ({
+    value: metric as RankingTab,
+    label: METRIC_META[metric].tab,
+    icon:
+      METRIC_META[metric].icon === 'heart'
+        ? Heart
+        : METRIC_META[metric].icon === 'thumb'
+          ? ThumbsUp
+          : METRIC_META[metric].icon === 'eye'
+            ? Eye
+            : Sparkles,
+  })),
+  { value: 'authors', label: '作者榜', icon: Users },
+  { value: 'series', label: '系列榜', icon: Layers },
+]
+
+const route = useRoute()
+const router = useRouter()
+
+function tabFromQuery(): RankingTab {
+  const value = typeof route.query.tab === 'string' ? route.query.tab : ''
+  return TAB_META.some((item) => item.value === value) ? (value as RankingTab) : 'bookmarks'
+}
+
+const activeTab = ref<RankingTab>(tabFromQuery())
+const activeMeta = computed(() => TAB_META.find((item) => item.value === activeTab.value)!)
+const isArtworkTab = computed(() => ARTWORK_METRICS.includes(activeTab.value as ArtworkMetric))
+const activeMetric = computed<ArtworkMetric>(() =>
+  isArtworkTab.value ? (activeTab.value as ArtworkMetric) : 'bookmarks',
+)
+const metric = computed(() => METRIC_META[activeMetric.value])
+
+const works = computed(() => artworkRankings[activeMetric.value])
+const podium = computed(() => works.value.slice(0, 3))
+const rest = computed(() => works.value.slice(3))
+
+const authorBoard = computed(() => authorRanking.slice(0, 3))
+const authorRest = computed(() => authorRanking.slice(3))
+const seriesBoard = computed(() => seriesRanking.slice(0, 3))
+const seriesRest = computed(() => seriesRanking.slice(3))
+
+const count = computed(() => {
+  if (activeTab.value === 'authors') return authorRanking.length
+  if (activeTab.value === 'series') return seriesRanking.length
+  return works.value.length
 })
 
-const podium = computed(() => popularArtworks.slice(0, 3))
-const rest = computed(() => popularArtworks.slice(3))
-const winner = computed(() => podium.value[0])
-const runners = computed(() => podium.value.slice(1))
+const description = computed(() => {
+  if (activeTab.value === 'authors') {
+    return '按 Pixiv 书签总量排序，同时参考点赞与作品数。作者主页、系列与代表作都在各自页面。'
+  }
+  if (activeTab.value === 'series') {
+    return '按系列内所有作品的 Pixiv 书签总量排序；系列页可以继续按热度或时间浏览。'
+  }
+  return metric.value.description
+})
+
+watch(
+  () => route.query.tab,
+  () => {
+    activeTab.value = tabFromQuery()
+  },
+)
+
+function setTab(tab: RankingTab): void {
+  if (activeTab.value === tab) return
+  activeTab.value = tab
+  void router.replace({
+    name: 'ranking',
+    query: tab === 'bookmarks' ? {} : { tab },
+  })
+}
+
+function valueOf(id: number): number {
+  const artwork = artworksById.get(id)
+  if (!artwork) return 0
+  return metricValue(artwork, activeMetric.value)
+}
+
+function coverOf(coverId: number) {
+  return artworksById.get(coverId)?.cover
+}
+
+function pickIcon(iconName: 'heart' | 'thumb' | 'eye' | 'spark') {
+  if (iconName === 'heart') return Heart
+  if (iconName === 'thumb') return ThumbsUp
+  if (iconName === 'eye') return Eye
+  return Sparkles
+}
+
+usePageMeta(() => ({
+  title: `排行榜 · ${activeMeta.value.label}`,
+  description: description.value,
+  path: '/ranking',
+}))
 </script>
 
 <template>
   <div class="ranking-page">
-    <PageHeader
-      eyebrow="Ranking"
-      title="热度榜"
-      description="有些画被更多人看见。新收录作品优先使用 Pixiv 实际书签数，旧作品则按收藏标签推算；这不代表作品的高低，只记录它们曾经抵达过多少人。"
-      :count="String(popularArtworks.length)"
-    />
+    <PageHeader eyebrow="Ranking" title="排行榜" :description="description" :count="String(count)">
+      <template #actions>
+        <RouterLink to="/gallery" class="btn btn--ghost btn--sm">去画廊</RouterLink>
+      </template>
+    </PageHeader>
 
     <div class="container-wide ranking-page__body">
-      <div class="podium">
-        <article v-if="winner" class="podium__item podium__item--winner">
-          <RouterLink
-            :to="{ name: 'work', params: { id: winner.id } }"
-            class="podium__media podium__media--winner"
-            :aria-label="`查看第 1 名《${winner.title}》`"
-          >
-            <ArtworkImage
-              :image="winner.cover"
-              :alt="`${winner.title} — ${winner.author}`"
-              sizes="(max-width: 700px) 88vw, (max-width: 1000px) 90vw, 58vw"
-            />
-            <span class="podium__shade" aria-hidden="true"></span>
-            <span class="podium__rank">01</span>
-            <span class="podium__pop">
-              <Flame :size="13" aria-hidden="true" />
-              {{ formatPopularity(winner.popularity) }}
-            </span>
-            <span class="podium__badge">最高热度</span>
-          </RouterLink>
-          <div class="podium__winner-meta">
-            <div class="podium__copy">
-              <RouterLink :to="{ name: 'work', params: { id: winner.id } }" class="podium__title">
-                {{ winner.title }}
-              </RouterLink>
-              <RouterLink
-                :to="{ name: 'author', params: { name: winner.author } }"
-                class="podium__author"
-              >
-                {{ winner.author }}
-              </RouterLink>
-              <p class="podium__series">
-                <span
-                  :style="{ background: seriesMeta(winner.series).tone }"
-                  aria-hidden="true"
-                ></span>
-                {{ winner.series }}
-              </p>
-            </div>
-            <FavoriteButton :artwork-id="winner.id" :title="winner.title" />
-          </div>
-        </article>
+      <nav class="ranking-tabs" aria-label="榜单类型">
+        <button
+          v-for="tab in TAB_META"
+          :key="tab.value"
+          type="button"
+          class="ranking-tab"
+          :class="{ 'is-active': activeTab === tab.value }"
+          :aria-pressed="activeTab === tab.value"
+          @click="setTab(tab.value)"
+        >
+          <component :is="tab.icon" :size="15" aria-hidden="true" />
+          {{ tab.label }}
+        </button>
+      </nav>
 
-        <div class="podium__runners">
-          <article
-            v-for="(artwork, index) in runners"
-            :key="artwork.id"
-            class="podium__item podium__item--runner"
-          >
+      <template v-if="isArtworkTab">
+        <div v-if="podium.length > 0" class="podium">
+          <article v-if="podium[0]" class="podium__item podium__item--winner">
             <RouterLink
-              :to="{ name: 'work', params: { id: artwork.id } }"
-              class="podium__media podium__media--runner"
-              :aria-label="`查看第 ${index + 2} 名《${artwork.title}》`"
+              :to="{ name: 'work', params: { id: podium[0].id } }"
+              class="podium__media podium__media--winner"
+              :aria-label="`查看第 1 名《${podium[0].title}》`"
             >
               <ArtworkImage
-                :image="artwork.cover"
-                :alt="`${artwork.title} — ${artwork.author}`"
-                sizes="(max-width: 700px) 40vw, 28vw"
+                :image="podium[0].cover"
+                :alt="`${podium[0].title} — ${podium[0].author}`"
+                sizes="(max-width: 700px) 88vw, (max-width: 1000px) 90vw, 58vw"
               />
               <span class="podium__shade" aria-hidden="true"></span>
-              <span class="podium__rank podium__rank--small">
-                {{ String(index + 2).padStart(2, '0') }}
+              <span class="podium__rank">01</span>
+              <span class="podium__pop">
+                <component :is="pickIcon(metric.icon)" :size="13" aria-hidden="true" />
+                {{ formatPopularity(valueOf(podium[0].id)) }}
               </span>
+              <span class="podium__badge">TOP 1</span>
             </RouterLink>
-
-            <div class="podium__runner-info">
-              <span class="podium__pop podium__pop--inline">
-                <Flame :size="13" aria-hidden="true" />
-                {{ formatPopularity(artwork.popularity) }}
-              </span>
-              <RouterLink
-                :to="{ name: 'work', params: { id: artwork.id } }"
-                class="podium__title podium__title--runner"
-              >
-                {{ artwork.title }}
-              </RouterLink>
-              <RouterLink
-                :to="{ name: 'author', params: { name: artwork.author } }"
-                class="podium__author"
-              >
-                {{ artwork.author }}
-              </RouterLink>
-              <div class="podium__runner-actions">
+            <div class="podium__winner-meta">
+              <div class="podium__copy">
                 <RouterLink
-                  :to="{ name: 'series', params: { name: artwork.series } }"
-                  class="podium__series-chip"
+                  :to="{ name: 'work', params: { id: podium[0].id } }"
+                  class="podium__title"
                 >
-                  {{ artwork.series }}
+                  {{ podium[0].title }}
                 </RouterLink>
-                <FavoriteButton :artwork-id="artwork.id" :title="artwork.title" small />
+                <RouterLink
+                  :to="{ name: 'author', params: { name: podium[0].author } }"
+                  class="podium__author"
+                >
+                  {{ podium[0].author }}
+                </RouterLink>
+                <p class="podium__series">
+                  <span
+                    :style="{ background: seriesMeta(podium[0].series).tone }"
+                    aria-hidden="true"
+                  ></span>
+                  {{ podium[0].series }}
+                </p>
               </div>
+              <FavoriteButton :artwork-id="podium[0].id" :title="podium[0].title" />
             </div>
           </article>
+
+          <div class="podium__runners">
+            <article
+              v-for="(artwork, index) in podium.slice(1)"
+              :key="artwork.id"
+              class="podium__item podium__item--runner"
+            >
+              <RouterLink
+                :to="{ name: 'work', params: { id: artwork.id } }"
+                class="podium__media podium__media--runner"
+                :aria-label="`查看第 ${index + 2} 名《${artwork.title}》`"
+              >
+                <ArtworkImage
+                  :image="artwork.cover"
+                  :alt="`${artwork.title} — ${artwork.author}`"
+                  sizes="(max-width: 700px) 80vw, 32vw"
+                />
+                <span class="podium__shade" aria-hidden="true"></span>
+                <span class="podium__rank podium__rank--small">
+                  {{ String(index + 2).padStart(2, '0') }}
+                </span>
+              </RouterLink>
+
+              <div class="podium__runner-info">
+                <span class="podium__pop podium__pop--inline">
+                  <component :is="pickIcon(metric.icon)" :size="13" aria-hidden="true" />
+                  {{ formatPopularity(valueOf(artwork.id)) }}
+                </span>
+                <RouterLink
+                  :to="{ name: 'work', params: { id: artwork.id } }"
+                  class="podium__title podium__title--runner"
+                >
+                  {{ artwork.title }}
+                </RouterLink>
+                <RouterLink
+                  :to="{ name: 'author', params: { name: artwork.author } }"
+                  class="podium__author"
+                >
+                  {{ artwork.author }}
+                </RouterLink>
+                <div class="podium__runner-actions">
+                  <RouterLink
+                    :to="{ name: 'series', params: { name: artwork.series } }"
+                    class="podium__series-chip"
+                  >
+                    {{ artwork.series }}
+                  </RouterLink>
+                  <FavoriteButton :artwork-id="artwork.id" :title="artwork.title" small />
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
-      </div>
+
+        <p v-else class="ranking-empty">这个榜单暂时还没有数据。</p>
+
+        <div v-if="rest.length > 0" class="ranking-list">
+          <ArtworkRow
+            v-for="(artwork, index) in rest"
+            :key="artwork.id"
+            :artwork="artwork"
+            :rank="index + 4"
+            :metric="activeMetric"
+            :show-tags="false"
+          />
+        </div>
+      </template>
+
+      <template v-else-if="activeTab === 'authors'">
+        <div class="people-board">
+          <div class="people-podium">
+            <article v-for="(author, index) in authorBoard" :key="author.name" class="people-card">
+              <span class="people-card__rank">{{ String(index + 1).padStart(2, '0') }}</span>
+              <span class="people-card__avatar" aria-hidden="true">{{
+                initialOf(author.name)
+              }}</span>
+              <RouterLink
+                :to="{ name: 'author', params: { name: author.name } }"
+                class="people-card__name"
+              >
+                {{ author.name }}
+              </RouterLink>
+              <p class="people-card__meta">{{ author.count }} 幅作品 · {{ author.topSeries }}</p>
+              <div class="people-card__stats">
+                <span>
+                  <Heart :size="13" aria-hidden="true" />
+                  {{ formatPopularity(author.bookmarks ?? 0) }}
+                </span>
+                <span>
+                  <ThumbsUp :size="13" aria-hidden="true" />
+                  {{ formatPopularity(author.likes ?? 0) }}
+                </span>
+              </div>
+              <RouterLink
+                :to="{ name: 'author', params: { name: author.name } }"
+                class="people-card__link"
+              >
+                查看作者
+              </RouterLink>
+            </article>
+          </div>
+
+          <div class="people-list">
+            <div class="people-list__head" aria-hidden="true">
+              <span>#</span>
+              <span>作者</span>
+              <span>作品</span>
+              <span>主要系列</span>
+              <span>Pixiv 收藏</span>
+              <span>Pixiv 点赞</span>
+            </div>
+            <RouterLink
+              v-for="(author, index) in authorRest"
+              :key="author.name"
+              :to="{ name: 'author', params: { name: author.name } }"
+              class="people-row"
+            >
+              <span class="people-row__rank">{{ String(index + 4).padStart(2, '0') }}</span>
+              <strong>{{ author.name }}</strong>
+              <span>{{ author.count }} 幅</span>
+              <span>{{ author.topSeries }}</span>
+              <span class="people-row__num">{{ formatPopularity(author.bookmarks ?? 0) }}</span>
+              <span class="people-row__num">{{ formatPopularity(author.likes ?? 0) }}</span>
+            </RouterLink>
+          </div>
+        </div>
+      </template>
+
+      <template v-else>
+        <div class="people-board">
+          <div class="people-podium">
+            <article v-for="(item, index) in seriesBoard" :key="item.name" class="people-card">
+              <span class="people-card__rank">{{ String(index + 1).padStart(2, '0') }}</span>
+              <RouterLink
+                :to="{ name: 'series', params: { name: item.name } }"
+                class="people-card__cover"
+                :aria-label="`查看系列 ${item.name}`"
+              >
+                <ArtworkImage
+                  v-if="coverOf(item.coverId)"
+                  :image="coverOf(item.coverId)!"
+                  :alt="item.name"
+                  sizes="(max-width: 700px) 80vw, 30vw"
+                />
+              </RouterLink>
+              <RouterLink
+                :to="{ name: 'series', params: { name: item.name } }"
+                class="people-card__name"
+              >
+                {{ item.name }}
+              </RouterLink>
+              <p class="people-card__meta">{{ item.count }} 幅 · 代表作者 {{ item.topAuthor }}</p>
+              <div class="people-card__stats">
+                <span>
+                  <Heart :size="13" aria-hidden="true" />
+                  {{ formatPopularity(item.bookmarks ?? 0) }}
+                </span>
+                <span>
+                  <ThumbsUp :size="13" aria-hidden="true" />
+                  {{ formatPopularity(item.likes ?? 0) }}
+                </span>
+              </div>
+              <RouterLink
+                :to="{ name: 'series', params: { name: item.name } }"
+                class="people-card__link"
+              >
+                浏览系列
+              </RouterLink>
+            </article>
+          </div>
+
+          <div class="people-list">
+            <div class="people-list__head" aria-hidden="true">
+              <span>#</span>
+              <span>系列</span>
+              <span>作品</span>
+              <span>代表作者</span>
+              <span>Pixiv 收藏</span>
+              <span>Pixiv 点赞</span>
+            </div>
+            <RouterLink
+              v-for="(item, index) in seriesRest"
+              :key="item.name"
+              :to="{ name: 'series', params: { name: item.name } }"
+              class="people-row"
+            >
+              <span class="people-row__rank">{{ String(index + 4).padStart(2, '0') }}</span>
+              <strong>{{ item.name }}</strong>
+              <span>{{ item.count }} 幅</span>
+              <span>{{ item.topAuthor }}</span>
+              <span class="people-row__num">{{ formatPopularity(item.bookmarks ?? 0) }}</span>
+              <span class="people-row__num">{{ formatPopularity(item.likes ?? 0) }}</span>
+            </RouterLink>
+          </div>
+        </div>
+      </template>
 
       <div class="ranking-note">
         <Info :size="16" aria-hidden="true" />
-        <p>
-          热度值优先读取新收录作品在 Pixiv 的实际书签数；其余作品从标签中的「1000收藏」
-          「5000users入り」等记录推算，最高取标签中的数值。没有热度数据的作品不会进入榜单。
+        <p v-if="activeTab === 'authors'">
+          作者榜按 Pixiv 书签总量排序；作品数据来自抓取时点的点赞、书签与浏览数，之后可能继续变化。
         </p>
-      </div>
-
-      <div class="ranking-list">
-        <ArtworkRow
-          v-for="(artwork, index) in rest"
-          :key="artwork.id"
-          :artwork="artwork"
-          :rank="index + 4"
-          :show-tags="false"
-        />
+        <p v-else-if="activeTab === 'series'">
+          系列榜把系列内所有作品的书签与点赞相加；一个系列的作品数量不同，总量并不完全等于单作质量。
+        </p>
+        <p v-else>
+          {{ metric.label }}数据来自 Pixiv 作品详情页；旧作品缺少实际数据时，综合榜按收藏标签折算。
+          排行榜只是浏览入口，不是官方排名。
+        </p>
       </div>
     </div>
   </div>
@@ -154,6 +400,51 @@ const runners = computed(() => podium.value.slice(1))
 <style scoped>
 .ranking-page__body {
   padding-top: 8px;
+}
+
+.ranking-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  margin-bottom: clamp(18px, 2.4vw, 28px);
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-xs);
+  scrollbar-width: none;
+}
+
+.ranking-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.ranking-tab {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 15px;
+  font-size: 0.78rem;
+  font-weight: 550;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  transition:
+    color 0.18s var(--ease),
+    background-color 0.18s var(--ease),
+    border-color 0.18s var(--ease);
+}
+
+.ranking-tab:hover {
+  color: var(--ink);
+  background: var(--bg-subtle);
+}
+
+.ranking-tab.is-active {
+  color: var(--brand-ink);
+  background: var(--brand-soft);
+  border-color: color-mix(in srgb, var(--brand) 18%, var(--line));
 }
 
 .podium {
@@ -276,10 +567,12 @@ const runners = computed(() => podium.value.slice(1))
 }
 
 .podium__title--runner {
+  display: -webkit-box;
+  margin-top: 8px;
+  overflow: hidden;
   font-size: clamp(1.05rem, 1.6vw, 1.3rem);
   line-height: 1.3;
   white-space: normal;
-  display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
@@ -361,10 +654,6 @@ const runners = computed(() => podium.value.slice(1))
   backdrop-filter: none;
 }
 
-.podium__title--runner {
-  margin-top: 8px;
-}
-
 .podium__runner-actions {
   display: flex;
   gap: 8px;
@@ -385,6 +674,14 @@ const runners = computed(() => podium.value.slice(1))
 
 .podium__series-chip:hover {
   color: var(--brand-ink);
+}
+
+.ranking-list {
+  margin-top: clamp(20px, 3vw, 32px);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
 }
 
 .ranking-note {
@@ -410,12 +707,194 @@ const runners = computed(() => podium.value.slice(1))
   line-height: 1.75;
 }
 
-.ranking-list {
-  margin-top: clamp(20px, 3vw, 32px);
+.ranking-empty {
+  padding: 60px 20px;
+  color: var(--muted);
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+}
+
+/* Author / series boards */
+.people-board {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.4vw, 28px);
+}
+
+.people-podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.people-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 94% 0%, var(--brand-softer), transparent 46%), var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.people-card__rank {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--line-strong);
+}
+
+.people-card__avatar {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--brand-ink);
+  background: var(--brand-soft);
+  border: 1px solid color-mix(in srgb, var(--brand) 16%, var(--line));
+  border-radius: 50%;
+  place-items: center;
+}
+
+.people-card__cover {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.people-card__cover :deep(.artwork-image) {
+  aspect-ratio: 16 / 10 !important;
+}
+
+.people-card__name {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.people-card__name:hover {
+  color: var(--brand-ink);
+}
+
+.people-card__meta {
+  margin-top: 4px;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.people-card__stats {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 0.7rem;
+  color: var(--gold);
+}
+
+.people-card__stats span {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.people-card__link {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--brand-ink);
+}
+
+.people-card__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.people-list {
   overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
+}
+
+.people-list__head,
+.people-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1.8fr) 70px minmax(0, 1fr) 96px 96px;
+  gap: 14px;
+  align-items: center;
+  padding: 11px 16px;
+}
+
+.people-list__head {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--line);
+  text-transform: uppercase;
+}
+
+.people-row {
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.15s var(--ease);
+}
+
+.people-row:last-child {
+  border-bottom: 0;
+}
+
+.people-row:hover {
+  background: var(--surface-2);
+}
+
+.people-row__rank {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--faint);
+}
+
+.people-row strong {
+  overflow: hidden;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.people-row > span {
+  overflow: hidden;
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.people-row .people-row__num {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--gold);
+  text-align: right;
 }
 
 @media (max-width: 980px) {
@@ -436,6 +915,20 @@ const runners = computed(() => podium.value.slice(1))
     aspect-ratio: 4 / 3 !important;
     height: auto;
   }
+
+  .people-podium {
+    grid-template-columns: 1fr;
+  }
+
+  .people-list__head,
+  .people-row {
+    grid-template-columns: 36px minmax(0, 1.6fr) 64px minmax(0, 1fr) 84px;
+  }
+
+  .people-list__head span:last-child,
+  .people-row > span:last-child {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {
@@ -453,6 +946,31 @@ const runners = computed(() => podium.value.slice(1))
 
   .podium__winner-meta {
     padding-top: 12px;
+  }
+
+  .ranking-tab {
+    padding: 7px 11px;
+    font-size: 0.72rem;
+  }
+
+  .people-list__head {
+    display: none;
+  }
+
+  .people-row {
+    grid-template-columns: 28px minmax(0, 1fr) 64px;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .people-row > span:nth-child(4),
+  .people-row > span:nth-child(5),
+  .people-row > span:nth-child(6) {
+    display: none;
+  }
+
+  .people-row__rank {
+    grid-column: 1;
   }
 }
 </style>

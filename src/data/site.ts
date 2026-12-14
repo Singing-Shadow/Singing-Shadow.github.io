@@ -18,6 +18,7 @@ export const SITE = {
   github: 'https://github.com/Singing-Shadow/Singing-Shadow.github.io',
   pixiv: 'https://www.pixiv.net',
   arcaeaWiki: 'https://wiki.arcaea.cn/',
+  arcaeaVimm: 'https://wiki.arcaea.cn/index.php?title=VIIM',
   startedYear: 2024,
   version: '1.1.0',
   downloadPasscode: import.meta.env.VITE_DOWNLOAD_PASSCODE ?? '616',
@@ -93,6 +94,30 @@ export const SERIES_META: Record<string, SeriesMeta> = {
   轻音少女: {
     description: '茶杯、吉他，和一个慵懒的下午。',
     tone: '#7ba65d',
+  },
+  初音ミク: {
+    description: '葱色双马尾，和永远唱不完的歌。',
+    tone: '#39c5bb',
+  },
+  'Blue Archive': {
+    description: '基沃托斯的日常，枪械与午后阳光并存。',
+    tone: '#4a90e2',
+  },
+  原神: {
+    description: '提瓦特的旅途，在元素与风之间停驻。',
+    tone: '#d4a24c',
+  },
+  'Fate/Grand Order': {
+    description: '英灵、圣杯，与人理烧却前的片刻。',
+    tone: '#b08b3e',
+  },
+  明日方舟: {
+    description: '泰拉大陆的阴云与矿石病，冷峻而克制。',
+    tone: '#5c6670',
+  },
+  其他: {
+    description: '还没归入固定分类的相遇。',
+    tone: '#7b8794',
   },
 }
 

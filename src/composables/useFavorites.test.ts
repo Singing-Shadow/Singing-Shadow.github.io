@@ -47,6 +47,30 @@ describe('useFavorites', () => {
     expect(favorites.isFavorite(2)).toBe(true)
   })
 
+  it('pins favorites to the front of the ordered list', () => {
+    const favorites = useFavorites()
+    favorites.toggle(1)
+    favorites.toggle(2)
+    favorites.toggle(3)
+    expect(favorites.orderedEntries.value.map((entry) => entry.id)).toEqual([3, 2, 1])
+    expect(favorites.togglePin(1)).toBe(true)
+    expect(favorites.isPinned(1)).toBe(true)
+    expect(favorites.orderedEntries.value.map((entry) => entry.id)).toEqual([1, 3, 2])
+    expect(favorites.togglePin(1)).toBe(false)
+    expect(favorites.orderedEntries.value.map((entry) => entry.id)).toEqual([3, 2, 1])
+    expect(favorites.togglePin(999)).toBe(false)
+  })
+
+  it('drops the pin when a favorite is removed', () => {
+    const favorites = useFavorites()
+    favorites.toggle(7)
+    favorites.togglePin(7)
+    expect(favorites.isPinned(7)).toBe(true)
+    favorites.remove(7)
+    expect(favorites.isPinned(7)).toBe(false)
+    expect(favorites.pinnedIds.value.size).toBe(0)
+  })
+
   it('ignores malformed stored data', () => {
     window.localStorage.setItem(FAVORITES_KEY, '{not-json')
     expect(() => useFavorites()).not.toThrow()

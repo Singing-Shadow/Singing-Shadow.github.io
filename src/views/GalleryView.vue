@@ -133,6 +133,7 @@ function randomWork(): void {
           v-else
           title="这个筛选下还没有画"
           description="换一个系列或标签，或者清空筛选，重新慢慢逛。"
+          mascot="这个筛选下暂时没有画。放宽一点条件，或者让我替你随机抽一幅？"
         >
           <button type="button" class="btn btn--primary" @click="clearAll">清空筛选</button>
           <RouterLink to="/gallery" class="btn btn--ghost">回到全部作品</RouterLink>

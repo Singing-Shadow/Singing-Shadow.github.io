@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Flame } from '@lucide/vue'
+import { Eye, Flame, Heart, Sparkles, ThumbsUp } from '@lucide/vue'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 
@@ -8,7 +8,10 @@ import FavoriteButton from '@/components/FavoriteButton.vue'
 import type { Artwork } from '@/data/types'
 import { seriesMeta } from '@/data/site'
 import { formatPopularity } from '@/lib/format'
+import { metricValue, overallScore, type ArtworkMetric } from '@/lib/ranking'
 import { highlightSegments } from '@/lib/search'
+
+type RowMetric = 'popularity' | ArtworkMetric
 
 const props = withDefaults(
   defineProps<{
@@ -16,8 +19,9 @@ const props = withDefaults(
     rank?: number
     query?: string
     showTags?: boolean
+    metric?: RowMetric
   }>(),
-  { rank: 0, query: '', showTags: true },
+  { rank: 0, query: '', showTags: true, metric: 'popularity' },
 )
 
 const tone = computed(() => seriesMeta(props.artwork.series).tone)
@@ -25,6 +29,34 @@ const segments = computed(() => highlightSegments(props.artwork.title, props.que
 const workTo = computed(() => ({ name: 'work', params: { id: props.artwork.id } }))
 const authorTo = computed(() => ({ name: 'author', params: { name: props.artwork.author } }))
 const seriesTo = computed(() => ({ name: 'series', params: { name: props.artwork.series } }))
+
+const metricConfig = computed(() => {
+  switch (props.metric) {
+    case 'bookmarks':
+      return {
+        icon: Heart,
+        label: 'Pixiv 收藏',
+        value: maybe(metricValue(props.artwork, 'bookmarks')),
+      }
+    case 'likes':
+      return {
+        icon: ThumbsUp,
+        label: 'Pixiv 点赞',
+        value: maybe(metricValue(props.artwork, 'likes')),
+      }
+    case 'views':
+      return { icon: Eye, label: 'Pixiv 浏览', value: maybe(metricValue(props.artwork, 'views')) }
+    case 'overall':
+      return { icon: Sparkles, label: '综合热度', value: maybe(overallScore(props.artwork)) }
+    case 'popularity':
+    default:
+      return { icon: Flame, label: '收藏热度', value: maybe(props.artwork.popularity) }
+  }
+})
+
+function maybe(value: number): number {
+  return value > 0 ? value : 0
+}
 </script>
 
 <template>
@@ -71,10 +103,10 @@ const seriesTo = computed(() => ({ name: 'series', params: { name: props.artwork
       >
     </div>
 
-    <span class="artwork-row__pop">
-      <template v-if="artwork.popularity > 0">
-        <Flame :size="12" aria-hidden="true" />
-        {{ formatPopularity(artwork.popularity) }}
+    <span class="artwork-row__pop" :title="metricConfig.label">
+      <template v-if="metricConfig.value > 0">
+        <component :is="metricConfig.icon" :size="12" aria-hidden="true" />
+        {{ formatPopularity(metricConfig.value) }}
       </template>
       <template v-else>—</template>
     </span>

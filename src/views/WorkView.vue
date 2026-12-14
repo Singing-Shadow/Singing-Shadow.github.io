@@ -33,7 +33,7 @@ const router = useRouter()
 const artwork = computed(() => getArtwork(route.params.id as string))
 
 usePageMeta(() => {
-  if (!artwork.value) return { title: '作品不存在', noindex: true, path: route.fullPath }
+  if (!artwork.value) return { title: '作品不存在', path: route.fullPath }
   const work = artwork.value
   return {
     title: `${work.title} — ${work.author}`,

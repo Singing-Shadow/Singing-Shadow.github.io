@@ -120,6 +120,14 @@ def load_author_links() -> dict[str, dict[str, object]]:
     return {str(key): value for key, value in raw.items()}
 
 
+def load_author_profiles() -> dict[str, dict[str, object]]:
+    path = ROOT / "scripts" / "source" / "author-profiles.json"
+    if not path.exists():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    return {str(key): value for key, value in raw.items()}
+
+
 def expected_files(work: dict[str, object]) -> list[str]:
     href = work.get("href")
     if not isinstance(href, list) or not href:
@@ -305,6 +313,7 @@ def main() -> int:
     args = parse_args()
     metadata = load_metadata()
     author_links = load_author_links()
+    author_profiles = load_author_profiles()
     MEDIA.mkdir(parents=True, exist_ok=True)
     DATA.mkdir(parents=True, exist_ok=True)
 
@@ -353,6 +362,7 @@ def main() -> int:
                 "authorId": str(pixiv.get("authorId", "")),
                 "authorUrl": str(pixiv.get("authorUrl", "")),
                 "bookmarks": int(pixiv.get("bookmarks", 0)),
+                "likes": int(pixiv.get("likes", 0)),
                 "views": int(pixiv.get("views", 0)),
                 "createDate": pixiv.get("createDate"),
                 "pageCount": int(pixiv.get("pageCount", 1)),
@@ -365,12 +375,19 @@ def main() -> int:
     for artwork in artworks:
         author = str(artwork["author"])
         series = str(artwork["series"])
+        pixiv = artwork.get("pixiv") or {}
+        bookmarks = int(pixiv.get("bookmarks", 0))
+        likes = int(pixiv.get("likes", 0))
+        views = int(pixiv.get("views", 0))
         author_entry = by_author.setdefault(
             author,
             {
                 "name": author,
                 "count": 0,
                 "popularity": 0,
+                "bookmarks": 0,
+                "likes": 0,
+                "views": 0,
                 "latestId": 0,
                 "series": Counter(),
             },
@@ -379,6 +396,9 @@ def main() -> int:
         author_entry["popularity"] = max(
             int(author_entry["popularity"]), int(artwork["popularity"])
         )
+        author_entry["bookmarks"] = int(author_entry["bookmarks"]) + bookmarks
+        author_entry["likes"] = int(author_entry["likes"]) + likes
+        author_entry["views"] = int(author_entry["views"]) + views
         author_entry["latestId"] = max(int(author_entry["latestId"]), int(artwork["id"]))
         author_entry["series"].update([series])  # type: ignore[union-attr]
 
@@ -388,11 +408,17 @@ def main() -> int:
                 "name": series,
                 "count": 0,
                 "popularity": 0,
+                "bookmarks": 0,
+                "likes": 0,
+                "views": 0,
                 "coverId": int(artwork["id"]),
                 "authors": Counter(),
             },
         )
         series_entry["count"] = int(series_entry["count"]) + 1
+        series_entry["bookmarks"] = int(series_entry["bookmarks"]) + bookmarks
+        series_entry["likes"] = int(series_entry["likes"]) + likes
+        series_entry["views"] = int(series_entry["views"]) + views
         series_entry["authors"].update([author])  # type: ignore[union-attr]
         if int(artwork["popularity"]) > int(series_entry["popularity"]):
             series_entry["popularity"] = int(artwork["popularity"])
@@ -403,13 +429,24 @@ def main() -> int:
         series_counter: Counter[str] = entry.pop("series")  # type: ignore[assignment]
         author = str(entry["name"])
         link = author_links.get(author, {})
+        profile = author_profiles.get(author, {})
         author_entry = {
             **entry,
             "topSeries": series_counter.most_common(1)[0][0],
         }
-        if link.get("pixivUserId"):
-            author_entry["pixivUserId"] = str(link["pixivUserId"])
-            author_entry["pixivUrl"] = str(link.get("pixivUrl", ""))
+        pixiv_user_id = profile.get("pixivUserId") or link.get("pixivUserId")
+        pixiv_url = profile.get("pixivUrl") or link.get("pixivUrl")
+        if pixiv_user_id:
+            author_entry["pixivUserId"] = str(pixiv_user_id)
+            author_entry["pixivUrl"] = str(pixiv_url or f"https://www.pixiv.net/users/{pixiv_user_id}")
+        if profile.get("bio"):
+            author_entry["bio"] = str(profile["bio"])
+        if profile.get("webpage"):
+            author_entry["webpage"] = str(profile["webpage"])
+        if profile.get("twitterUrl"):
+            author_entry["twitterUrl"] = str(profile["twitterUrl"])
+        if profile.get("totalIllusts") is not None:
+            author_entry["totalIllusts"] = int(profile["totalIllusts"])
         authors.append(author_entry)
     authors.sort(key=lambda item: (-int(item["count"]), -int(item["popularity"]), str(item["name"])))
 
@@ -431,6 +468,22 @@ def main() -> int:
         "series": len(series_list),
         "tags": len(all_tags),
         "popular": sum(1 for item in artworks if int(item["popularity"]) > 0),
+        "withPixiv": sum(1 for item in artworks if isinstance(item.get("pixiv"), dict)),
+        "bookmarks": sum(
+            int((item.get("pixiv") or {}).get("bookmarks", 0))
+            for item in artworks
+            if isinstance(item.get("pixiv"), dict)
+        ),
+        "likes": sum(
+            int((item.get("pixiv") or {}).get("likes", 0))
+            for item in artworks
+            if isinstance(item.get("pixiv"), dict)
+        ),
+        "views": sum(
+            int((item.get("pixiv") or {}).get("views", 0))
+            for item in artworks
+            if isinstance(item.get("pixiv"), dict)
+        ),
     }
 
     write_json(DATA / "artworks.json", artworks)
