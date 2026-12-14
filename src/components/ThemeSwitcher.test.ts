@@ -8,17 +8,33 @@ import { resetThemeForTests, useTheme } from '@/composables/useTheme'
 describe('ThemeSwitcher', () => {
   beforeEach(() => resetThemeForTests())
 
-  it('opens the theme menu and lists all themes', async () => {
+  it('opens the theme menu and lists all themes plus system', async () => {
     const wrapper = mount(ThemeSwitcher, { attachTo: document.body })
     const button = wrapper.get('.theme-switcher')
     expect(button.attributes('aria-expanded')).toBe('false')
     await button.trigger('click')
     expect(button.attributes('aria-expanded')).toBe('true')
-    expect(wrapper.findAll('.theme-menu__option')).toHaveLength(4)
+    expect(wrapper.findAll('.theme-menu__option')).toHaveLength(9)
     expect(wrapper.text()).toContain('樱花粉')
+    expect(wrapper.text()).toContain('海盐')
+    expect(wrapper.text()).toContain('墨纸')
+    expect(wrapper.find('.theme-menu__option .theme-menu__swatch').exists()).toBe(true)
   })
 
-  it('switches to the sakura theme', async () => {
+  it('switches palettes and persists the selection', async () => {
+    const wrapper = mount(ThemeSwitcher, { attachTo: document.body })
+    await wrapper.get('.theme-switcher').trigger('click')
+    const ocean = wrapper
+      .findAll('.theme-menu__option')
+      .find((option) => option.text().includes('海盐'))
+    await ocean!.trigger('click')
+    await nextTick()
+    expect(useTheme().preference.value).toBe('ocean')
+    expect(document.documentElement.dataset.theme).toBe('ocean')
+    expect(wrapper.find('.theme-menu').exists()).toBe(false)
+  })
+
+  it('switches back to the default sakura theme', async () => {
     const wrapper = mount(ThemeSwitcher, { attachTo: document.body })
     await wrapper.get('.theme-switcher').trigger('click')
     const sakura = wrapper
@@ -28,7 +44,6 @@ describe('ThemeSwitcher', () => {
     await nextTick()
     expect(useTheme().preference.value).toBe('sakura')
     expect(document.documentElement.dataset.theme).toBe('sakura')
-    expect(wrapper.find('.theme-menu').exists()).toBe(false)
   })
 
   it('closes with Escape', async () => {

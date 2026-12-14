@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta id="theme-color-meta" name="theme-color" content="#fafbfc" />
+    <meta id="theme-color-meta" name="theme-color" content="#fff8f5" />
     <meta
       name="description"
       content="Pising 是一座私人的插画收藏馆，收录 76 幅来自 Pixiv 的插画，按系列、作者与标签浏览。"
@@ -32,9 +32,18 @@
     <script>
       ;(() => {
         try {
-          const saved = localStorage.getItem('pising:theme') || 'system'
-          const allowed = ['light', 'dark', 'sakura', 'system']
-          const preference = allowed.includes(saved) ? saved : 'system'
+          const savedTheme = localStorage.getItem('pising:theme') || 'sakura'
+          const themes = [
+            'sakura',
+            'light',
+            'ocean',
+            'matcha',
+            'lavender',
+            'sunset',
+            'paper',
+            'dark',
+          ]
+          const preference = [...themes, 'system'].includes(savedTheme) ? savedTheme : 'sakura'
           const theme =
             preference === 'system'
               ? window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -43,11 +52,32 @@
               : preference
           document.documentElement.dataset.theme = theme
           document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
-          const colors = { light: '#fafbfc', dark: '#0f1217', sakura: '#fff7f9' }
+          const colors = {
+            sakura: '#fff8f5',
+            light: '#fafbfc',
+            ocean: '#f3fbfb',
+            matcha: '#f8fbf5',
+            lavender: '#f9f7fc',
+            sunset: '#fff9f3',
+            paper: '#f7f4ed',
+            dark: '#0d1017',
+            system: '#fff8f5',
+          }
           const meta = document.getElementById('theme-color-meta')
-          if (meta) meta.setAttribute('content', colors[theme] || colors.light)
+          if (meta) meta.setAttribute('content', colors[theme] || colors.sakura)
+
+          const fonts = ['sans', 'serif', 'kai', 'round', 'mono', 'latin']
+          const savedUi = localStorage.getItem('pising:font-ui')
+          const savedDisplay = localStorage.getItem('pising:font-display')
+          document.documentElement.dataset.fontUi = fonts.includes(savedUi) ? savedUi : 'sans'
+          document.documentElement.dataset.fontDisplay = fonts.includes(savedDisplay)
+            ? savedDisplay
+            : 'sans'
         } catch {
-          document.documentElement.dataset.theme = 'light'
+          document.documentElement.dataset.theme = 'sakura'
+          document.documentElement.dataset.fontUi = 'sans'
+          document.documentElement.dataset.fontDisplay = 'sans'
+          document.documentElement.style.colorScheme = 'light'
         }
       })()
     </script>

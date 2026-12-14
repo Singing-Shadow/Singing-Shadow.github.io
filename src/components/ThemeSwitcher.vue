@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { Check, Cherry, Monitor, Moon, Sun } from '@lucide/vue'
+import { Check, Palette } from '@lucide/vue'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 import {
   THEME_DESCRIPTIONS,
   THEME_LABELS,
+  THEME_META,
   THEME_ORDER,
   useTheme,
+  type ThemeName,
   type ThemePreference,
 } from '@/composables/useTheme'
 
@@ -14,15 +16,8 @@ const { preference, setTheme } = useTheme()
 const root = ref<HTMLElement | null>(null)
 const open = ref(false)
 
-const icons: Record<ThemePreference, typeof Sun> = {
-  light: Sun,
-  dark: Moon,
-  sakura: Cherry,
-  system: Monitor,
-}
-
-const currentIcon = computed(() => icons[preference.value])
 const currentLabel = computed(() => `主题：${THEME_LABELS[preference.value]}`)
+const isTheme = (value: ThemePreference): value is ThemeName => value !== 'system'
 
 function choose(theme: ThemePreference): void {
   setTheme(theme)
@@ -63,12 +58,16 @@ onBeforeUnmount(() => {
       :aria-expanded="open"
       @click="open = !open"
     >
-      <component :is="currentIcon" :size="18" :stroke-width="1.8" aria-hidden="true" />
+      <Palette :size="18" :stroke-width="1.8" aria-hidden="true" />
     </button>
 
     <Transition name="fade">
       <div v-if="open" class="theme-menu" role="menu" aria-label="选择主题">
-        <p class="theme-menu__title">界面主题</p>
+        <div class="theme-menu__head">
+          <p class="theme-menu__title">界面主题</p>
+          <span class="theme-menu__count">8 套配色</span>
+        </div>
+
         <button
           v-for="theme in THEME_ORDER"
           :key="theme"
@@ -79,11 +78,25 @@ onBeforeUnmount(() => {
           :aria-checked="preference === theme"
           @click="choose(theme)"
         >
-          <span class="theme-menu__icon" aria-hidden="true">
-            <component :is="icons[theme]" :size="16" />
+          <span
+            v-if="isTheme(theme)"
+            class="theme-menu__swatch"
+            :style="{ background: THEME_META[theme].swatch[0] }"
+            aria-hidden="true"
+          >
+            <span :style="{ background: THEME_META[theme].swatch[1] }"></span>
+            <span :style="{ background: THEME_META[theme].swatch[2] }"></span>
           </span>
+          <span v-else class="theme-menu__swatch theme-menu__swatch--auto" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+
           <span class="theme-menu__text">
-            <span>{{ THEME_LABELS[theme] }}</span>
+            <span>
+              {{ THEME_LABELS[theme] }}
+              <em v-if="theme === 'sakura'">默认</em>
+            </span>
             <small>{{ THEME_DESCRIPTIONS[theme] }}</small>
           </span>
           <Check
@@ -130,16 +143,24 @@ onBeforeUnmount(() => {
   top: calc(100% + 8px);
   right: 0;
   z-index: 80;
-  width: 238px;
+  width: 264px;
+  max-height: min(76vh, 560px);
   padding: 8px;
+  overflow: auto;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
 }
 
-.theme-menu__title {
+.theme-menu__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding: 4px 8px 7px;
+}
+
+.theme-menu__title {
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -147,12 +168,17 @@ onBeforeUnmount(() => {
   text-transform: uppercase;
 }
 
+.theme-menu__count {
+  font-size: 0.6rem;
+  color: var(--faint);
+}
+
 .theme-menu__option {
   display: flex;
   gap: 9px;
   align-items: center;
   width: 100%;
-  padding: 8px;
+  padding: 7px 8px;
   text-align: left;
   border-radius: var(--radius-sm);
   transition: background-color 0.15s var(--ease);
@@ -163,15 +189,40 @@ onBeforeUnmount(() => {
   background: var(--bg-subtle);
 }
 
-.theme-menu__icon {
-  display: grid;
+.theme-menu__swatch {
+  position: relative;
+  display: flex;
   flex: none;
-  width: 28px;
-  height: 28px;
-  color: var(--brand-ink);
-  background: var(--brand-softer);
+  align-items: flex-end;
+  justify-content: flex-end;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.theme-menu__swatch span {
+  width: 13px;
+  height: 13px;
+  margin: 0 -2px -2px 0;
+  border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 50%;
-  place-items: center;
+}
+
+.theme-menu__swatch span:first-child {
+  margin-right: -5px;
+}
+
+.theme-menu__swatch--auto {
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--surface) 0 48%, var(--ink) 52% 100%);
+}
+
+.theme-menu__swatch--auto span {
+  display: none;
 }
 
 .theme-menu__text {
@@ -181,15 +232,28 @@ onBeforeUnmount(() => {
   min-width: 0;
 }
 
-.theme-menu__text span {
+.theme-menu__text > span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--ink);
 }
 
+.theme-menu__text em {
+  padding: 1px 5px;
+  font-size: 0.55rem;
+  font-style: normal;
+  font-weight: 650;
+  color: var(--brand-ink);
+  background: var(--brand-softer);
+  border-radius: var(--radius-full);
+}
+
 .theme-menu__text small {
   margin-top: 1px;
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   line-height: 1.4;
   color: var(--faint);
 }
@@ -199,15 +263,10 @@ onBeforeUnmount(() => {
   color: var(--brand-ink);
 }
 
-.theme-menu__option:nth-child(2) .theme-menu__icon {
-  color: var(--rose-strong);
-  background: var(--rose-soft);
-}
-
 @media (max-width: 640px) {
   .theme-menu {
     right: -48px;
-    width: 228px;
+    width: 248px;
   }
 }
 </style>

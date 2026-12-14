@@ -4,6 +4,7 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 
 import BrandLogo from '@/components/BrandLogo.vue'
+import FontSwitcher from '@/components/FontSwitcher.vue'
 import ThemeSwitcher from '@/components/ThemeSwitcher.vue'
 import { useBodyScrollLock } from '@/composables/useBodyScrollLock'
 import { useFavorites } from '@/composables/useFavorites'
@@ -83,6 +84,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
           </span>
         </RouterLink>
 
+        <FontSwitcher />
         <ThemeSwitcher />
 
         <button
