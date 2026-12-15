@@ -3,6 +3,7 @@ import artworksRaw from './artworks.json'
 import seriesRaw from './series.json'
 import statsRaw from './stats.json'
 import type { Artwork, AuthorSummary, GalleryStats, SeriesSummary } from './types'
+import { ARTWORK_METRICS, rankArtworks, type ArtworkMetric } from '@/lib/ranking'
 
 export const artworks = artworksRaw as Artwork[]
 export const authors = authorsRaw as AuthorSummary[]
@@ -17,6 +18,31 @@ export const newestArtworks = [...artworks].sort((a, b) => b.id - a.id)
 export const popularArtworks = [...artworks]
   .filter((artwork) => artwork.popularity > 0)
   .sort((a, b) => b.popularity - a.popularity || b.id - a.id)
+
+export const artworkRankings = Object.fromEntries(
+  ARTWORK_METRICS.map((metric) => [metric, rankArtworks(artworks, metric)]),
+) as Record<ArtworkMetric, Artwork[]>
+
+export const bookmarkArtworks = artworkRankings.bookmarks
+export const likeArtworks = artworkRankings.likes
+export const viewArtworks = artworkRankings.views
+export const overallArtworks = artworkRankings.overall
+
+export const authorRanking = [...authors].sort(
+  (a, b) =>
+    (b.bookmarks ?? 0) - (a.bookmarks ?? 0) ||
+    (b.likes ?? 0) - (a.likes ?? 0) ||
+    b.count - a.count ||
+    a.name.localeCompare(b.name, 'zh-CN'),
+)
+
+export const seriesRanking = [...series].sort(
+  (a, b) =>
+    (b.bookmarks ?? 0) - (a.bookmarks ?? 0) ||
+    (b.likes ?? 0) - (a.likes ?? 0) ||
+    b.count - a.count ||
+    a.name.localeCompare(b.name, 'zh-CN'),
+)
 
 export const featuredArtworks = artworks.filter((artwork) => [16, 42, 21].includes(artwork.id))
 

@@ -33,7 +33,7 @@ const router = useRouter()
 const artwork = computed(() => getArtwork(route.params.id as string))
 
 usePageMeta(() => {
-  if (!artwork.value) return { title: '作品不存在', noindex: true, path: route.fullPath }
+  if (!artwork.value) return { title: '作品不存在', path: route.fullPath }
   const work = artwork.value
   return {
     title: `${work.title} — ${work.author}`,
@@ -313,6 +313,18 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             <div v-if="artwork.pixiv && artwork.pixiv.bookmarks > 0">
               <dt>Pixiv 书签</dt>
               <dd>{{ formatPopularity(artwork.pixiv.bookmarks) }}</dd>
+            </div>
+            <div v-if="artwork.pixiv && (artwork.pixiv.likes ?? 0) > 0">
+              <dt>Pixiv 点赞</dt>
+              <dd>{{ formatPopularity(artwork.pixiv.likes ?? 0) }}</dd>
+            </div>
+            <div v-if="artwork.pixiv && artwork.pixiv.views > 0">
+              <dt>Pixiv 浏览</dt>
+              <dd>{{ formatPopularity(artwork.pixiv.views) }}</dd>
+            </div>
+            <div v-if="artwork.pixiv?.rankingSource">
+              <dt>入榜记录</dt>
+              <dd>{{ artwork.pixiv.rankingSource }}</dd>
             </div>
           </dl>
 

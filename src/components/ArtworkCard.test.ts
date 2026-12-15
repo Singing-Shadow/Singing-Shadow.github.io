@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import ArtworkCard from '@/components/ArtworkCard.vue'
+import { resetFavoritesForTests, useFavorites } from '@/composables/useFavorites'
 import { getArtwork } from '@/data/catalog'
 import { mountWithRouter } from '@/test/router'
 
@@ -33,5 +34,22 @@ describe('ArtworkCard', () => {
       props: { artwork: getArtwork(1)! },
     })
     expect(wrapper.find('.artwork-card__pop').exists()).toBe(false)
+  })
+
+  it('pins a favorite from the favorites grid', async () => {
+    resetFavoritesForTests()
+    const favorites = useFavorites()
+    favorites.toggle(artwork.id)
+    const { wrapper } = await mountWithRouter(ArtworkCard, {
+      props: { artwork, pinnable: true },
+    })
+    const pin = wrapper.get('.artwork-card__pin')
+    expect(pin.attributes('aria-pressed')).toBe('false')
+    await pin.trigger('click')
+    expect(favorites.isPinned(artwork.id)).toBe(true)
+    expect(wrapper.get('.artwork-card__pin').attributes('aria-pressed')).toBe('true')
+    await wrapper.get('.artwork-card__pin').trigger('click')
+    expect(favorites.isPinned(artwork.id)).toBe(false)
+    resetFavoritesForTests()
   })
 })

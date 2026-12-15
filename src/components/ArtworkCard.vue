@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { Flame, Images } from '@lucide/vue'
+import { Flame, Images, Pin } from '@lucide/vue'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 
 import ArtworkImage from '@/components/ArtworkImage.vue'
 import FavoriteButton from '@/components/FavoriteButton.vue'
+import { useFavorites } from '@/composables/useFavorites'
 import type { Artwork } from '@/data/types'
 import { seriesMeta } from '@/data/site'
 import { formatPopularity } from '@/lib/format'
@@ -14,23 +15,26 @@ const props = withDefaults(
   defineProps<{
     artwork: Artwork
     query?: string
+    pinnable?: boolean
   }>(),
-  { query: '' },
+  { query: '', pinnable: false },
 )
+
+const favorites = useFavorites()
+const pinned = computed(() => favorites.isPinned(props.artwork.id))
 
 const tone = computed(() => seriesMeta(props.artwork.series).tone)
 const segments = computed(() => highlightSegments(props.artwork.title, props.query))
 const workTo = computed(() => ({ name: 'work', params: { id: props.artwork.id } }))
 const authorTo = computed(() => ({ name: 'author', params: { name: props.artwork.author } }))
 const popularityTitle = computed(() =>
-  props.artwork.pixiv && props.artwork.pixiv.bookmarks === props.artwork.popularity
-    ? 'Pixiv 书签'
-    : 'Pixiv 收藏标签推算',
+  props.artwork.pixiv?.bookmarks ? 'Pixiv 书签' : 'Pixiv 收藏标签推算',
 )
+const displayPopularity = computed(() => props.artwork.pixiv?.bookmarks || props.artwork.popularity)
 </script>
 
 <template>
-  <article class="artwork-card">
+  <article class="artwork-card" :class="{ 'is-pinned': pinnable && pinned }">
     <div class="artwork-card__frame">
       <RouterLink
         :to="workTo"
@@ -53,6 +57,19 @@ const popularityTitle = computed(() =>
         </span>
       </RouterLink>
 
+      <button
+        v-if="pinnable"
+        type="button"
+        class="artwork-card__pin"
+        :class="{ 'is-pinned': pinned }"
+        :aria-pressed="pinned"
+        :aria-label="pinned ? `取消置顶《${artwork.title}》` : `置顶《${artwork.title}》`"
+        :title="pinned ? '取消置顶' : '置顶到收藏夹最前'"
+        @click="favorites.togglePin(artwork.id)"
+      >
+        <Pin :size="14" :fill="pinned ? 'currentColor' : 'none'" aria-hidden="true" />
+      </button>
+
       <FavoriteButton
         class="artwork-card__favorite"
         :artwork-id="artwork.id"
@@ -70,9 +87,9 @@ const popularityTitle = computed(() =>
       </RouterLink>
       <div class="artwork-card__sub">
         <RouterLink :to="authorTo" class="artwork-card__author">{{ artwork.author }}</RouterLink>
-        <span v-if="artwork.popularity > 0" class="artwork-card__pop" :title="popularityTitle">
+        <span v-if="displayPopularity > 0" class="artwork-card__pop" :title="popularityTitle">
           <Flame :size="12" aria-hidden="true" />
-          {{ formatPopularity(artwork.popularity) }}
+          {{ formatPopularity(displayPopularity) }}
         </span>
       </div>
     </div>
@@ -194,6 +211,46 @@ const popularityTitle = computed(() =>
   transition:
     opacity 0.22s var(--ease),
     transform 0.22s var(--ease);
+}
+
+.artwork-card.is-pinned .artwork-card__media {
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--brand) 55%, transparent),
+    var(--shadow-sm);
+}
+
+.artwork-card__pin {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  color: var(--ink-2);
+  background: var(--surface-glass);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  box-shadow: var(--shadow-xs);
+  backdrop-filter: blur(10px);
+  place-items: center;
+  transition:
+    color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.artwork-card__pin:hover {
+  color: var(--brand-ink);
+  border-color: var(--brand);
+  transform: translateY(-1px);
+}
+
+.artwork-card__pin.is-pinned {
+  color: var(--brand-ink);
+  background: var(--brand-soft);
+  border-color: color-mix(in srgb, var(--brand) 35%, var(--line));
 }
 
 .artwork-card__frame:hover .artwork-card__favorite,

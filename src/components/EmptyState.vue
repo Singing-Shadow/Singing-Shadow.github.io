@@ -1,19 +1,25 @@
 <script setup lang="ts">
 import { ImageOff } from '@lucide/vue'
 
+import MascotBubble from '@/components/MascotBubble.vue'
+
 withDefaults(
   defineProps<{
     title: string
     description?: string
     icon?: 'empty' | 'search'
+    mascot?: string
   }>(),
-  { description: '', icon: 'empty' },
+  { description: '', icon: 'empty', mascot: '' },
 )
 </script>
 
 <template>
   <div class="empty-state">
-    <div class="empty-state__icon" aria-hidden="true">
+    <div v-if="mascot" class="empty-state__mascot">
+      <MascotBubble :message="mascot" compact />
+    </div>
+    <div v-else class="empty-state__icon" aria-hidden="true">
       <ImageOff :size="26" :stroke-width="1.6" />
     </div>
     <h2 class="empty-state__title">{{ title }}</h2>
@@ -48,6 +54,11 @@ withDefaults(
   border: 1px solid var(--line);
   border-radius: 50%;
   place-items: center;
+}
+
+.empty-state__mascot {
+  width: min(100%, 440px);
+  margin-bottom: 18px;
 }
 
 .empty-state__title {

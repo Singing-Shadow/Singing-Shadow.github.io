@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Clock3,
   CornerDownLeft,
+  Flame,
   Search,
   Tags,
   UserRound,
@@ -13,14 +14,17 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { useRouter, type RouteLocationRaw } from 'vue-router'
 
 import ArtworkImage from '@/components/ArtworkImage.vue'
+import MascotBubble from '@/components/MascotBubble.vue'
 import { useBodyScrollLock } from '@/composables/useBodyScrollLock'
 import { useFocusTrap } from '@/composables/useFocusTrap'
 import { useSearchPalette } from '@/composables/useSearchPalette'
+import { authors, series, tagOptions } from '@/data/catalog'
 import type { Artwork } from '@/data/types'
 import { initialOf } from '@/lib/format'
 import { searchCatalog } from '@/lib/palette'
 
 type EntryKind = 'work' | 'author' | 'series' | 'tag'
+type SearchScope = 'all' | EntryKind
 
 interface PaletteEntry {
   key: string
@@ -36,12 +40,13 @@ const palette = useSearchPalette()
 const container = ref<HTMLElement | null>(null)
 const input = ref<HTMLInputElement | null>(null)
 const selectedIndex = ref(0)
+const scope = ref<SearchScope>('all')
 
 useFocusTrap(container, palette.isOpen, () => palette.close())
 useBodyScrollLock(palette.isOpen)
 
 const results = computed(() => searchCatalog(palette.query.value))
-const entries = computed<PaletteEntry[]>(() => {
+const allEntries = computed<PaletteEntry[]>(() => {
   const list: PaletteEntry[] = []
   results.value.works.forEach((artwork) => {
     list.push({
@@ -83,20 +88,48 @@ const entries = computed<PaletteEntry[]>(() => {
   return list
 })
 
+const scopeOptions = computed(() => {
+  const counts: Record<EntryKind, number> = { work: 0, author: 0, series: 0, tag: 0 }
+  allEntries.value.forEach((entry) => {
+    counts[entry.kind] += 1
+  })
+  return [
+    { value: 'all' as const, label: '全部', count: allEntries.value.length },
+    { value: 'work' as const, label: '作品', count: counts.work },
+    { value: 'author' as const, label: '作者', count: counts.author },
+    { value: 'series' as const, label: '系列', count: counts.series },
+    { value: 'tag' as const, label: '标签', count: counts.tag },
+  ]
+})
+
+const entries = computed<PaletteEntry[]>(() =>
+  scope.value === 'all'
+    ? allEntries.value
+    : allEntries.value.filter((entry) => entry.kind === scope.value),
+)
 const hasResults = computed(() => entries.value.length > 0)
+const hotTags = computed(() => tagOptions.slice(0, 12))
+const hotAuthors = computed(() => authors.slice(0, 6))
+const hotSeries = computed(() => series.slice(0, 6))
 
 watch(
   () => palette.query.value,
   () => {
     selectedIndex.value = 0
+    scope.value = 'all'
   },
 )
+
+watch(scope, () => {
+  selectedIndex.value = 0
+})
 
 watch(
   () => palette.isOpen.value,
   (open) => {
     if (open) {
       selectedIndex.value = 0
+      scope.value = 'all'
       void nextTick(() => input.value?.focus())
     }
   },
@@ -187,8 +220,32 @@ const kindLabel: Record<EntryKind, string> = {
               data-autofocus
               @keydown="onKeydown"
             />
+            <button
+              v-if="palette.query.value"
+              type="button"
+              class="palette__clear"
+              aria-label="清空搜索词"
+              @click="palette.query.value = ''"
+            >
+              <X :size="15" aria-hidden="true" />
+            </button>
             <kbd class="palette__esc">Esc</kbd>
           </div>
+
+          <nav v-if="palette.query.value.trim()" class="palette__scopes" aria-label="搜索范围">
+            <button
+              v-for="option in scopeOptions"
+              :key="option.value"
+              type="button"
+              class="palette__scope"
+              :class="{ 'is-active': scope === option.value }"
+              :aria-pressed="scope === option.value"
+              @click="scope = option.value"
+            >
+              {{ option.label }}
+              <span>{{ option.count }}</span>
+            </button>
+          </nav>
 
           <div class="palette__results">
             <template v-if="palette.query.value.trim()">
@@ -233,7 +290,14 @@ const kindLabel: Record<EntryKind, string> = {
               </template>
 
               <div v-else class="palette__empty">
-                <p>没有找到与「{{ palette.query.value }}」相关的作品。</p>
+                <MascotBubble
+                  compact
+                  :message="
+                    scope === 'all'
+                      ? `没有找到与「${palette.query.value}」相关的作品。换个短一点的词，或者让我带你去画廊？`
+                      : `「${scopeOptions.find((item) => item.value === scope)?.label}」分类里没有匹配项，试试切换到全部。`
+                  "
+                />
                 <button type="button" class="btn btn--soft btn--sm" @click="goAll">
                   在画廊中试试模糊搜索
                   <ArrowRight :size="14" aria-hidden="true" />
@@ -273,16 +337,51 @@ const kindLabel: Record<EntryKind, string> = {
               </template>
 
               <div class="palette__hints">
-                <p class="palette__group-label">试试搜索</p>
+                <p class="palette__group-label">
+                  <span class="palette__hint-title">
+                    <Flame :size="13" aria-hidden="true" />
+                    热门标签
+                  </span>
+                  <span>点一下直接搜索</span>
+                </p>
                 <div class="palette__suggestions">
                   <button
-                    v-for="term in ['Arcaea', 'MiyU', '原创', 'Mika Pikazo', '东方Project']"
-                    :key="term"
+                    v-for="tag in hotTags"
+                    :key="tag.name"
                     type="button"
                     class="chip"
-                    @click="useRecent(term)"
+                    @click="useRecent(tag.name)"
                   >
-                    {{ term }}
+                    #{{ tag.name }}
+                    <span class="chip__count">{{ tag.count }}</span>
+                  </button>
+                </div>
+
+                <p class="palette__group-label">热门作者</p>
+                <div class="palette__suggestions">
+                  <button
+                    v-for="author in hotAuthors"
+                    :key="author.name"
+                    type="button"
+                    class="chip"
+                    @click="useRecent(author.name)"
+                  >
+                    {{ author.name }}
+                    <span class="chip__count">{{ author.count }}</span>
+                  </button>
+                </div>
+
+                <p class="palette__group-label">按系列</p>
+                <div class="palette__suggestions">
+                  <button
+                    v-for="item in hotSeries"
+                    :key="item.name"
+                    type="button"
+                    class="chip"
+                    @click="useRecent(item.name)"
+                  >
+                    {{ item.name }}
+                    <span class="chip__count">{{ item.count }}</span>
                   </button>
                 </div>
               </div>
@@ -366,6 +465,69 @@ const kindLabel: Record<EntryKind, string> = {
   background: var(--bg-subtle);
   border: 1px solid var(--line);
   border-radius: var(--radius-xs);
+}
+
+.palette__clear {
+  display: grid;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--faint);
+  border-radius: 50%;
+  place-items: center;
+}
+
+.palette__clear:hover {
+  color: var(--ink);
+  background: var(--bg-subtle);
+}
+
+.palette__scopes {
+  display: flex;
+  gap: 4px;
+  padding: 0 14px 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.palette__scopes::-webkit-scrollbar {
+  display: none;
+}
+
+.palette__scope {
+  display: inline-flex;
+  flex: none;
+  gap: 5px;
+  align-items: center;
+  padding: 5px 10px;
+  font-size: 0.7rem;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  transition:
+    color 0.15s var(--ease),
+    background-color 0.15s var(--ease),
+    border-color 0.15s var(--ease);
+}
+
+.palette__scope span {
+  font-size: 0.6rem;
+  color: var(--faint);
+}
+
+.palette__scope:hover {
+  color: var(--ink);
+  background: var(--bg-subtle);
+}
+
+.palette__scope.is-active {
+  color: var(--brand-ink);
+  background: var(--brand-softer);
+  border-color: color-mix(in srgb, var(--brand) 20%, var(--line));
+}
+
+.palette__scope.is-active span {
+  color: var(--brand-ink);
 }
 
 .palette__results {
@@ -548,7 +710,14 @@ const kindLabel: Record<EntryKind, string> = {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 2px 10px;
+  padding: 2px 10px 8px;
+}
+
+.palette__hint-title {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--brand-ink);
 }
 
 .palette__all {

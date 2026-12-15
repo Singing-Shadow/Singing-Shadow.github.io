@@ -19,11 +19,10 @@ usePageMeta({
   title: '我的收藏',
   description: '保存在此浏览器中的 Pising 收藏夹。',
   path: '/favorites',
-  noindex: true,
 })
 
 const works = computed(() =>
-  favorites.entries.value
+  favorites.orderedEntries.value
     .map((entry) => artworksById.get(entry.id))
     .filter((artwork) => artwork !== undefined),
 )
@@ -89,14 +88,14 @@ function exportFavorites(): void {
         <div class="favorites-toolbar">
           <p>
             <Heart :size="15" fill="currentColor" aria-hidden="true" />
-            {{ favorites.count.value }} 幅画，保存在这台设备的浏览器中。
+            {{ favorites.count.value }} 幅画，保存在这台设备的浏览器中。点卡片右上角的图钉可置顶。
           </p>
           <button type="button" class="favorites-toolbar__clear" @click="clearAll">
             <Trash2 :size="14" aria-hidden="true" />
             清空收藏
           </button>
         </div>
-        <ArtworkGrid :works="works" />
+        <ArtworkGrid :works="works" pinnable />
         <div class="favorites-page__note">
           <p>换浏览器或清除站点数据后，收藏会消失。可以先用「导出清单」留一份备份。</p>
           <RouterLink to="/gallery">继续逛画廊 →</RouterLink>
@@ -107,6 +106,7 @@ function exportFavorites(): void {
         v-else
         title="收藏夹还是空的"
         description="在任意作品卡片或详情页点一下心形按钮，它就会出现在这里。"
+        mascot="收藏夹空着也没关系。先让我带你随机抽一幅，或者去画廊慢慢挑。"
       >
         <RouterLink to="/gallery" class="btn btn--primary">去画廊挑几幅</RouterLink>
         <RouterLink to="/ranking" class="btn btn--ghost">看看热度榜</RouterLink>
@@ -118,6 +118,7 @@ function exportFavorites(): void {
 <style scoped>
 .favorites-page__body {
   padding-top: 8px;
+  padding-bottom: 76px;
 }
 
 .favorites-toolbar {

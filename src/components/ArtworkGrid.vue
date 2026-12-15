@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import ArtworkCard from '@/components/ArtworkCard.vue'
 import ArtworkRow from '@/components/ArtworkRow.vue'
+import ArtworkTextTable from '@/components/ArtworkTextTable.vue'
 import type { Artwork, ViewMode } from '@/data/types'
 
 withDefaults(
@@ -9,15 +10,24 @@ withDefaults(
     view?: ViewMode
     query?: string
     ranked?: boolean
+    pinnable?: boolean
   }>(),
-  { view: 'grid', query: '', ranked: false },
+  { view: 'grid', query: '', ranked: false, pinnable: false },
 )
 </script>
 
 <template>
   <div v-if="view === 'grid'" class="artwork-grid" :class="{ 'artwork-grid--ranked': ranked }">
-    <ArtworkCard v-for="artwork in works" :key="artwork.id" :artwork="artwork" :query="query" />
+    <ArtworkCard
+      v-for="artwork in works"
+      :key="artwork.id"
+      :artwork="artwork"
+      :query="query"
+      :pinnable="pinnable"
+    />
   </div>
+
+  <ArtworkTextTable v-else-if="view === 'text'" :works="works" :query="query" />
 
   <div v-else class="artwork-list">
     <div class="artwork-list__head" aria-hidden="true">

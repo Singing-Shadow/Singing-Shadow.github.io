@@ -35,21 +35,8 @@ body::before {
   pointer-events: none;
   content: '';
   background:
-    radial-gradient(60rem 34rem at 12% -8%, rgba(0, 150, 250, 0.07), transparent 62%),
-    radial-gradient(52rem 32rem at 92% 4%, rgba(227, 79, 111, 0.06), transparent 60%);
-}
-
-[data-theme='dark'] body::before {
-  background:
-    radial-gradient(60rem 34rem at 12% -8%, rgba(58, 181, 255, 0.1), transparent 62%),
-    radial-gradient(52rem 32rem at 92% 4%, rgba(255, 128, 155, 0.06), transparent 60%);
-}
-
-[data-theme='sakura'] body::before {
-  background:
-    radial-gradient(60rem 34rem at 12% -8%, rgba(200, 67, 102, 0.1), transparent 62%),
-    radial-gradient(52rem 32rem at 92% 4%, rgba(255, 153, 153, 0.12), transparent 60%);
-  opacity: 0.9;
+    radial-gradient(60rem 34rem at 12% -8%, var(--glow-a), transparent 62%),
+    radial-gradient(52rem 32rem at 92% 4%, var(--glow-b), transparent 60%);
 }
 
 #app {

@@ -27,7 +27,7 @@ const sort = ref<SortMode>('latest')
 const sorted = computed(() => sortArtworks(works.value, sort.value))
 
 usePageMeta(() => {
-  if (!item.value) return { title: '系列不存在', noindex: true, path: route.fullPath }
+  if (!item.value) return { title: '系列不存在', path: route.fullPath }
   return {
     title: `${item.value.name} 系列`,
     description: `${meta.value.description} Pising 收录该系列共 ${item.value.count} 幅作品。`,

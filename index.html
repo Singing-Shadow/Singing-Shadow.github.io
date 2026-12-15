@@ -3,10 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta id="theme-color-meta" name="theme-color" content="#fafbfc" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta id="theme-color-meta" name="theme-color" content="#fff8f5" />
     <meta
       name="description"
-      content="Pising 是一座私人的插画收藏馆，收录 76 幅来自 Pixiv 的插画，按系列、作者与标签浏览。"
+      content="Pising 是一座私人的插画收藏馆，收录 166 幅来自 Pixiv 的插画，按系列、作者与标签浏览。"
     />
     <meta name="author" content="Singing-Shadow" />
     <meta property="og:type" content="website" />
@@ -14,14 +16,14 @@
     <meta property="og:title" content="Pising · 私选插画收藏馆" />
     <meta
       property="og:description"
-      content="把喜欢的画，收进一座小小的美术馆。76 幅插画，86 张图像，10 个系列，35 位作者。"
+      content="把喜欢的画，收进一座小小的美术馆。166 幅插画，194 张图像，16 个系列，116 位作者。"
     />
     <meta property="og:image" content="https://singing-shadow.github.io/og/og-cover.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Pising · 私选插画收藏馆" />
     <meta
       name="twitter:description"
-      content="把喜欢的画，收进一座小小的美术馆。76 幅插画，86 张图像，10 个系列，35 位作者。"
+      content="把喜欢的画，收进一座小小的美术馆。166 幅插画，194 张图像，16 个系列，116 位作者。"
     />
     <meta name="twitter:image" content="https://singing-shadow.github.io/og/og-cover.jpg" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -32,9 +34,18 @@
     <script>
       ;(() => {
         try {
-          const saved = localStorage.getItem('pising:theme') || 'system'
-          const allowed = ['light', 'dark', 'sakura', 'system']
-          const preference = allowed.includes(saved) ? saved : 'system'
+          const savedTheme = localStorage.getItem('pising:theme') || 'sakura'
+          const themes = [
+            'sakura',
+            'light',
+            'ocean',
+            'matcha',
+            'lavender',
+            'sunset',
+            'paper',
+            'dark',
+          ]
+          const preference = [...themes, 'system'].includes(savedTheme) ? savedTheme : 'sakura'
           const theme =
             preference === 'system'
               ? window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -43,11 +54,32 @@
               : preference
           document.documentElement.dataset.theme = theme
           document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
-          const colors = { light: '#fafbfc', dark: '#0f1217', sakura: '#fff7f9' }
+          const colors = {
+            sakura: '#fff8f5',
+            light: '#fafbfc',
+            ocean: '#f3fbfb',
+            matcha: '#f8fbf5',
+            lavender: '#f9f7fc',
+            sunset: '#fff9f3',
+            paper: '#f7f4ed',
+            dark: '#0d1017',
+            system: '#fff8f5',
+          }
           const meta = document.getElementById('theme-color-meta')
-          if (meta) meta.setAttribute('content', colors[theme] || colors.light)
+          if (meta) meta.setAttribute('content', colors[theme] || colors.sakura)
+
+          const fonts = ['sans', 'serif', 'kai', 'round', 'mono', 'latin']
+          const savedUi = localStorage.getItem('pising:font-ui')
+          const savedDisplay = localStorage.getItem('pising:font-display')
+          document.documentElement.dataset.fontUi = fonts.includes(savedUi) ? savedUi : 'sans'
+          document.documentElement.dataset.fontDisplay = fonts.includes(savedDisplay)
+            ? savedDisplay
+            : 'sans'
         } catch {
-          document.documentElement.dataset.theme = 'light'
+          document.documentElement.dataset.theme = 'sakura'
+          document.documentElement.dataset.fontUi = 'sans'
+          document.documentElement.dataset.fontDisplay = 'sans'
+          document.documentElement.style.colorScheme = 'light'
         }
       })()
     </script>

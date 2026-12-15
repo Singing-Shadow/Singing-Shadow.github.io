@@ -1,15 +1,15 @@
 {
   "name": "Pising · 私选插画收藏馆",
   "short_name": "Pising",
-  "description": "一座私人的插画收藏馆，收录 60 幅来自 Pixiv 的插画。",
+  "description": "一座私人的插画收藏馆，收录来自 Pixiv 的高质量插画。",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#fafbfc",
-  "theme_color": "#0096fa",
+  "background_color": "#fff8f5",
+  "theme_color": "#c13b5c",
   "categories": ["art", "books", "lifestyle"],
   "icons": [
     {

@@ -4,6 +4,7 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 
 import BrandLogo from '@/components/BrandLogo.vue'
+import FontSwitcher from '@/components/FontSwitcher.vue'
 import ThemeSwitcher from '@/components/ThemeSwitcher.vue'
 import { useBodyScrollLock } from '@/composables/useBodyScrollLock'
 import { useFavorites } from '@/composables/useFavorites'
@@ -18,6 +19,7 @@ const menuOpen = ref(false)
 const navItems = [
   { to: '/gallery', label: '画廊' },
   { to: '/ranking', label: '排行榜' },
+  { to: '/catalog', label: '总目录' },
   { to: '/about', label: '关于' },
 ]
 
@@ -83,6 +85,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
           </span>
         </RouterLink>
 
+        <FontSwitcher />
         <ThemeSwitcher />
 
         <button

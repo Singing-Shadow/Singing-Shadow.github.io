@@ -51,10 +51,13 @@ describe('usePageMeta', () => {
     )
   })
 
-  it('adds and removes a robots noindex tag', () => {
-    mountMeta({ title: '收藏', noindex: true, path: '/favorites' })
+  it('always opts every route out of indexing for the private gallery', () => {
+    mountMeta({ title: '收藏', path: '/favorites' })
     expect(document.head.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe(
-      'noindex, nofollow',
+      'noindex, nofollow, noarchive, nosnippet, noimageindex',
+    )
+    expect(document.head.querySelector('meta[name="googlebot"]')?.getAttribute('content')).toBe(
+      'noindex, nofollow, noarchive, nosnippet, noimageindex',
     )
   })
 

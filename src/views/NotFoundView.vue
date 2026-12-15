@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { ArrowLeft, Search, Shuffle } from '@lucide/vue'
 import { computed } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
@@ -14,7 +14,6 @@ const search = useSearchPalette()
 usePageMeta({
   title: '页面不存在',
   description: '这一页似乎被风吹走了。',
-  noindex: true,
 })
 
 const artwork = pickRandomArtwork()

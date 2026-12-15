@@ -46,18 +46,18 @@
 
 字段说明：
 
-| 字段             | 说明                                                        |
-| ---------------- | ----------------------------------------------------------- |
-| `id`             | 唯一整数，决定作品 URL `/works/<id>` 与收录顺序             |
-| `name`           | 标题；`?`、`…undefined` 会在生成时归一为「无题」/「未命名」 |
-| `href`           | 原图相对路径；脚本只取文件名，在 `public/media/<id>/` 查找  |
-| `thumbnailsHref` | 旧字段，保留兼容，不参与生成                                |
-| `category`       | 系列名，决定系列页与筛选                                    |
-| `author`         | 作者名，决定作者页与署名                                    |
-| `label`          | 标签数组；空串与 `*` 会被清理，保留顺序                     |
-| `pixiv`          | 可选：Pixiv 作品 ID、来源 URL、作者主页、书签与浏览数据     |
+| 字段             | 说明                                                                  |
+| ---------------- | --------------------------------------------------------------------- |
+| `id`             | 唯一整数，决定作品 URL `/works/<id>` 与收录顺序                       |
+| `name`           | 标题；`?`、`…undefined` 会在生成时归一为「无题」/「未命名」           |
+| `href`           | 原图相对路径；脚本只取文件名，在 `public/media/<id>/` 查找            |
+| `thumbnailsHref` | 旧字段，保留兼容，不参与生成                                          |
+| `category`       | 系列名，决定系列页与筛选                                              |
+| `author`         | 作者名，决定作者页与署名                                              |
+| `label`          | 标签数组；空串与 `*` 会被清理，保留顺序                               |
+| `pixiv`          | 可选：Pixiv 作品 ID、来源 URL、作者主页、书签 / 点赞 / 浏览、入榜记录 |
 
-`pixiv` 字段会在生成时写入 `artworks.json`，并参与热度排序（实际书签数与标签推算取较大值）。作者主页映射单独放在 `scripts/source/pixiv-authors.json`。
+`pixiv` 字段会在生成时写入 `artworks.json`，并参与排行榜与综合热度（实际书签、点赞、浏览；旧作品使用标签推算）。作者资料（简介、主页、Twitter、Pixiv 作品总数）放在 `scripts/source/author-profiles.json`，按作者名合并进 `authors.json`。
 
 ## 3. 图片命名
 
@@ -97,10 +97,10 @@ python scripts/build-media.py --force
 
 ## 5. 新增作品
 
-### 从 Pixiv 补充同作者作品
+### 从 Pixiv 补充作品
 
 1. 先用作者名 / 标题在 Pixiv 找到作者主页，把 `作者名 -> pixivUserId / pixivUrl` 写入 `scripts/source/pixiv-authors.json`；
-2. 下载原图到 `public/media/<id>/`，在 `artworks.meta.json` 追加条目，填写 `pixiv` 字段；
+2. 下载原图到 `public/media/<id>/`，在 `artworks.meta.json` 追加条目，填写 `pixiv` 字段（含 `bookmarks` / `likes` / `views` / `rankingSource`）；
 3. 运行：
 
 ```bash
@@ -109,6 +109,17 @@ python scripts/build-media.py
 ```
 
 `compress-new-originals.py` 只处理 id >= 61 的新导入文件，不会改写旧归档；`build-media.py` 会为多图作品自动生成 ZIP。
+
+### 刷新 Pixiv 数据与作者资料
+
+```bash
+python scripts/enrich-pixiv.py
+```
+
+- 遍历 `artworks.meta.json` 中带 `pixiv.illustId` 的作品，刷新实际书签、点赞、浏览、发布日期与页数；
+- 该脚本通过 Clash 的本地代理 `http://127.0.0.1:7890` 访问 Pixiv，需要先运行 Clash；
+- 作者资料通过 `/ajax/user/{uid}?full=1` 与 `/ajax/user/{uid}/profile/all` 获取，合并写入 `scripts/source/author-profiles.json`；
+- `totalIllusts` 是 `/profile/all` 返回的插画 ID 数，Pixiv Web 端没有直接字段。
 
 ### 手工新增
 

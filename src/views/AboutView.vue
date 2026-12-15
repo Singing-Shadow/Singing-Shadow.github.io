@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import {
+  ArrowRight,
   ArrowUpRight,
+  BookOpen,
   Code2,
   FileJson,
   Heart,
@@ -41,15 +43,22 @@ const tech = [
     note: 'Python + Pillow 生成多尺寸 WebP、LQIP 与 OG 封面。',
   },
   { icon: FileJson, title: '无后端', note: '作品目录是构建期 JSON，搜索与收藏在浏览器内完成。' },
-  { icon: Sparkles, title: '细节', note: '主题、键盘操作、减少动效偏好与移动端适配。' },
+  {
+    icon: Sparkles,
+    title: '细节',
+    note: '8 套主题、36 种字体搭配、随机推荐、置顶收藏与文本目录。',
+  },
 ]
 
 const palette = [
-  { name: 'Pixiv Blue', value: '#0096FA', note: '默认主题的交互色' },
-  { name: 'Sakura Rose', value: '#C84366', note: '樱花粉主题的主色' },
-  { name: 'Sakura Paper', value: '#FFF7F9', note: '樱花粉主题的暖纸底' },
-  { name: 'Ink', value: '#1A1E26', note: '正文与标题' },
-  { name: 'Paper', value: '#FAFBFC', note: '默认主题底色' },
+  { name: 'Sakura Rose', value: '#C13B5C', note: '默认主题：樱花粉' },
+  { name: 'Sky Blue', value: '#0096FA', note: '晴空：Pixiv 蓝' },
+  { name: 'Sea Glass', value: '#0F7B8A', note: '海盐：清透青蓝' },
+  { name: 'Matcha', value: '#4D7A46', note: '抹茶：春绿' },
+  { name: 'Lavender', value: '#6A55B0', note: '暮紫：暮色紫' },
+  { name: 'Sunset', value: '#C25A2E', note: '落日：暖橘' },
+  { name: 'Ink Paper', value: '#7A5A2E', note: '墨纸：赭石' },
+  { name: 'Midnight', value: '#0D1017', note: '深夜：墨蓝' },
 ]
 
 const changelog = [
@@ -58,7 +67,10 @@ const changelog = [
   '新增搜索面板、系列与作者页、热度榜、收藏夹、灯箱、下载密码弹窗与 404 页面。',
   '新增樱花粉主题，收敛字体与首页 / 排行 / 关于 / 收藏页布局，修复收藏按钮与响应式资源复用。',
   '通过 Pixiv 补充同作者作品，补充书签数据、来源链接与作者主页。',
-  '加入浅色 / 深色 / 樱花粉 / 跟随系统主题、键盘快捷键、减少动效支持与完整移动端布局。',
+  '第三轮：樱花粉设为默认主题并扩展至 8 套配色；标题与正文字体独立搭配（36 种组合 + 6 个预设）。',
+  '新增 VIIM 看板娘引路、首页随机推荐、搜索分类与热门词、纯文本总目录、收藏置顶、六类排行榜。',
+  '通过 Pixiv 日 / 周 / 月榜与高人气标签补充高质量作品，完善点赞、收藏、浏览、入榜记录与 95 位作者资料。',
+  '全站默认 noindex、robots 禁止抓取；移除 sitemap，降低被搜索引擎收录的概率。',
   '补齐 ESLint、Prettier、Vitest 覆盖率、GitHub Actions CI 与 Pages 自动部署。',
 ]
 </script>
@@ -97,14 +109,14 @@ const changelog = [
         <div class="about-hero__mascot">
           <div class="about-hero__mascot-frame">
             <img
-              :src="assetUrl('brand/kou-awaken.webp')"
-              alt="Pising 看板娘 Kou 的立绘"
+              :src="assetUrl('brand/partner-93.webp')"
+              alt="Pising 看板娘 VIIM 的立绘"
               width="900"
               height="900"
             />
           </div>
-          <span class="about-hero__mascot-label">KOU · 看板娘</span>
-          <span class="about-hero__mascot-note">来自 Arcaea 的伙伴，替我看守这座小馆。</span>
+          <span class="about-hero__mascot-label">VIIM · 看板娘</span>
+          <span class="about-hero__mascot-note">Arcaea 的原创搭档，也是这座小馆的引路人。</span>
         </div>
       </div>
     </section>
@@ -131,6 +143,67 @@ const changelog = [
           <strong>{{ stats.popular }}</strong>
           <span>幅有热度记录</span>
         </div>
+        <div>
+          <strong>{{ stats.withPixiv }}</strong>
+          <span>幅有 Pixiv 数据</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="mascot" class="section section--tight about-mascot-section">
+      <div class="container-wide about-mascot">
+        <div class="about-mascot__copy">
+          <p class="eyebrow">Mascot · VIIM</p>
+          <h2>看板娘，是 Arcaea 的 VIIM。</h2>
+          <p>
+            VIIM 是 Arcaea 的原创搭档，由画师織平绘制，在 World Parallel
+            中登场，关联曲目为《Paranoid Arc》。她是 World Parallel
+            首批实装的原创搭档之一，立绘里带着一点龙的影子。
+          </p>
+          <p>
+            在
+            Pising，她不负责战斗，只负责引路：首页的随机推荐由她来抽，空状态和搜索无结果时她会出来说话，
+            左下角的 VIIM 也会根据你所在的页面给一句提示。
+          </p>
+          <div class="about-mascot__actions">
+            <a
+              :href="SITE.arcaeaVimm"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--ghost btn--sm"
+            >
+              <BookOpen :size="14" aria-hidden="true" />
+              在 Arcaea Wiki 查看 VIIM
+              <ArrowUpRight :size="13" aria-hidden="true" />
+            </a>
+            <RouterLink to="/gallery" class="btn btn--soft btn--sm">
+              让 VIIM 带你去画廊
+              <ArrowRight :size="14" aria-hidden="true" />
+            </RouterLink>
+          </div>
+        </div>
+        <aside class="about-mascot__facts" aria-label="VIIM 小档案">
+          <div>
+            <span>身份</span>
+            <strong>Arcaea 原创搭档</strong>
+          </div>
+          <div>
+            <span>画师</span>
+            <strong>織平</strong>
+          </div>
+          <div>
+            <span>登场</span>
+            <strong>World Parallel</strong>
+          </div>
+          <div>
+            <span>关联曲目</span>
+            <strong>Paranoid Arc</strong>
+          </div>
+          <div>
+            <span>在 Pising</span>
+            <strong>随机推荐 · 引路 · 提示</strong>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -202,9 +275,9 @@ const changelog = [
                 <h3>颜色</h3>
               </div>
               <p>
-                以 Pixiv
-                蓝作为默认交互色，同时提供从旧站延续下来的樱花粉主题：暖纸底、深玫瑰色按钮，
-                保留当初那种柔软但清晰的观感。深色模式则回到安静的墨黑。
+                共 8
+                套配色：樱花粉（默认）、晴空、海盐、抹茶、暮紫、落日、墨纸与深夜。每套都重新调过正文、
+                次级文字与按钮的对比度，可以在页头的调色盘菜单里随时切换。
               </p>
               <div class="swatches">
                 <div v-for="color in palette" :key="color.name" class="swatch">
@@ -222,8 +295,9 @@ const changelog = [
                 <h3>字体</h3>
               </div>
               <p>
-                全站以 Microsoft YaHei / PingFang SC 等系统无衬线为主，标题只做加粗与字号层级，
-                不再使用艺术衬线字体；阅读回到内容本身，也避免额外的字体下载。
+                默认使用 Microsoft YaHei / PingFang SC
+                等系统无衬线；标题与正文可以分开选择黑体、宋体、楷体、 圆体、等宽与西文衬线，共 36
+                种组合，也提供 6 个快速预设。全部走系统字体，不额外下载字体文件。
               </p>
               <p class="type-sample">Pising</p>
               <p class="type-sample type-sample--cn">把喜欢的画，收进一座小小的美术馆。</p>
@@ -468,7 +542,7 @@ const changelog = [
 
 .about-stats {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -498,6 +572,81 @@ const changelog = [
   margin-top: 4px;
   font-size: 0.68rem;
   color: var(--faint);
+}
+
+.about-mascot-section {
+  scroll-margin-top: calc(var(--header-height) + 20px);
+}
+
+.about-mascot {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: clamp(26px, 5vw, 64px);
+  align-items: start;
+  padding: clamp(22px, 4vw, 38px);
+  background:
+    radial-gradient(circle at 92% 6%, var(--brand-softer), transparent 46%), var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.about-mascot__copy h2 {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.about-mascot__copy p:not(.eyebrow) {
+  max-width: 58ch;
+  margin-top: 14px;
+  font-size: 0.86rem;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.about-mascot__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.about-mascot__facts {
+  overflow: hidden;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.about-mascot__facts > div {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.about-mascot__facts > div:last-child {
+  border-bottom: 0;
+}
+
+.about-mascot__facts span {
+  flex: none;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+
+.about-mascot__facts strong {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
 }
 
 .about-section {
@@ -935,6 +1084,10 @@ const changelog = [
     grid-template-columns: 1fr;
   }
 
+  .about-mascot {
+    grid-template-columns: 1fr;
+  }
+
   .about-section__label,
   .about-section--wide .about-section__label {
     position: static;
@@ -963,6 +1116,10 @@ const changelog = [
   .tech-grid,
   .friend-links {
     grid-template-columns: 1fr;
+  }
+
+  .about-mascot {
+    padding: 20px;
   }
 
   .site-info {

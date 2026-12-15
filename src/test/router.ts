@@ -14,6 +14,7 @@ export async function createTestRouter(initial = '/'): Promise<Router> {
       { path: '/', name: 'home', component: Dummy },
       { path: '/gallery', name: 'gallery', component: Dummy },
       { path: '/ranking', name: 'ranking', component: Dummy },
+      { path: '/catalog', name: 'catalog', component: Dummy },
       { path: '/favorites', name: 'favorites', component: Dummy },
       { path: '/works/:id', name: 'work', component: Dummy },
       { path: '/authors/:name', name: 'author', component: Dummy },
