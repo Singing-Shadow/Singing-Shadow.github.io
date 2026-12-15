@@ -39,15 +39,21 @@ describe('RankingView', () => {
 
   it('renders the author and series boards with top three cards and a list', async () => {
     const { wrapper } = await mountWithRouter(RankingView, { route: '/ranking?tab=authors' })
+    const rankedAuthors = authorRanking.filter(
+      (author) => (author.bookmarks ?? 0) + (author.likes ?? 0) > 0,
+    )
     expect(wrapper.findAll('.people-card')).toHaveLength(3)
-    expect(wrapper.findAll('.people-row')).toHaveLength(authorRanking.length - 3)
+    expect(wrapper.findAll('.people-row')).toHaveLength(rankedAuthors.length - 3)
     expect(wrapper.text()).toContain('作者榜')
 
     const series = wrapper.findAll('.ranking-tab').find((tab) => tab.text().includes('系列榜'))
     await series!.trigger('click')
     await flushPromises()
+    const rankedSeries = seriesRanking.filter(
+      (item) => (item.bookmarks ?? 0) + (item.likes ?? 0) > 0,
+    )
     expect(wrapper.findAll('.people-card')).toHaveLength(3)
-    expect(wrapper.findAll('.people-row')).toHaveLength(seriesRanking.length - 3)
+    expect(wrapper.findAll('.people-row')).toHaveLength(rankedSeries.length - 3)
     expect(wrapper.text()).toContain('系列榜')
   })
 })

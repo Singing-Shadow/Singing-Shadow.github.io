@@ -52,23 +52,28 @@ const works = computed(() => artworkRankings[activeMetric.value])
 const podium = computed(() => works.value.slice(0, 3))
 const rest = computed(() => works.value.slice(3))
 
-const authorBoard = computed(() => authorRanking.slice(0, 3))
-const authorRest = computed(() => authorRanking.slice(3))
-const seriesBoard = computed(() => seriesRanking.slice(0, 3))
-const seriesRest = computed(() => seriesRanking.slice(3))
-
+const rankedAuthors = computed(() =>
+  authorRanking.filter((author) => (author.bookmarks ?? 0) + (author.likes ?? 0) > 0),
+)
+const rankedSeries = computed(() =>
+  seriesRanking.filter((item) => (item.bookmarks ?? 0) + (item.likes ?? 0) > 0),
+)
+const authorBoard = computed(() => rankedAuthors.value.slice(0, 3))
+const authorRest = computed(() => rankedAuthors.value.slice(3))
+const seriesBoard = computed(() => rankedSeries.value.slice(0, 3))
+const seriesRest = computed(() => rankedSeries.value.slice(3))
 const count = computed(() => {
-  if (activeTab.value === 'authors') return authorRanking.length
-  if (activeTab.value === 'series') return seriesRanking.length
+  if (activeTab.value === 'authors') return rankedAuthors.value.length
+  if (activeTab.value === 'series') return rankedSeries.value.length
   return works.value.length
 })
 
 const description = computed(() => {
   if (activeTab.value === 'authors') {
-    return '按 Pixiv 书签总量排序，同时参考点赞与作品数。作者主页、系列与代表作都在各自页面。'
+    return '按 Pixiv 书签总量排序，同时参考点赞与作品数；只列出有实际数据的作者。'
   }
   if (activeTab.value === 'series') {
-    return '按系列内所有作品的 Pixiv 书签总量排序；系列页可以继续按热度或时间浏览。'
+    return '按系列内所有作品的 Pixiv 书签总量排序；只列出有实际数据的系列。'
   }
   return metric.value.description
 })

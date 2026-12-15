@@ -22,8 +22,8 @@ export const SITE = {
   startedYear: 2024,
   version: '1.2.0',
   downloadPasscode: import.meta.env.VITE_DOWNLOAD_PASSCODE ?? '616',
-  heroId: 1,
-  featuredIds: [16, 42, 21],
+  heroId: 164,
+  featuredIds: [164, 204, 203],
   friendLinks: [
     {
       label: '题库答题系统',
@@ -37,19 +37,19 @@ export const SITE = {
   ],
   spotlights: [
     {
-      id: 16,
+      id: 164,
       kicker: 'Editor’s pick',
-      note: '展览级别的凝视。米山舞笔下的角色，总像在看向画面之外。',
+      note: '星光落在弦与羽翼之间，像一段还没结束的旅程。',
     },
     {
-      id: 42,
-      kicker: 'Scenery',
-      note: '白夜 ReKi 的风景有一种安静的引力，让人想走进去。',
-    },
-    {
-      id: 21,
+      id: 204,
       kicker: 'Spotlight',
-      note: '一句「愛してる」，被画成了可以长久凝视的瞬间。',
+      note: '放课后的一小段秘密，被画成了很轻的夏天。',
+    },
+    {
+      id: 203,
+      kicker: 'Miku',
+      note: '电子色的初音，把十年后的歌仍唱得很亮。',
     },
   ],
 } as const

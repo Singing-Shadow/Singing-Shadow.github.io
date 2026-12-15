@@ -85,7 +85,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
             ref="searchInput"
             v-model="query"
             type="search"
-            placeholder="搜索标题、作者、系列或标签…（按 / 聚焦）"
+            placeholder="搜索标题、作者、系列或标签…"
             autocomplete="off"
             spellcheck="false"
           />
@@ -126,6 +126,17 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 <style scoped>
 .catalog-page__body {
   padding-top: 8px;
+  padding-bottom: 76px;
+}
+
+.catalog-toolbar .select {
+  height: 40px;
+  padding: 0 34px 0 14px;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  background-color: var(--bg-subtle);
+  border-color: transparent;
+  border-radius: var(--radius-full);
 }
 
 .catalog-toolbar {

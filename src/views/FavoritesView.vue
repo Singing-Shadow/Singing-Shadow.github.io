@@ -118,6 +118,7 @@ function exportFavorites(): void {
 <style scoped>
 .favorites-page__body {
   padding-top: 8px;
+  padding-bottom: 76px;
 }
 
 .favorites-toolbar {

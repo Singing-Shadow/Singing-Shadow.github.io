@@ -1,71 +1,161 @@
 [
   {
     "name": "Arcaea",
-    "count": 34,
-    "popularity": 27488,
-    "coverId": 67,
+    "count": 40,
+    "popularity": 28609,
+    "bookmarks": 227532,
+    "likes": 167147,
+    "views": 1045069,
+    "coverId": 164,
     "topAuthor": "MiyU"
   },
   {
     "name": "原创",
-    "count": 18,
+    "count": 30,
     "popularity": 300000,
+    "bookmarks": 129087,
+    "likes": 93608,
+    "views": 1303900,
     "coverId": 42,
     "topAuthor": "Mika Pikazo"
   },
   {
     "name": "Pokemon",
-    "count": 9,
-    "popularity": 5000,
-    "coverId": 3,
+    "count": 13,
+    "popularity": 26502,
+    "bookmarks": 87642,
+    "likes": 59990,
+    "views": 834632,
+    "coverId": 202,
     "topAuthor": "かんな"
   },
   {
+    "name": "其他",
+    "count": 12,
+    "popularity": 8797,
+    "bookmarks": 44844,
+    "likes": 30801,
+    "views": 293442,
+    "coverId": 114,
+    "topAuthor": "MyungYi"
+  },
+  {
+    "name": "Blue Archive",
+    "count": 11,
+    "popularity": 19994,
+    "bookmarks": 108414,
+    "likes": 67119,
+    "views": 620022,
+    "coverId": 195,
+    "topAuthor": "anon"
+  },
+  {
+    "name": "崩坏：星穹铁道",
+    "count": 11,
+    "popularity": 20893,
+    "bookmarks": 102345,
+    "likes": 69362,
+    "views": 629810,
+    "coverId": 196,
+    "topAuthor": "Nvl"
+  },
+  {
     "name": "东方Project",
-    "count": 5,
-    "popularity": 51509,
+    "count": 10,
+    "popularity": 51525,
+    "bookmarks": 188725,
+    "likes": 139634,
+    "views": 1503759,
     "coverId": 72,
     "topAuthor": "羽々斬"
   },
   {
-    "name": "Charlotte",
-    "count": 3,
-    "popularity": 1000,
-    "coverId": 60,
-    "topAuthor": "友利厨"
-  },
-  {
-    "name": "らき☆すた",
-    "count": 2,
-    "popularity": 5000,
-    "coverId": 27,
-    "topAuthor": "杏飴"
-  },
-  {
-    "name": "四月は君の嘘",
-    "count": 2,
-    "popularity": 2025,
-    "coverId": 74,
-    "topAuthor": "カカポ"
-  },
-  {
-    "name": "崩坏：星穹铁道",
-    "count": 1,
-    "popularity": 1000,
-    "coverId": 51,
-    "topAuthor": "CAISENA"
+    "name": "原神",
+    "count": 7,
+    "popularity": 21927,
+    "bookmarks": 73511,
+    "likes": 48617,
+    "views": 484512,
+    "coverId": 200,
+    "topAuthor": "今咲ケイ"
   },
   {
     "name": "推しの子",
-    "count": 1,
-    "popularity": 10000,
-    "coverId": 21,
+    "count": 7,
+    "popularity": 31565,
+    "bookmarks": 127773,
+    "likes": 96200,
+    "views": 1472181,
+    "coverId": 205,
     "topAuthor": "そんぶん"
+  },
+  {
+    "name": "初音ミク",
+    "count": 6,
+    "popularity": 26811,
+    "bookmarks": 118253,
+    "likes": 85094,
+    "views": 711027,
+    "coverId": 203,
+    "topAuthor": "にんげんまめ￤1日目東ア-31"
+  },
+  {
+    "name": "四月は君の嘘",
+    "count": 6,
+    "popularity": 25454,
+    "bookmarks": 84662,
+    "likes": 68763,
+    "views": 641173,
+    "coverId": 161,
+    "topAuthor": "カカポ"
+  },
+  {
+    "name": "らき☆すた",
+    "count": 4,
+    "popularity": 11582,
+    "bookmarks": 22429,
+    "likes": 16635,
+    "views": 210575,
+    "coverId": 175,
+    "topAuthor": "杏飴"
+  },
+  {
+    "name": "Charlotte",
+    "count": 3,
+    "popularity": 3246,
+    "bookmarks": 3246,
+    "likes": 2338,
+    "views": 20920,
+    "coverId": 23,
+    "topAuthor": "友利厨"
+  },
+  {
+    "name": "Fate/Grand Order",
+    "count": 3,
+    "popularity": 4940,
+    "bookmarks": 13883,
+    "likes": 11564,
+    "views": 232197,
+    "coverId": 110,
+    "topAuthor": "幸永"
+  },
+  {
+    "name": "明日方舟",
+    "count": 2,
+    "popularity": 4490,
+    "bookmarks": 7205,
+    "likes": 5019,
+    "views": 38694,
+    "coverId": 104,
+    "topAuthor": "阿戈魔AGM"
   },
   {
     "name": "轻音少女",
     "count": 1,
     "popularity": 5000,
+    "bookmarks": 0,
+    "likes": 0,
+    "views": 0,
     "coverId": 58,
     "topAuthor": "九條"
   }

@@ -28,13 +28,9 @@ const segments = computed(() => highlightSegments(props.artwork.title, props.que
 const workTo = computed(() => ({ name: 'work', params: { id: props.artwork.id } }))
 const authorTo = computed(() => ({ name: 'author', params: { name: props.artwork.author } }))
 const popularityTitle = computed(() =>
-  props.artwork.pixiv?.bookmarks
-    ? 'Pixiv 书签'
-    : 'Pixiv 收藏标签推算',
+  props.artwork.pixiv?.bookmarks ? 'Pixiv 书签' : 'Pixiv 收藏标签推算',
 )
-const displayPopularity = computed(
-  () => props.artwork.pixiv?.bookmarks || props.artwork.popularity,
-)
+const displayPopularity = computed(() => props.artwork.pixiv?.bookmarks || props.artwork.popularity)
 </script>
 
 <template>

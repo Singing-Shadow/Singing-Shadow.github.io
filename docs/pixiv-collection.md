@@ -49,15 +49,15 @@ https://www.pixiv.net/ajax/search/artworks/{word}?word=...&s_mode=s_tag&type=all
 
 本轮 90 件的分类分配：
 
-| 分类 | 数量 | 分类 | 数量 |
-| --- | --- | --- | --- |
-| 原创 | 12 | Blue Archive | 11 |
-| 崩坏：星穹铁道 | 10 | 原神 | 7 |
-| Arcaea | 6 | 初音ミク | 6 |
-| 推しの子 | 6 | 东方Project | 5 |
-| Pokemon | 4 | 四月は君の嘘 | 4 |
-| Fate/Grand Order | 3 | 明日方舟 | 2 |
-| らき☆すた | 2 | 其他 | 12 |
+| 分类             | 数量 | 分类         | 数量 |
+| ---------------- | ---- | ------------ | ---- |
+| 原创             | 12   | Blue Archive | 11   |
+| 崩坏：星穹铁道   | 10   | 原神         | 7    |
+| Arcaea           | 6    | 初音ミク     | 6    |
+| 推しの子         | 6    | 东方Project  | 5    |
+| Pokemon          | 4    | 四月は君の嘘 | 4    |
+| Fate/Grand Order | 3    | 明日方舟     | 2    |
+| らき☆すた        | 2    | 其他         | 12   |
 
 - 原有 10 个系列全部保留；新增 `初音ミク`、`Blue Archive`、`原神`、`Fate/Grand Order`、`明日方舟`、`其他`。
 - `けいおん!` 与 `Charlotte` 没有 10000 / 5000 / 1000users入り 标签，基础标签下最高书签分别只有 58 / 57，未达到质量门槛，因此本轮没有新增。
@@ -67,14 +67,14 @@ https://www.pixiv.net/ajax/search/artworks/{word}?word=...&s_mode=s_tag&type=all
 
 每个新作品在 `artworks.meta.json` 中记录：
 
-| 字段 | 说明 |
-| --- | --- |
-| `name` / `author` / `category` / `label` | 标题、作者、系列与标签 |
-| `pixiv.illustId` / `url` | 作品来源与链接 |
-| `pixiv.authorId` / `authorUrl` | 作者 Pixiv ID 与主页 |
-| `pixiv.bookmarks` / `likes` / `views` | 抓取时点的实际数据 |
-| `pixiv.createDate` / `pageCount` | 发布日期与页数 |
-| `pixiv.rankingSource` | 如 `weekly #3 (2026-12-13)`，没有入榜则为空 |
+| 字段                                     | 说明                                        |
+| ---------------------------------------- | ------------------------------------------- |
+| `name` / `author` / `category` / `label` | 标题、作者、系列与标签                      |
+| `pixiv.illustId` / `url`                 | 作品来源与链接                              |
+| `pixiv.authorId` / `authorUrl`           | 作者 Pixiv ID 与主页                        |
+| `pixiv.bookmarks` / `likes` / `views`    | 抓取时点的实际数据                          |
+| `pixiv.createDate` / `pageCount`         | 发布日期与页数                              |
+| `pixiv.rankingSource`                    | 如 `weekly #3 (2026-12-13)`，没有入榜则为空 |
 
 `build-media.py` 会把这些字段写入 `artworks.json`，并汇总为：
 
@@ -87,7 +87,8 @@ https://www.pixiv.net/ajax/search/artworks/{word}?word=...&s_mode=s_tag&type=all
 - 原图下载后统一转为 WebP：最长边 3200px、质量 90；单页 / 多页分别命名 `<id>.webp`、`<id>-<page>.webp`；
 - 派生 480 / 960 / 1600 / 2400（不超过原宽）WebP 与 LQIP，多图自动 ZIP；
 - 上一轮 61–76 号中，70 号曾因并发抓取写入了错误图片，本轮已重新下载并替换，见 `public/media/70/`；
-- 新批次 90 件中 77 件单页、8 件 2 页、5 件 3 页，共 108 张新增图像。
+- **多图页修复**：Pixiv 的 `img-original` 对 p1 / p2 有时会回落到 p0，导致多图作品出现相同页面。本轮对 16 件多图作品（63、64、72、73、87、89、90、95、105、109、168、170、173、175、177、204）的后续页面改用 `img-master`（1200px）重新下载，重新生成派生图、ZIP，并在测试中加入“多图每页哈希必须不同”的回归检查；
+- 新批次 90 件中 77 件单页、8 件 2 页、5 件 3 页，共 108 张新增图像；90 件全部入库。
 
 ## 6. 已知限制
 

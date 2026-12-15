@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import ArtworkGrid from '@/components/ArtworkGrid.vue'
 import ArtworkRow from '@/components/ArtworkRow.vue'
 import { artworks, getArtwork } from '@/data/catalog'
+import { formatPopularity } from '@/lib/format'
 import { mountWithRouter } from '@/test/router'
 
 const works = artworks.slice(0, 3)
@@ -56,5 +57,21 @@ describe('ArtworkRow', () => {
       props: { artwork: getArtwork(16)!, showTags: false },
     })
     expect(wrapper.find('.artwork-row__tags').exists()).toBe(false)
+  })
+
+  it('shows the selected ranking metric', async () => {
+    const work = getArtwork(164)!
+    const bookmarks = await mountWithRouter(ArtworkRow, {
+      props: { artwork: work, rank: 1, metric: 'bookmarks' },
+    })
+    expect(bookmarks.wrapper.get('.artwork-row__pop').text()).toContain(
+      formatPopularity(work.pixiv!.bookmarks),
+    )
+    const likes = await mountWithRouter(ArtworkRow, {
+      props: { artwork: work, rank: 1, metric: 'likes' },
+    })
+    expect(likes.wrapper.get('.artwork-row__pop').text()).toContain(
+      formatPopularity(work.pixiv!.likes ?? 0),
+    )
   })
 })
