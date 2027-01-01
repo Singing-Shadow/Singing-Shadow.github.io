@@ -1,0 +1,622 @@
+{
+  "generatedAt": "2027-01-02T03:26:10+08:00",
+  "refreshed": {
+    "total": 95,
+    "updated": 95,
+    "failed": [],
+    "bioUpdated": 3,
+    "twitterUpdated": 0,
+    "webpageUpdated": 0,
+    "totalIllustsUpdated": 46,
+    "oldValueRetained": 0
+  },
+  "oldAuthors": [
+    {
+      "name": "Mika Pikazo",
+      "status": "verified",
+      "pixivUserId": "1039353",
+      "pixivName": "Mika Pikazo",
+      "evidence": "Pixiv 用户 1039353：name='Mika Pikazo'，pixivId='igix'，bio 以「ミカ ピカゾです！」开头，Twitter=@MikaPikaZo。外站资料（osu! 论坛帖、bobopic 作品页）均标注 pixiv id=1039353。旧作品 13/30/35 在 Pixiv 的作者均为 1039353：VISIONS(101733334，2022-10-07，2500x2500)、YELLOW FRILL(113113369，2023-11-04，1477x2400)、SUPERNOVA(118310262，2024-05-01，1642x2700)，标题、作者、首图尺寸与标签吻合。",
+      "links": [
+        "https://www.pixiv.net/users/1039353",
+        "https://www.pixiv.net/artworks/101733334",
+        "https://www.pixiv.net/artworks/113113369",
+        "https://www.pixiv.net/artworks/118310262",
+        "https://osu.ppy.sh/community/forums/topics/564216?start=5851987#1",
+        "https://bobopic.com/132547500.html"
+      ],
+      "matchedLegacyWorks": [
+        13,
+        30,
+        35
+      ]
+    },
+    {
+      "name": "杏飴",
+      "status": "verified",
+      "pixivUserId": "3241745",
+      "pixivName": "杏飴@C109は１＆３日目参加",
+      "evidence": "Pixiv 用户 3241745：name='杏飴@C109は１＆３日目参加'（含旧站名「杏飴」），pixivId='clownwolc'，Twitter=@AnzuAmE_222。ehentai-qt 画师数据库标注 杏飴 → pixiv 3241745 / Twitter AnzuAmE_222。旧作品 27/28 对应 Pixiv 82043162（かがみんつめあわせ，2020-06-02，965x1200）与 81692665（つかさつめあわせ，2020-05-19，965x1200），作者、标题、尺寸及标签 柊かがみ/柊つかさ、野生の公式、セーラー服、らき☆すた 与旧标签对应。",
+      "links": [
+        "https://www.pixiv.net/users/3241745",
+        "https://www.pixiv.net/artworks/82043162",
+        "https://www.pixiv.net/artworks/81692665",
+        "https://github.com/tonquer/ehentai-qt/blob/3763dbb8da5589ebfeaa3a2aff0004d01614076d/database/artist.md#22"
+      ],
+      "matchedLegacyWorks": [
+        27,
+        28
+      ]
+    },
+    {
+      "name": "potg（ぴおてぐ）",
+      "status": "verified",
+      "pixivUserId": "62834074",
+      "pixivName": "ぴおてぐ（旧:potg）",
+      "evidence": "Pixiv 用户 62834074：现名「ぴおてぐ（旧:potg）」，bio 说明改名；作品 102097737（地球見）作者即该用户。旧作品 36/37 对应 Pixiv 109862531（白波ちゃん，2023-07-13，1013x1433，标签 白ワンピ/白波/海/青空）与 108913744（まるで道のようだ，2023-06-11，1013x1433，标签 桜/花筏），作者、标题、尺寸吻合。另 100759482 同题「白波ちゃん」但缺 白ワンピ/青空，不取。",
+      "links": [
+        "https://www.pixiv.net/users/62834074",
+        "https://www.pixiv.net/artworks/102097737",
+        "https://www.pixiv.net/artworks/108913744",
+        "https://www.pixiv.net/artworks/109862531"
+      ],
+      "matchedLegacyWorks": [
+        36,
+        37
+      ]
+    },
+    {
+      "name": "白夜ReKi",
+      "status": "verified",
+      "pixivUserId": "10606052",
+      "pixivName": "白夜ReKi",
+      "evidence": "Pixiv 用户 10606052：name='白夜ReKi'，Twitter=@Baiye_ReKi，webpage 微博；Bilibili 画师介绍给出 P站 id=10606052 与该 Twitter。旧作品 42「ゴブレット」对应 Pixiv 56884826（user 白夜ReKi，2016-05-15，716x1052），标签 風景/背景/オリジナル100000users入り/ハイセンス/ここに行きたい/風景300000users入り 与旧标签逐项对应。",
+      "links": [
+        "https://www.pixiv.net/users/10606052",
+        "https://www.pixiv.net/artworks/56884826",
+        "https://www.bilibili.com/opus/666252541231628352"
+      ],
+      "matchedLegacyWorks": [
+        42
+      ]
+    },
+    {
+      "name": "米山舞",
+      "status": "verified",
+      "pixivUserId": "1554775",
+      "pixivName": "米山舞",
+      "evidence": "Pixiv 用户 1554775：name='米山舞'，pixivId='yoneyamai'，Twitter=@yoneyamai，webpage=yoneyamai.com；Bilibili 图集资料给出 pixiv users/1554775。旧作品 16「SHE - BLACK RAT」对应 Pixiv 78036227（user 米山舞，2019-11-28，6216x8438），标签 個展/凝視/ティアードスカート/裸足/オリジナル 与旧标签对应（旧站记「原创40000收藏」，当前标签为「オリジナル30000users入り」，属标签快照差异）。",
+      "links": [
+        "https://www.pixiv.net/users/1554775",
+        "https://www.pixiv.net/artworks/78036227",
+        "https://www.bilibili.com/read/cv18427866/"
+      ],
+      "matchedLegacyWorks": [
+        16
+      ]
+    },
+    {
+      "name": "そんぶん",
+      "status": "verified",
+      "pixivUserId": "28782111",
+      "pixivName": "そんぶん",
+      "evidence": "Pixiv 用户 28782111：name='そんぶん'，Twitter=@sonnbunn311；pixivision《我推的孩子》同人特辑收录其作品「愛してる」。旧作品 21「愛してる」对应 Pixiv 107817682（user そんぶん，2023-05-04，4279x5918，pageCount 1），标签 星野アイ/星野ルビー/星野アクア/イラスト/推しの子/星野家(推しの子)/アイドル(YOASOBI)/ハイセンス/推しの子10000users入り 与旧标签一一对应。",
+      "links": [
+        "https://www.pixiv.net/users/28782111",
+        "https://www.pixiv.net/artworks/107817682",
+        "https://www.pixivision.net/zh/stories/8749"
+      ],
+      "matchedLegacyWorks": [
+        21
+      ]
+    },
+    {
+      "name": "TM",
+      "status": "verified",
+      "pixivUserId": "1757554",
+      "pixivName": "TM",
+      "evidence": "Pixiv 用户 1757554：name='TM'，Twitter=@TM_10_3。检索标签「ポケモン25周年」全部 421 条结果，唯一 user='TM' 的作品为 88222077「ポケモン25周年」（2021-03-05，2939x1899），标签 ポケモン/ポケモン25周年/ポケモン女主人公/なにこれ幸せ/ピカチュウ/ポケモン×人間/ポケモン5000users入り/主人公♀ 与旧作品 19 的标签逐项对应。短名「TM」以作品匹配消除歧义。",
+      "links": [
+        "https://www.pixiv.net/users/1757554",
+        "https://www.pixiv.net/artworks/88222077"
+      ],
+      "matchedLegacyWorks": [
+        19
+      ]
+    },
+    {
+      "name": "Zichuan",
+      "status": "verified",
+      "pixivUserId": "19360262",
+      "pixivName": "Zichuan",
+      "evidence": "Pixiv 用户 19360262：name='Zichuan'，Twitter=@zichuannn。旧作品 43「拉格兰」对应 Pixiv 90567942（user Zichuan，2021-06-15，2600x2834），标签 イラスト/女の子/Arcaea/モノクル/ラグランジュ/Arcaea5000users入り 与旧标签一一对应。",
+      "links": [
+        "https://www.pixiv.net/users/19360262",
+        "https://www.pixiv.net/artworks/90567942"
+      ],
+      "matchedLegacyWorks": [
+        43
+      ]
+    },
+    {
+      "name": "ききのき",
+      "status": "verified",
+      "pixivUserId": "58059538",
+      "pixivName": "ききのき",
+      "evidence": "Pixiv 用户 58059538：name='ききのき'，Twitter=@___hnkn___ki；東方LostWord Wiki 画师表列出 ききのき 的 pixiv 链接 users/58059538。旧作品 25「楽園の素敵な巫女」对应 Pixiv 112805079（user ききのき，2023-10-24，1488x2646），标签 博麗霊夢/東方Project/幻想郷/東方/雲/楽園の素敵な巫女/きれいむ 与旧标签对应（旧站 東方Project5000users入り，当前 10000users入り）。",
+      "links": [
+        "https://www.pixiv.net/users/58059538",
+        "https://www.pixiv.net/artworks/112805079",
+        "https://wikiwiki.jp/toho_lw/%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%BF%E3%83%BC"
+      ],
+      "matchedLegacyWorks": [
+        25
+      ]
+    },
+    {
+      "name": "九條",
+      "status": "verified",
+      "pixivUserId": "55181407",
+      "pixivName": "九條",
+      "evidence": "Pixiv 用户 55181407：name='九條'，Twitter=@niehaolin。旧作品 58「平泽唯」对应 Pixiv 87690044（user 九條，2021-02-11，960x927），标签 平泽唯/けいおん!/平沢唯/叫び/ムンクの叫び/じわじわくる/名画オマージュ/けいおん10000users入り 与旧标签一一对应。",
+      "links": [
+        "https://www.pixiv.net/users/55181407",
+        "https://www.pixiv.net/artworks/87690044"
+      ],
+      "matchedLegacyWorks": [
+        58
+      ]
+    },
+    {
+      "name": "美和野らぐ",
+      "status": "verified",
+      "pixivUserId": "7324626",
+      "pixivName": "美和野らぐ",
+      "evidence": "Pixiv 用户 7324626：name='美和野らぐ'，Twitter=@rag_ragko，webpage=potofu.me/miwanorag。公开搜索中其 2026 年作品 147988907 的作者即 users/7324626（旧名单误写「美野野らぐ」，已按 src/data/authors.json 的「美和野らぐ」处理）。旧作品 52（旧题「未命名」，meta 名「…undefined」）对应 Pixiv 119323564「…undefined」（user 美和野らぐ，2024-06-03，1520x1160），标题与首图尺寸一致；标签 オリジナル/女の子/オリジナル7500users入り（旧站记为5000users入り，快照差异）。",
+      "links": [
+        "https://www.pixiv.net/users/7324626",
+        "https://www.pixiv.net/artworks/119323564",
+        "https://www.pixiv.net/artworks/147988907"
+      ],
+      "matchedLegacyWorks": [
+        52
+      ]
+    },
+    {
+      "name": "CAISENA",
+      "status": "verified",
+      "pixivUserId": "15611520",
+      "pixivName": "CAISENA",
+      "evidence": "Pixiv 用户 15611520：name='CAISENA'，Twitter=@CAISENA33，webpage 同 Twitter；bobopic 作品页标注 CAISENA 的 user ID 为 15611520。旧作品 51「🐟」对应 Pixiv 119200514（user CAISENA，2024-05-30，2688x1512），标题同为「🐟」，标签 流萤/Firefly/崩坏星穹铁道/HonkaiStarRail/崩壊スターレイル/ホタル(スターレイル) 与旧标签对应。",
+      "links": [
+        "https://www.pixiv.net/users/15611520",
+        "https://www.pixiv.net/artworks/119200514",
+        "https://bobopic.com/146060052.html"
+      ],
+      "matchedLegacyWorks": [
+        51
+      ]
+    },
+    {
+      "name": "Uroam",
+      "status": "verified",
+      "pixivUserId": "55184092",
+      "pixivName": "Uroam",
+      "evidence": "Pixiv 用户 55184092：name='Uroam'，Twitter=@uroam_；公开作品 111678320「蓝」作者即 Uroam。旧作品 24「祈祷」对应 Pixiv 108674162（user Uroam，2023-06-03，3712x4928），标签 博麗霊夢/東方/東方Project/少女/女の子/二次創作にオリジナルタグ/東方Project1000users入り 与旧标签对应。",
+      "links": [
+        "https://www.pixiv.net/users/55184092",
+        "https://www.pixiv.net/artworks/108674162",
+        "https://www.pixiv.net/artworks/111678320"
+      ],
+      "matchedLegacyWorks": [
+        24
+      ]
+    },
+    {
+      "name": "orz",
+      "status": "verified",
+      "pixivUserId": "8516347",
+      "pixivName": "orz",
+      "evidence": "Pixiv 用户 8516347：name='orz'，webpage=skeb.jp/@BgRyjo4WhHImqeP。旧作品 20「兄妹」对应 Pixiv 90373557（user orz，2021-06-06，2894x4093），标签 ポケモン/ラティアス/ラティオス/ポケモン1000users入り 与旧标签 latias/Latios/Pokémon 1000+ bookmarks/精灵宝可梦 对应。短名「orz」以作品匹配消除歧义。",
+      "links": [
+        "https://www.pixiv.net/users/8516347",
+        "https://www.pixiv.net/artworks/90373557"
+      ],
+      "matchedLegacyWorks": [
+        20
+      ]
+    },
+    {
+      "name": "にじはしそら🐧",
+      "status": "verified",
+      "pixivUserId": "2052402",
+      "pixivName": "にじはしそら🐧",
+      "evidence": "Pixiv 用户 2052402：name='にじはしそら🐧'（含企鹅），Twitter=@sola_no_crayon；Bangumi 人物页给出 pixiv 2052402 与该 Twitter。旧作品 60「友利奈緒」对应 Pixiv 52510696（user にじはしそら🐧，2015-09-13，2000x1368，pageCount=2 与归档 imageCount=2 一致），标签 友利奈緒/Charlotte/制服裸足/裸足裏/Key/なにこれかわいい/key1000users入り/裸足 与旧标签对应。",
+      "links": [
+        "https://www.pixiv.net/users/2052402",
+        "https://www.pixiv.net/artworks/52510696",
+        "https://bangumi-app-webproxy.magmablock.top/person/40233/works"
+      ],
+      "matchedLegacyWorks": [
+        60
+      ]
+    },
+    {
+      "name": "雪降つゆ",
+      "status": "verified",
+      "pixivUserId": "20298478",
+      "pixivName": "雪降つゆ",
+      "evidence": "Pixiv 用户 20298478：name='雪降つゆ'，Twitter=@67tuyu67，bio='好きなものを描く'；bobopic 作品页标注 雪降つゆ 的 user ID 为 20298478；navirank 历史索引 /user/20298478/ 列有 87 件作品。注意：当前 /profile/all 返回 0 件（历史作品现已不可见），旧作品 5 仅有候选匹配（见 legacyWorkCandidates，未计入高置信匹配）。",
+      "links": [
+        "https://www.pixiv.net/users/20298478",
+        "https://bobopic.com/126791032.html",
+        "https://pixiv.navirank.com/user/20298478/"
+      ],
+      "matchedLegacyWorks": [],
+      "note": "profile/all 当前返回 0 件（历史作品不可见）；映射由账号名/Twitter/bobopic/navirank 历史索引交叉确认。"
+    },
+    {
+      "name": "Mohu Tando",
+      "status": "verified",
+      "pixivUserId": "5899771",
+      "pixivName": "Mohu Tando",
+      "evidence": "Pixiv 用户 5899771：name='Mohu Tando'，Twitter=@TanDo_mohu，webpage=patreon.com/mohutando。旧作品 57「无题」（meta 题「?」）对应 Pixiv 77751607「?」（user Mohu Tando，2019-11-10，1363x1513），标签 女の子/可愛い/ピンク髪/紅/音ゲー/なにこれかわいい/Arcaea/紅(Arcaea) 与旧标签对应。",
+      "links": [
+        "https://www.pixiv.net/users/5899771",
+        "https://www.pixiv.net/artworks/77751607"
+      ],
+      "matchedLegacyWorks": [
+        57
+      ]
+    },
+    {
+      "name": "ayu🐟",
+      "status": "verified",
+      "pixivUserId": "654533",
+      "pixivName": "ayu🐟",
+      "evidence": "Pixiv 用户 654533：name='ayu🐟'（含鱼），pixivId='pocket-fish'，webpage=potofu.me/ayunoko；bobopic 作品页标注 ayu🐟 的 user ID 为 654533。当前 /profile/all 仅返回 2 件（旧作品已不可见）；旧作品 56「親愛なるキミ」未在现存/缓存作品列表中找到同一作品，故只确认账号映射，不写旧作品匹配。",
+      "links": [
+        "https://www.pixiv.net/users/654533",
+        "https://bobopic.com/133884823.html"
+      ],
+      "matchedLegacyWorks": [],
+      "note": "profile/all 当前仅 2 件（历史作品不可见）；旧作品 56 未匹配到同一作品。"
+    },
+    {
+      "name": "kouya",
+      "status": "verified",
+      "pixivUserId": "98325651",
+      "pixivName": "kouya",
+      "evidence": "Pixiv 用户 98325651：name='kouya'，pixivId='user_yman7425'，Twitter=@fGGVm4dogB8648，bio 自述承接企业插画委托；navirank 用户页 /user/98325651/ 收录其作品。旧作品 55「『Goodbye』」对应 Pixiv 119902383（title『Goodbye』，user kouya，navirank 记录日期 2024-06-23），navirank 列出的标签 創作/服/花/girl/女の子/白/art/芸術/illustration/イラスト 与旧标签 服/花/女孩子/白/art/芸術/illustration/插画 完全一致。注意该作品当前 Pixiv API 返回错误、/profile/all 为 0（作品已不可见），证据来自 navirank 缓存。",
+      "links": [
+        "https://www.pixiv.net/users/98325651",
+        "https://pixiv.navirank.com/user/98325651/"
+      ],
+      "matchedLegacyWorks": [
+        55
+      ],
+      "note": "profile/all 当前返回 0 件（历史作品不可见）；映射由账号名/Twitter/navirank 历史索引交叉确认，旧作品 55 由 navirank 缓存标签确认。"
+    },
+    {
+      "name": "村カルキ",
+      "status": "verified",
+      "pixivUserId": "811927",
+      "pixivName": "村カルキ",
+      "evidence": "Pixiv 用户 811927：name='村カルキ'，pixivId='mura73424033'，Twitter=@murakaruki，webpage=mura73424033.jimdo.com；TWIN PLANET 官方个展资料明确写 pixiv /users/811927。旧作品 44「Arcaea」对应 Pixiv 99571846（user 村カルキ，2022-07-07，1500x1500），标签 仕事絵/Arcaea/光(Arcaea)/対立(Arcaea)/Arcaea10000users入り 与旧标签 商业绘图/光(Arcaea)/対立(Arcaea)/Arcaea 对应。",
+      "links": [
+        "https://www.pixiv.net/users/811927",
+        "https://www.pixiv.net/artworks/99571846",
+        "https://twinplanet.co.jp/1044/"
+      ],
+      "matchedLegacyWorks": [
+        44
+      ]
+    },
+    {
+      "name": "金涛",
+      "status": "verified",
+      "pixivUserId": "45416255",
+      "pixivName": "金涛",
+      "evidence": "Pixiv 用户 45416255：name='金涛'，bio='；）'。旧作品 59「Charlotte」对应 Pixiv 77894092（user 金涛，2019-11-19，1920x1118，pageCount=4 与归档 imageCount=4 一致），标签 奈緒/夏洛特/charlotte/Charlotte(アニメ)/写真加工/友利奈緒 与旧标签 友利奈緒/写真加工/夏洛特/奈緒 对应。中文短名「金涛」以作品匹配确认。",
+      "links": [
+        "https://www.pixiv.net/users/45416255",
+        "https://www.pixiv.net/artworks/77894092"
+      ],
+      "matchedLegacyWorks": [
+        59
+      ]
+    }
+  ],
+  "legacyWorkMatches": [
+    {
+      "artworkId": 13,
+      "illustId": "101733334",
+      "title": "VISIONS",
+      "author": "Mika Pikazo",
+      "pixivTitle": "VISIONS",
+      "pixivDate": "2022-10-06T15:00:00+00:00",
+      "dimensions": "2500x2500",
+      "evidence": "Pixiv illust 101733334：title='VISIONS'，user='Mika Pikazo'（uid=1039353），createDate=2022-10-06T15:00:00+00:00，2500x2500，pageCount=2；当前标签：オリジナル, ハイセンス, オッドアイ, 極彩色の魔術師, 女の子, あなた様でしたか, 花と女の子, オリジナル50000users入り。旧归档：title='VISIONS'，author='Mika Pikazo'，首图 2500x2500，imageCount=1；旧标签：异色瞳, 极彩色的魔术师, rainbow hair, 原创, Many, 女孩子, あなた様でしたか, 花和女孩子, 原创50000收藏。结论：Pixiv 当前 pageCount=2，旧归档仅保存 1 张；标题/作者/标签/首图 2500x2500 一致。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 16,
+      "illustId": "78036227",
+      "title": "SHE - BLACK RAT",
+      "author": "米山舞",
+      "pixivTitle": "SHE - BLACK RAT",
+      "pixivDate": "2019-11-28T10:32:00+00:00",
+      "dimensions": "6216x8438",
+      "evidence": "Pixiv illust 78036227：title='SHE - BLACK RAT'，user='米山舞'（uid=1554775），createDate=2019-11-28T10:32:00+00:00，6216x8438，pageCount=1；当前标签：オリジナル, 個展, 凝視, ティアードスカート, 裸足, オリジナル30000users入り。旧归档：title='SHE - BLACK RAT'，author='米山舞'，首图 6216x8438，imageCount=1；旧标签：solo exhibition, 凝视, tiered skirt, 原创, 裸足, 原创40000收藏。结论：标题/作者/首图 6216x8438/标签 個展・凝視・ティアードスカート・裸足 对应；旧站记 オリジナル40000users入り，当前 30000users入り。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 19,
+      "illustId": "88222077",
+      "title": "ポケモン25周年",
+      "author": "TM",
+      "pixivTitle": "ポケモン25周年",
+      "pixivDate": "2021-03-04T21:07:00+00:00",
+      "dimensions": "2939x1899",
+      "evidence": "Pixiv illust 88222077：title='ポケモン25周年'，user='TM'（uid=1757554），createDate=2021-03-04T21:07:00+00:00，2939x1899，pageCount=1；当前标签：ポケモン, ポケモン25周年, ポケモン女主人公, なにこれ幸せ, ピカチュウ, ポケモン×人間, ポケモン5000users入り, 主人公♀。旧归档：title='ポケモン25周年'，author='TM'，首图 2939x1899，imageCount=1；旧标签：Pokémon 25th Anniversary, Female Protagonist (Pokémon), what is this happiness, 精灵宝可梦, 皮卡丘, Nintendo Girl, 宝可梦×人类, 宝可梦5000收藏, 主角♀。结论：标题/作者/首图 2939x1899/全部标签逐项对应。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 20,
+      "illustId": "90373557",
+      "title": "兄妹",
+      "author": "orz",
+      "pixivTitle": "兄妹",
+      "pixivDate": "2021-06-06T12:02:00+00:00",
+      "dimensions": "2894x4093",
+      "evidence": "Pixiv illust 90373557：title='兄妹'，user='orz'（uid=8516347），createDate=2021-06-06T12:02:00+00:00，2894x4093，pageCount=1；当前标签：ポケモン, ラティアス, ラティオス, ポケモン1000users入り。旧归档：title='兄妹'，author='orz'，首图 2894x4093，imageCount=1；旧标签：latias, Latios, Pokémon 1000+ bookmarks, 精灵宝可梦。结论：标题/作者/首图 2894x4093/标签 ポケモン・ラティアス・ラティオス・ポケモン1000users入り 对应。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 21,
+      "illustId": "107817682",
+      "title": "「愛してる」",
+      "author": "そんぶん",
+      "pixivTitle": "「愛してる」",
+      "pixivDate": "2023-05-04T15:19:00+00:00",
+      "dimensions": "4279x5918",
+      "evidence": "Pixiv illust 107817682：title='「愛してる」'，user='そんぶん'（uid=28782111），createDate=2023-05-04T15:19:00+00:00，4279x5918，pageCount=1；当前标签：星野アイ, 星野ルビー, 星野アクア, イラスト, 推しの子, 星野家(推しの子), アイドル(YOASOBI), ハイセンス, 推しの子10000users入り, これは推せる。旧归档：title='「愛してる」'，author='そんぶん'，首图 4279x5918，imageCount=1；旧标签：星野アイ, 星野ルビー, 星野アクア, 插画, 推しの子, 星野家（我推的孩子）, アイドル(YOASOBI), 品味优雅, 我推的孩子10000收藏。结论：标题/作者/首图 4279x5918/10 个标签逐项对应。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 24,
+      "illustId": "108674162",
+      "title": "祈祷",
+      "author": "Uroam",
+      "pixivTitle": "祈祷",
+      "pixivDate": "2023-06-02T18:53:00+00:00",
+      "dimensions": "3712x4928",
+      "evidence": "Pixiv illust 108674162：title='祈祷'，user='Uroam'（uid=55184092），createDate=2023-06-02T18:53:00+00:00，3712x4928，pageCount=1；当前标签：博麗霊夢, 東方, 東方Project, 少女, 女の子, 二次創作にオリジナルタグ, 東方Project1000users入り。旧归档：title='祈祷'，author='Uroam'，首图 3712x4928，imageCount=1；旧标签：原创, 博丽灵梦, 二次創作にオリジナルタグ, 少女, 东方, 东方Project, 女孩子, 东方project1000收藏。结论：标题/作者/首图 3712x4928/标签逐项对应。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 25,
+      "illustId": "112805079",
+      "title": "楽園の素敵な巫女",
+      "author": "ききのき",
+      "pixivTitle": "楽園の素敵な巫女",
+      "pixivDate": "2023-10-23T21:24:00+00:00",
+      "dimensions": "1488x2646",
+      "evidence": "Pixiv illust 112805079：title='楽園の素敵な巫女'，user='ききのき'（uid=58059538），createDate=2023-10-23T21:24:00+00:00，1488x2646，pageCount=1；当前标签：博麗霊夢, 東方Project, 幻想郷, 東方, 雲, 楽園の素敵な巫女, ふつくしい!, きれいむ, 東方Project10000users入り。旧归档：title='楽園の素敵な巫女'，author='ききのき'，首图 1488x2646，imageCount=1；旧标签：博丽灵梦, 乐园的可爱巫女, 幻想乡, 东方Project, 东方, 云, 東方Project5000users入り, きれいむ。结论：标题/作者/首图 1488x2646/标签逐项对应；旧站 東方Project5000users入り，当前 10000users入り。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 27,
+      "illustId": "82043162",
+      "title": "かがみんつめあわせ",
+      "author": "杏飴",
+      "pixivTitle": "かがみんつめあわせ",
+      "pixivDate": "2020-06-02T10:40:00+00:00",
+      "dimensions": "965x1200",
+      "evidence": "Pixiv illust 82043162：title='かがみんつめあわせ'，user='杏飴@C109は１＆３日目参加'（uid=3241745），createDate=2020-06-02T10:40:00+00:00，965x1200，pageCount=1；当前标签：らき☆すた, 柊かがみ, 野生の公式, セーラー服, 素晴らしすぎる, らき☆すた10000users入り。旧归档：title='かがみんつめあわせ'，author='杏飴'，首图 965x1200，imageCount=1；旧标签：柊镜, 野生的官方, らき☆すた1000users入り, 幸运星, 多重老婆, 水手服, らき☆すた5000users入り。结论：标题/作者/首图 965x1200/标签一致（旧站 らき☆すた5000users入り，当前 10000users入り）。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 28,
+      "illustId": "81692665",
+      "title": "つかさつめあわせ",
+      "author": "杏飴",
+      "pixivTitle": "つかさつめあわせ",
+      "pixivDate": "2020-05-19T10:55:00+00:00",
+      "dimensions": "965x1200",
+      "evidence": "Pixiv illust 81692665：title='つかさつめあわせ'，user='杏飴@C109は１＆３日目参加'（uid=3241745），createDate=2020-05-19T10:55:00+00:00，965x1200，pageCount=1；当前标签：らき☆すた, 柊つかさ, 野生の公式, セーラー服, 素晴らしすぎる, 異時同図法, バルサミコ酢, らき☆すた10000users入り。旧归档：title='つかさつめあわせ'，author='杏飴'，首图 965x1200，imageCount=1；旧标签：柊司, 野生的官方, らき☆すた1000users入り, 幸运星, 多重老婆, 水手服, らき☆すた5000users入り。结论：标题/作者/首图 965x1200/标签一致（旧站 らき☆すた5000users入り，当前 10000users入り）。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 30,
+      "illustId": "113113369",
+      "title": "YELLOW FRILL",
+      "author": "Mika Pikazo",
+      "pixivTitle": "YELLOW FRILL",
+      "pixivDate": "2023-11-03T15:00:00+00:00",
+      "dimensions": "1477x2400",
+      "evidence": "Pixiv illust 113113369：title='YELLOW FRILL'，user='Mika Pikazo'（uid=1039353），createDate=2023-11-03T15:00:00+00:00，1477x2400，pageCount=1；当前标签：オリジナル, 花と女の子, 少女, フリルドレス, オリジナル30000users入り。旧归档：title='YELLOW FRILL'，author='Mika Pikazo'，首图 1477x2400，imageCount=1；旧标签：花和女孩子, 少女, フリルドレス, 原创, 白ドレス, オリジナル10000users入り。结论：旧标签「白ドレス」未出现在当前标签中；标题/作者/首图 1477x2400/其余标签一致。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 35,
+      "illustId": "118310262",
+      "title": "SUPERNOVA",
+      "author": "Mika Pikazo",
+      "pixivTitle": "SUPERNOVA",
+      "pixivDate": "2024-04-30T15:00:00+00:00",
+      "dimensions": "1642x2700",
+      "evidence": "Pixiv illust 118310262：title='SUPERNOVA'，user='Mika Pikazo'（uid=1039353），createDate=2024-04-30T15:00:00+00:00，1642x2700，pageCount=1；当前标签：オリジナル, 女の子, 創作, オリジナル10000users入り。旧归档：title='SUPERNOVA'，author='Mika Pikazo'，首图 1642x2700，imageCount=1；旧标签：女孩子, オリジナル10000users入り, 原创。结论：标题/作者/首图 1642x2700/标签 オリジナル10000users入り 一致。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 36,
+      "illustId": "109862531",
+      "title": "白波ちゃん",
+      "author": "potg（ぴおてぐ）",
+      "pixivTitle": "白波ちゃん",
+      "pixivDate": "2023-07-12T15:35:00+00:00",
+      "dimensions": "1013x1433",
+      "evidence": "Pixiv illust 109862531：title='白波ちゃん'，user='ぴおてぐ（旧:potg）'（uid=62834074），createDate=2023-07-12T15:35:00+00:00，1013x1433，pageCount=1；当前标签：オリジナル, 女の子, 白ワンピ, 白波, 海, 青空。旧归档：title='白波ちゃん'，author='potg（ぴおてぐ）'，首图 1013x1433，imageCount=1；旧标签：女孩子, 白色连衣裙, 波浪, 原创, 海, 蓝天。结论：旧站同题另有 100759482，但仅 109862531 含 白ワンピ/白波/海/青空，与旧标签 白色连衣裙/波浪/海/蓝天 对应；首图 1013x1433 一致。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 37,
+      "illustId": "108913744",
+      "title": "まるで道のようだ",
+      "author": "potg（ぴおてぐ）",
+      "pixivTitle": "まるで道のようだ",
+      "pixivDate": "2023-06-11T01:57:00+00:00",
+      "dimensions": "1013x1433",
+      "evidence": "Pixiv illust 108913744：title='まるで道のようだ'，user='ぴおてぐ（旧:potg）'（uid=62834074），createDate=2023-06-11T01:57:00+00:00，1013x1433，pageCount=1；当前标签：桜, オリジナル, 女の子, 花筏。旧归档：title='まるで道のようだ'，author='potg（ぴおてぐ）'，首图 1013x1433，imageCount=1；旧标签：樱, 女孩子, 花筏, 原创。结论：标题/作者/首图 1013x1433/标签 桜・花筏 一致。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 42,
+      "illustId": "56884826",
+      "title": "ゴブレット",
+      "author": "白夜ReKi",
+      "pixivTitle": "ゴブレット",
+      "pixivDate": "2016-05-14T15:10:00+00:00",
+      "dimensions": "716x1052",
+      "evidence": "Pixiv illust 56884826：title='ゴブレット'，user='白夜ReKi'（uid=10606052），createDate=2016-05-14T15:10:00+00:00，716x1052，pageCount=1；当前标签：オリジナル, 風景, 背景, オリジナル100000users入り, ここに行きたい, ハイセンス, なにこれすごい, ふつくしい, 風景100000users入り, 風景300000users入り。旧归档：title='ゴブレット'，author='白夜ReKi'，首图 716x1052，imageCount=1；旧标签：风景, 背景, 原创100000收藏, 原创, 好想去这里, 品味优雅, 卧槽好厉害, 太美了, 风景100000收藏, 风景300000收藏。结论：标题/作者/首图 716x1052/全部标签逐项对应。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 43,
+      "illustId": "90567942",
+      "title": "拉格兰",
+      "author": "Zichuan",
+      "pixivTitle": "拉格兰",
+      "pixivDate": "2021-06-15T01:40:00+00:00",
+      "dimensions": "2600x2834",
+      "evidence": "Pixiv illust 90567942：title='拉格兰'，user='Zichuan'（uid=19360262），createDate=2021-06-15T01:40:00+00:00，2600x2834，pageCount=1；当前标签：イラスト, 女の子, Arcaea, モノクル, ラグランジュ, Arcaea5000users入り。旧归档：title='拉格兰'，author='Zichuan'，首图 2600x2834，imageCount=1；旧标签：插画, 女孩子, 拉格兰, モノクル, Arcaea, Arcaea 5000收藏。结论：标题/作者/首图 2600x2834/全部标签逐项对应。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 44,
+      "illustId": "99571846",
+      "title": "Arcaea",
+      "author": "村カルキ",
+      "pixivTitle": "Arcaea",
+      "pixivDate": "2022-07-07T15:00:00+00:00",
+      "dimensions": "1500x1500",
+      "evidence": "Pixiv illust 99571846：title='Arcaea'，user='村カルキ'（uid=811927），createDate=2022-07-07T15:00:00+00:00，1500x1500，pageCount=1；当前标签：仕事絵, Arcaea, 光(Arcaea), 対立(Arcaea), Arcaea10000users入り。旧归档：title='Arcaea'，author='村カルキ'，首图 1500x1500，imageCount=1；旧标签：商业绘图, 光(Arcaea), 対立(Arcaea), Arcaea。结论：标题/作者/首图 1500x1500/标签 仕事絵・光(Arcaea)・対立(Arcaea) 对应。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 51,
+      "illustId": "119200514",
+      "title": "🐟",
+      "author": "CAISENA",
+      "pixivTitle": "🐟",
+      "pixivDate": "2024-05-30T18:03:00+00:00",
+      "dimensions": "2688x1512",
+      "evidence": "Pixiv illust 119200514：title='🐟'，user='CAISENA'（uid=15611520），createDate=2024-05-30T18:03:00+00:00，2688x1512，pageCount=1；当前标签：崩壊スターレイル, 崩坏星穹铁道, HonkaiStarRail, 崩壊:スターレイル, Firefly, ホタル(スターレイル), 流萤, 崩壊:スターレイル5000users入り。旧归档：title='🐟'，author='CAISENA'，首图 2688x1512，imageCount=1；旧标签：流萤, Firefly, 崩坏：星穹铁道1000收藏, 流萤（星穹铁道）, HonkaiStarRail, 崩坏星穹铁道。结论：标题「🐟」/作者/首图 2688x1512/标签 流萤・Firefly・崩坏星穹铁道・HonkaiStarRail 对应。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 52,
+      "illustId": "119323564",
+      "title": "未命名",
+      "author": "美和野らぐ",
+      "pixivTitle": "…undefined",
+      "pixivDate": "2024-06-03T15:00:00+00:00",
+      "dimensions": "1520x1160",
+      "evidence": "Pixiv illust 119323564：title='…undefined'，user='美和野らぐ'（uid=7324626），createDate=2024-06-03T15:00:00+00:00，1520x1160，pageCount=1；当前标签：オリジナル, 女の子, オリジナル7500users入り。旧归档：title='未命名'，author='美和野らぐ'，首图 1520x1160，imageCount=1；旧标签：女孩子, オリジナル5000users入り。结论：标题「…undefined」/作者/首图 1520x1160 一致；旧站 オリジナル5000users入り，当前 7500users入り。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 55,
+      "illustId": "119902383",
+      "title": "『Goodbye』",
+      "author": "kouya",
+      "pixivTitle": "『Goodbye』",
+      "pixivDate": "2024-06-23 (navirank 记录日期)",
+      "dimensions": null,
+      "evidence": "Pixiv illust 119902383（当前 API 不可访问，字段来自 navirank 缓存）：title='『Goodbye』'，user='kouya'（uid=98325651），date=2024-06-23 (navirank 记录日期)；当前标签：創作, 服, 花, girl, 女の子, 白, art, 芸術, illustration, イラスト。旧归档：title='『Goodbye』'，author='kouya'，首图 595x842，imageCount=1；旧标签：服, 花, 女孩子, 白, art, 芸術, illustration, 插画。结论：标题『Goodbye』/作者 kouya/日期 2024-06-23/navirank 标签 服・花・女の子・白・art・芸術・illustration・イラスト 与旧标签完全一致；当前 Pixiv API 不可访问，证据为 navirank 缓存。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 57,
+      "illustId": "77751607",
+      "title": "无题",
+      "author": "Mohu Tando",
+      "pixivTitle": "?",
+      "pixivDate": "2019-11-10T13:11:00+00:00",
+      "dimensions": "1363x1513",
+      "evidence": "Pixiv illust 77751607：title='?'，user='Mohu Tando'（uid=5899771），createDate=2019-11-10T13:11:00+00:00，1363x1513，pageCount=1；当前标签：女の子, 可愛い, ピンク髪, arcaea, アーケア, 紅, 音ゲー, なにこれかわいい, Arcaea, 紅(Arcaea)。旧归档：title='无题'，author='Mohu Tando'，首图 1363x1513，imageCount=1；旧标签：女孩子, 可爱, 粉色头发, 紅, 音ゲー, 卧槽好可爱, Kou (Arcaea)。结论：标题「?」/作者/首图 1363x1513/标签 女の子・可愛い・ピンク髪・紅・音ゲー・Arcaea 对应。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 58,
+      "illustId": "87690044",
+      "title": "平泽唯",
+      "author": "九條",
+      "pixivTitle": "平泽唯",
+      "pixivDate": "2021-02-11T10:08:00+00:00",
+      "dimensions": "960x927",
+      "evidence": "Pixiv illust 87690044：title='平泽唯'，user='九條'（uid=55181407），createDate=2021-02-11T10:08:00+00:00，960x927，pageCount=1；当前标签：平泽唯, けいおん!, 平沢唯, 叫び, ムンクの叫び, じわじわくる, 名画オマージュ, けいおん10000users入り。旧归档：title='平泽唯'，author='九條'，首图 960x927，imageCount=1；旧标签：叫び, 名画致敬, 轻音少女5000收藏, 平泽唯, じわじわくる。结论：标题/作者/首图 960x927/全部标签逐项对应。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 59,
+      "illustId": "77894092",
+      "title": "Charlotte",
+      "author": "金涛",
+      "pixivTitle": "Charlotte",
+      "pixivDate": "2019-11-19T11:20:00+00:00",
+      "dimensions": "1920x1118",
+      "evidence": "Pixiv illust 77894092：title='Charlotte'，user='金涛'（uid=45416255），createDate=2019-11-19T11:20:00+00:00，1920x1118，pageCount=4；当前标签：奈緒, 夏洛特, charlotte, Charlotte(アニメ), 写真加工, 友利奈緒。旧归档：title='Charlotte'，author='金涛'，首图 1920x1118，imageCount=4；旧标签：友利奈緒, 写真加工, 夏洛特, 奈緒。结论：标题/作者/首图 1920x1118/pageCount=4=归档 imageCount/标签逐项对应。",
+      "confidence": "high"
+    },
+    {
+      "artworkId": 60,
+      "illustId": "52510696",
+      "title": "友利奈緒",
+      "author": "にじはしそら🐧",
+      "pixivTitle": "友利奈緒",
+      "pixivDate": "2015-09-13T08:50:00+00:00",
+      "dimensions": "2000x1368",
+      "evidence": "Pixiv illust 52510696：title='友利奈緒'，user='にじはしそら🐧'（uid=2052402），createDate=2015-09-13T08:50:00+00:00，2000x1368，pageCount=2；当前标签：友利奈緒, Charlotte, シャーロット, 制服裸足, 裸足裏, Charlotte(アニメ), Key, なにこれかわいい, key1000users入り, 裸足。旧归档：title='友利奈緒'，author='にじはしそら🐧'，首图 2000x1368，imageCount=2；旧标签：Key, 卧槽好可爱, key1000users入り, 裸足, 制服裸足。结论：标题/作者/首图 2000x1368/pageCount=2=归档 imageCount/标签逐项对应。",
+      "confidence": "high"
+    }
+  ],
+  "legacyWorkCandidates": [
+    {
+      "artworkId": 5,
+      "illustId": "89952677",
+      "title": "ポケモン 無題",
+      "author": "雪降つゆ",
+      "pixivTitle": "無題",
+      "pixivDate": "2021-05-19",
+      "evidence": "navirank 用户页 /user/20298478/ 中唯一与旧作品 5 对应的候选：illust 89952677「無題」，user 雪降つゆ，日期 2021-05-19，标签 ポケモン/ポケットモンスター/カノン(ポケモン)/ラティアス。归档图内容为少女在画架前画拉帝亚斯，标签 latias 吻合；但旧标签写「Bianca (Pokémon)」（对应 ベル），当前 navirank 标签为 カノン(ポケモン)，且旧标签的「ポケモン1000users入り」未出现。该用户当前作品全部不可见（Pixiv API 报错/计数 0），无法核对尺寸与页数，故仅列为候选、不计入高置信匹配。",
+      "confidence": "medium"
+    }
+  ],
+  "summary": {
+    "withPixivBefore": 95,
+    "withPixivAfter": 116,
+    "bioCount": 111,
+    "twitterCount": 104,
+    "webpageCount": 57,
+    "totalCount": 116,
+    "verifiedOldAuthors": 21,
+    "unverifiedOldAuthors": [],
+    "legacyWorksMatched": 23,
+    "legacyWorkCandidates": 1
+  },
+  "notes": {
+    "refreshedAt": "2027-01-02",
+    "totalIllustsSemantics": "totalIllusts = /ajax/user/{uid}/profile/all 的 illusts 键数（len(illusts)），不含 manga / novels。这是第三轮语义：docs/content.md:122 与 docs/pixiv-collection.md:36 均写明为插画 ID 数，且旧值可证（如 季結ふゆき 旧 338≈当前 illusts 340 而 manga 523；ふに・無9 旧 40=当前 illusts 40 而 manga 135）。第四轮按 lead 确认继续使用 len(illusts)，未改为三者求和；API 同时返回的 manga/novels 计数保存在 round4-work/authors-refresh-results.json 与 authors-new-authors.json 的 fields.counts 中。",
+    "oldValueRetention": "旧 bio/twitterUrl/webpage 若本轮接口返回空，则保留旧值，未清空（oldValueRetained=0）。",
+    "zeroVisibleWorks": "雪降つゆ(20298478) 与 kouya(98325651) 当前 /profile/all 返回 0 件，ayu🐟(654533) 2 件、金涛(45416255) 1 件、九條(55181407) 5 件；均为历史作品不再公开/被删除所致，映射证据为账号资料 + 历史作品缓存。",
+    "newFields": "每个 profile 新增 pixivName、avatarUrl、refreshedAt='2027-01-02'；未删除或改名任何既有键。",
+    "backups": [
+      "round4-work/authors-backup-author-profiles.json",
+      "round4-work/authors-backup-pixiv-authors.json"
+    ],
+    "scope": "未修改 src/data、UI、docs、媒体或其他脚本；未运行 build-media；未提交 git。",
+    "legacyMatchesNote": "legacyWorkMatches 仅收录高置信（作者+标题+标签+首图尺寸/日期中至少三项独立吻合，且用户 ID 与作者映射一致）；置信度不足的 1 件放在 legacyWorkCandidates。"
+  }
+}

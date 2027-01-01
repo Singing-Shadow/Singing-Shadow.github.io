@@ -8,6 +8,7 @@ import ArtworkRow from '@/components/ArtworkRow.vue'
 import FavoriteButton from '@/components/FavoriteButton.vue'
 import PageHeader from '@/components/PageHeader.vue'
 import { usePageMeta } from '@/composables/usePageMeta'
+import { useSwipe } from '@/composables/useSwipe'
 import { artworkRankings, artworksById, authorRanking, seriesRanking } from '@/data/catalog'
 import { seriesMeta } from '@/data/site'
 import { formatPopularity, initialOf } from '@/lib/format'
@@ -94,6 +95,19 @@ function setTab(tab: RankingTab): void {
   })
 }
 
+/** Horizontal swipes on the content area walk through the boards in tab order. */
+const swipe = useSwipe({
+  threshold: 60,
+  dominance: 1.4,
+  shouldIgnore: (target) =>
+    target instanceof Element && Boolean(target.closest('.ranking-tabs, [data-swipe-ignore]')),
+  onSwipe: (direction) => {
+    const index = TAB_META.findIndex((item) => item.value === activeTab.value)
+    const next = TAB_META[index + (direction === 'left' ? 1 : -1)]
+    if (next) setTab(next.value)
+  },
+})
+
 function valueOf(id: number): number {
   const artwork = artworksById.get(id)
   if (!artwork) return 0
@@ -126,7 +140,13 @@ usePageMeta(() => ({
       </template>
     </PageHeader>
 
-    <div class="container-wide ranking-page__body">
+    <div
+      class="container-wide ranking-page__body"
+      @pointerdown="swipe.onPointerDown"
+      @pointermove="swipe.onPointerMove"
+      @pointerup="swipe.onPointerUp"
+      @pointercancel="swipe.onPointerCancel"
+    >
       <nav class="ranking-tabs" aria-label="榜单类型">
         <button
           v-for="tab in TAB_META"
@@ -405,6 +425,8 @@ usePageMeta(() => ({
 <style scoped>
 .ranking-page__body {
   padding-top: 8px;
+  /* Keep vertical scrolling native; horizontal swipes switch boards. */
+  touch-action: pan-y;
 }
 
 .ranking-tabs {

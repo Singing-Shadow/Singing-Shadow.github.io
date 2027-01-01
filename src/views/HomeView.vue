@@ -541,16 +541,27 @@ function randomWork(): void {
     padding-top: 14px;
   }
 
+  .hero__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    margin-top: 22px;
+  }
+
   .hero__stat {
-    padding: 0 14px;
+    flex-direction: column;
+    gap: 3px;
+    align-items: flex-start;
+    padding: 0 9px;
   }
 
   .hero__stat strong {
-    font-size: 1.35rem;
+    font-size: 1.32rem;
   }
 
   .hero__stat span {
     font-size: 0.62rem;
+    white-space: nowrap;
   }
 
   .hero__actions .btn {

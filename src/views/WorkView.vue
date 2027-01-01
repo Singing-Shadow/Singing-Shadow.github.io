@@ -19,16 +19,28 @@ import FavoriteButton from '@/components/FavoriteButton.vue'
 import LightboxViewer from '@/components/LightboxViewer.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
+import { useFavorites } from '@/composables/useFavorites'
 import { usePageMeta } from '@/composables/usePageMeta'
+import { useShortcutHelp } from '@/composables/useShortcutHelp'
+import { hasOpenModalOverlay, isEditableTarget } from '@/composables/useShortcuts'
+import { useSwipe } from '@/composables/useSwipe'
 import { pushToast } from '@/composables/useToast'
 import { artworks, getArtwork } from '@/data/catalog'
 import { seriesMeta } from '@/data/site'
 import { assetUrl } from '@/lib/asset'
-import { formatBytes, formatPopularity, formatResolution, initialOf } from '@/lib/format'
+import {
+  formatBytes,
+  formatDate,
+  formatPopularity,
+  formatResolution,
+  initialOf,
+} from '@/lib/format'
 import { copyText, shareUrl } from '@/lib/share'
 
 const route = useRoute()
 const router = useRouter()
+const favorites = useFavorites()
+const shortcutHelp = useShortcutHelp()
 
 const artwork = computed(() => getArtwork(route.params.id as string))
 
@@ -101,25 +113,107 @@ function stepImage(delta: number): void {
   imageIndex.value = (imageIndex.value + delta + total) % total
 }
 
+/** Route changes are async: never stack a second push while one is in flight. */
+let navigating = false
+async function goToWork(target: { id: number } | undefined): Promise<void> {
+  if (!target || navigating) return
+  navigating = true
+  try {
+    await router.push({ name: 'work', params: { id: target.id } })
+  } finally {
+    navigating = false
+  }
+}
+
+function toggleFavorite(): void {
+  const work = artwork.value
+  if (!work) return
+  // Same state and copy as FavoriteButton so the button, the shortcut and the
+  // toast can never disagree.
+  const added = favorites.toggle(work.id)
+  pushToast(added ? `已收藏《${work.title}》` : `已取消收藏《${work.title}》`, {
+    tone: added ? 'rose' : 'default',
+  })
+}
+
+/**
+ * A horizontal swipe walks through the artwork's images; at either edge (or
+ * for a single-image work) it moves to the adjacent work instead.
+ */
+function swipeWork(delta: 1 | -1): void {
+  const work = artwork.value
+  if (!work) return
+  const total = work.images.length
+  if (total > 1) {
+    const targetIndex = imageIndex.value + delta
+    if (targetIndex >= 0 && targetIndex < total) {
+      imageIndex.value = targetIndex
+      return
+    }
+  }
+  void goToWork(delta > 0 ? next.value : previous.value)
+}
+
+let lastSwipeAt = -Infinity
+const swipe = useSwipe({
+  threshold: 60,
+  onSwipe: (direction) => {
+    lastSwipeAt = Date.now()
+    swipeWork(direction === 'left' ? 1 : -1)
+  },
+})
+
+/** Suppress the synthetic click browsers emit after a touch swipe. */
+function openLightbox(): void {
+  if (Date.now() - lastSwipeAt < 450) return
+  lightboxOpen.value = true
+}
+
 function onKeydown(event: KeyboardEvent): void {
   if (!artwork.value || lightboxOpen.value || downloadOpen.value) return
-  const target = event.target as HTMLElement | null
-  if (
-    target?.tagName === 'INPUT' ||
-    target?.tagName === 'TEXTAREA' ||
-    target?.tagName === 'SELECT' ||
-    target?.isContentEditable
-  ) {
+  if (shortcutHelp.isOpen.value || hasOpenModalOverlay()) return
+  if (event.defaultPrevented || event.isComposing || event.repeat) return
+  if (event.ctrlKey || event.metaKey || event.altKey) return
+  if (isEditableTarget(event.target)) return
+
+  const key = event.key
+  if (key === 'j') {
+    event.preventDefault()
+    void goToWork(next.value)
     return
   }
-  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+  if (key === 'k') {
+    event.preventDefault()
+    void goToWork(previous.value)
+    return
+  }
+  if (key === 'f') {
+    event.preventDefault()
+    toggleFavorite()
+    return
+  }
+  if (key === 'l') {
+    event.preventDefault()
+    lightboxOpen.value = true
+    return
+  }
+  if (key === 'd') {
+    event.preventDefault()
+    downloadOpen.value = true
+    return
+  }
+  if (key === '[' || key === ']') {
+    event.preventDefault()
+    stepImage(key === '[' ? -1 : 1)
+    return
+  }
+  if (key !== 'ArrowLeft' && key !== 'ArrowRight') return
   event.preventDefault()
   if ((artwork.value.images.length ?? 0) > 1) {
-    stepImage(event.key === 'ArrowLeft' ? -1 : 1)
+    stepImage(key === 'ArrowLeft' ? -1 : 1)
     return
   }
-  const targetWork = event.key === 'ArrowLeft' ? previous.value : next.value
-  if (targetWork) void router.push({ name: 'work', params: { id: targetWork.id } })
+  void goToWork(key === 'ArrowLeft' ? previous.value : next.value)
 }
 
 async function copyLink(): Promise<void> {
@@ -173,7 +267,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             type="button"
             class="work-stage__main"
             :aria-label="`打开《${artwork.title}》大图`"
-            @click="lightboxOpen = true"
+            @pointerdown="swipe.onPointerDown"
+            @pointermove="swipe.onPointerMove"
+            @pointerup="swipe.onPointerUp"
+            @pointercancel="swipe.onPointerCancel"
+            @click="openLightbox"
           >
             <ArtworkImage
               v-if="currentImage"
@@ -216,8 +314,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
           <p class="work-stage__hint">
             <span>点击图像查看大图</span>
-            <span v-if="artwork.images.length > 1">← → 切换图片</span>
-            <span v-else>← → 切换作品</span>
+            <span v-if="artwork.images.length > 1" class="work-stage__hint-keys">
+              ← → / [ ] 切换图片
+            </span>
+            <span v-else class="work-stage__hint-keys">← → 切换作品</span>
+            <span class="work-stage__hint-more">J / K 切换作品 · F 收藏 · L 大图</span>
+            <span class="work-stage__hint-touch">
+              左右滑动切换{{ artwork.images.length > 1 ? '图片' : '作品' }}
+            </span>
           </p>
         </section>
 
@@ -322,8 +426,16 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
               <dt>Pixiv 浏览</dt>
               <dd>{{ formatPopularity(artwork.pixiv.views) }}</dd>
             </div>
+            <div v-if="artwork.pixiv?.createDate">
+              <dt>Pixiv 发布</dt>
+              <dd>{{ formatDate(artwork.pixiv!.createDate ?? '') }}</dd>
+            </div>
+            <div v-if="artwork.pixiv?.syncedAt">
+              <dt>数据更新</dt>
+              <dd>{{ artwork.pixiv!.syncedAt }}</dd>
+            </div>
             <div v-if="artwork.pixiv?.rankingSource">
-              <dt>入榜记录</dt>
+              <dt>来源记录</dt>
               <dd>{{ artwork.pixiv.rankingSource }}</dd>
             </div>
           </dl>
@@ -472,6 +584,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   background: var(--bg-subtle);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
+  /* Let vertical scrolling stay native while horizontal swipes come to us. */
+  touch-action: pan-y;
 }
 
 .work-stage__main :deep(.artwork-image) {
@@ -546,6 +660,21 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   margin-top: 10px;
   font-size: 0.65rem;
   color: var(--faint);
+}
+
+.work-stage__hint-touch {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .work-stage__hint-more,
+  .work-stage__hint-keys {
+    display: none;
+  }
+
+  .work-stage__hint-touch {
+    display: inline;
+  }
 }
 
 .work-info {

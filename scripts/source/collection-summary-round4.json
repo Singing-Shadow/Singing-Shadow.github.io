@@ -1,0 +1,755 @@
+{
+  "generatedAt": "2027-01-02T05:25:29+08:00",
+  "complete": true,
+  "startedAt": "2027-01-02T03:24:02+08:00",
+  "plannedEndAt": "2027-01-02T05:24:02+08:00",
+  "elapsedSec": 7287.1,
+  "target": 72,
+  "ids": [
+    206,
+    277
+  ],
+  "readyCount": 72,
+  "batchesReady": [
+    1,
+    2,
+    3
+  ],
+  "batchScheduleSec": {
+    "1": 0.0,
+    "2": 2700.0,
+    "3": 5700.0
+  },
+  "candidatePool": {
+    "discovered": 1931,
+    "enriched": 1233,
+    "qualified": 844,
+    "statuses": {
+      "rejected": 1087,
+      "selected": 72,
+      "enriched": 769,
+      "failed_download": 3
+    },
+    "bySource": {
+      "monthly": 1177,
+      "weekly": 199,
+      "daily": 271,
+      "rookie": 149,
+      "tag": 226
+    },
+    "scanStats": {
+      "rankingsRequested": 38,
+      "rankingsParsed": 38,
+      "tagsRequested": 26,
+      "tagItems": 239
+    },
+    "failuresCount": 3,
+    "blockEvents": 0,
+    "httpRequests": 225
+  },
+  "selection": {
+    "policies": {
+      "authorCap": 2,
+      "existingAuthorLimitNormalTiers": 1,
+      "vocaloidCapPerRound": 8,
+      "tiers": [
+        {
+          "name": "A",
+          "minBookmarks": 6000,
+          "minLikes": 3500,
+          "minLongEdge": 1400,
+          "maxPages": 3,
+          "existingAuthorLimit": 1
+        },
+        {
+          "name": "B",
+          "minBookmarks": 4500,
+          "minLikes": 3000,
+          "minLongEdge": 1400,
+          "maxPages": 3,
+          "existingAuthorLimit": 1
+        },
+        {
+          "name": "C",
+          "minBookmarks": 3500,
+          "minLikes": 2500,
+          "minLongEdge": 1400,
+          "maxPages": 3,
+          "existingAuthorLimit": 1
+        },
+        {
+          "name": "D",
+          "minBookmarks": 2500,
+          "minLikes": 1800,
+          "minLongEdge": 1400,
+          "maxPages": 4,
+          "existingAuthorLimit": 1
+        },
+        {
+          "name": "E",
+          "minBookmarks": 1500,
+          "minLikes": 1200,
+          "minLongEdge": 1400,
+          "maxPages": 4,
+          "existingAuthorLimit": 2
+        },
+        {
+          "name": "F",
+          "minBookmarks": 800,
+          "minLikes": 600,
+          "minLongEdge": 1400,
+          "maxPages": 4,
+          "existingAuthorLimit": 2
+        },
+        {
+          "name": "G",
+          "minBookmarks": 300,
+          "minLikes": 200,
+          "minLongEdge": 1400,
+          "maxPages": 4,
+          "existingAuthorLimit": 2
+        }
+      ],
+      "hardFilters": [
+        "exclude existing illustIds and normalized (title, author) pairs",
+        "ranking content flags sexual/grotesque/violent = false",
+        "detail xRestrict=0, aiType!=2, illustType=0, sl<=2, urls.original non-null",
+        "long edge >= 1400; pageCount 1-3 (4 only in fallback tiers D+)",
+        "banned tag keywords (adult/gore/violence)"
+      ],
+      "scoring": "bookmarks + 0.5*likes + max(source rank bonus) + 400*new-author",
+      "batchOrdering": "strictly descending quality; later batches never outrank the previous batch floor",
+      "laterBatchSourcePreference": "batch-2/3: works with a 2026 monthly/weekly/daily/rookie ranking source first, then tag-popular(recent); tag-popular(permanent) classics are only used as a fallback when the preferred groups cannot fill the batch (see selection.classics.inLaterBatches and batch.permanentFallback)"
+    },
+    "bookmarks": {
+      "min": 9618,
+      "median": 16234,
+      "max": 703774,
+      "mean": 56344.5
+    },
+    "likes": {
+      "min": 6020,
+      "median": 10524,
+      "max": 258733,
+      "mean": 39010.3
+    },
+    "views": {
+      "min": 45567,
+      "median": 147108,
+      "max": 2095158,
+      "mean": 368119.7
+    },
+    "longEdge": {
+      "min": 1401,
+      "median": 2338,
+      "max": 9034,
+      "mean": 2785.2
+    },
+    "pageCounts": {
+      "1": 65,
+      "2": 5,
+      "3": 2
+    },
+    "authors": 66,
+    "newAuthors": 45,
+    "existingAuthors": 21,
+    "newAuthorShare": 0.682,
+    "vocaloid": 3,
+    "bySource": {
+      "tag": 24,
+      "monthly": 47,
+      "daily": 1
+    },
+    "bySourceDetail": {
+      "tag permanent": 24,
+      "monthly": 47,
+      "daily": 1
+    },
+    "byYear": {
+      "2011": 1,
+      "2015": 1,
+      "2017": 1,
+      "2018": 2,
+      "2019": 3,
+      "2020": 2,
+      "2021": 13,
+      "2022": 1,
+      "2026": 48
+    },
+    "worksFrom2026": 48,
+    "classicCount": 24,
+    "classics": {
+      "definition": "works whose best source is tag popular(permanent); these are the hall-of-fame tag works (mostly pre-2026) delivered in batch-1",
+      "count": 24,
+      "tagPermanentWorks": 24,
+      "byYear": {
+        "2011": 1,
+        "2015": 1,
+        "2017": 1,
+        "2018": 2,
+        "2019": 3,
+        "2020": 2,
+        "2021": 13,
+        "2022": 1
+      },
+      "byTag": {
+        "ウマ娘プリティーダービー": 6,
+        "ホロライブ": 3,
+        "東方Project": 3,
+        "原神": 2,
+        "アークナイツ": 2,
+        "VOCALOID": 2,
+        "オリジナル": 1,
+        "Fate": 1,
+        "鬼滅の刃": 1,
+        "アイドルマスター": 1,
+        "にじさんじ": 1,
+        "チェンソーマン": 1
+      },
+      "byBatch": {
+        "1": 24
+      },
+      "inBatch1": 24,
+      "inLaterBatches": 0,
+      "works": [
+        {
+          "id": 206,
+          "illustId": "62258773",
+          "title": "❀❀❀",
+          "author": "Hiten｜三日目西め44ab",
+          "createDate": "2017-04-04T15:00:00+00:00",
+          "bookmarks": 703774,
+          "likes": 258733,
+          "tag": "オリジナル",
+          "rankingSource": "tag オリジナル popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 207,
+          "illustId": "92390436",
+          "title": "无题",
+          "author": "絆",
+          "createDate": "2021-08-30T15:38:00+00:00",
+          "bookmarks": 181788,
+          "likes": 139012,
+          "tag": "原神",
+          "rankingSource": "tag 原神 popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 208,
+          "illustId": "75171282",
+          "title": "长发阿能",
+          "author": "QuAn_",
+          "createDate": "2019-06-11T04:58:00+00:00",
+          "bookmarks": 158090,
+          "likes": 139785,
+          "tag": "アークナイツ",
+          "rankingSource": "tag アークナイツ popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 209,
+          "illustId": "91882132",
+          "title": "glow",
+          "author": "Rella",
+          "createDate": "2021-08-10T15:30:00+00:00",
+          "bookmarks": 158258,
+          "likes": 126044,
+          "tag": "VOCALOID",
+          "rankingSource": "tag VOCALOID popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 210,
+          "illustId": "96866905",
+          "title": "氷桜の剣客",
+          "author": "torino",
+          "createDate": "2022-03-12T15:00:00+00:00",
+          "bookmarks": 156341,
+          "likes": 119409,
+          "tag": "原神",
+          "rankingSource": "tag 原神 popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 211,
+          "illustId": "54156275",
+          "title": "オルレアン",
+          "author": "しのじ",
+          "createDate": "2015-12-21T15:08:00+00:00",
+          "bookmarks": 142456,
+          "likes": 131597,
+          "tag": "Fate",
+          "rankingSource": "tag Fate popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 212,
+          "illustId": "84116049",
+          "title": "雪花ラミィ",
+          "author": "リン☆ユウ＠新刊通販委託中",
+          "createDate": "2020-09-02T15:00:00+00:00",
+          "bookmarks": 147557,
+          "likes": 117946,
+          "tag": "ホロライブ",
+          "rankingSource": "tag ホロライブ popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 213,
+          "illustId": "77202647",
+          "title": "🌸カナエ🦋カナヲ🦋しのぶ🌸",
+          "author": "TAYA",
+          "createDate": "2019-10-09T15:08:00+00:00",
+          "bookmarks": 145515,
+          "likes": 94632,
+          "tag": "鬼滅の刃",
+          "rankingSource": "tag 鬼滅の刃 popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 214,
+          "illustId": "70858371",
+          "title": "「never ender」",
+          "author": "Rella",
+          "createDate": "2018-09-24T15:00:00+00:00",
+          "bookmarks": 131990,
+          "likes": 110268,
+          "tag": "VOCALOID",
+          "rankingSource": "tag VOCALOID popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 215,
+          "illustId": "89174625",
+          "title": "ゴルシ",
+          "author": "Nardack",
+          "createDate": "2021-04-15T15:01:00+00:00",
+          "bookmarks": 132589,
+          "likes": 107529,
+          "tag": "ウマ娘プリティーダービー",
+          "rankingSource": "tag ウマ娘プリティーダービー popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 216,
+          "illustId": "94162089",
+          "title": "ちょっと本気出す余",
+          "author": "torino",
+          "createDate": "2021-11-15T15:00:00+00:00",
+          "bookmarks": 132106,
+          "likes": 102067,
+          "tag": "ホロライブ",
+          "rankingSource": "tag ホロライブ popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 217,
+          "illustId": "67814952",
+          "title": "しきにゃんと秘密基地",
+          "author": "杏仁豆腐",
+          "createDate": "2018-03-19T10:28:00+00:00",
+          "bookmarks": 134840,
+          "likes": 60508,
+          "tag": "アイドルマスター",
+          "rankingSource": "tag アイドルマスター popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 218,
+          "illustId": "85618605",
+          "title": "Ame",
+          "author": "nabi",
+          "createDate": "2020-11-12T00:03:00+00:00",
+          "bookmarks": 105413,
+          "likes": 79595,
+          "tag": "ホロライブ",
+          "rankingSource": "tag ホロライブ popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 219,
+          "illustId": "92321414",
+          "title": "5：08p'm",
+          "author": "抠肉肚脐@Kuroduki",
+          "createDate": "2021-08-28T07:05:00+00:00",
+          "bookmarks": 107001,
+          "likes": 75151,
+          "tag": "アークナイツ",
+          "rankingSource": "tag アークナイツ popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 220,
+          "illustId": "17184292",
+          "title": "幽愁楼閣",
+          "author": "藤ちょこ（藤原）",
+          "createDate": "2011-03-06T15:37:00+00:00",
+          "bookmarks": 85486,
+          "likes": 93534,
+          "tag": "東方Project",
+          "rankingSource": "tag 東方Project popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 221,
+          "illustId": "90754718",
+          "title": ".",
+          "author": "Sak",
+          "createDate": "2021-06-23T07:59:00+00:00",
+          "bookmarks": 94636,
+          "likes": 71215,
+          "tag": "ウマ娘プリティーダービー",
+          "rankingSource": "tag ウマ娘プリティーダービー popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 222,
+          "illustId": "88742579",
+          "title": "ゴルシ意味わからん…でも好き…",
+          "author": "メメ森くん",
+          "createDate": "2021-03-27T11:47:00+00:00",
+          "bookmarks": 89293,
+          "likes": 77422,
+          "tag": "ウマ娘プリティーダービー",
+          "rankingSource": "tag ウマ娘プリティーダービー popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 223,
+          "illustId": "86800864",
+          "title": "no title",
+          "author": "ヒトこもる",
+          "createDate": "2021-01-03T15:15:00+00:00",
+          "bookmarks": 89960,
+          "likes": 75637,
+          "tag": "東方Project",
+          "rankingSource": "tag 東方Project popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 224,
+          "illustId": "89286304",
+          "title": "メジロマックイーン",
+          "author": "Nardack",
+          "createDate": "2021-04-20T15:00:00+00:00",
+          "bookmarks": 85306,
+          "likes": 65633,
+          "tag": "ウマ娘プリティーダービー",
+          "rankingSource": "tag ウマ娘プリティーダービー popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 225,
+          "illustId": "72471572",
+          "title": "秦こころ",
+          "author": "ke-ta",
+          "createDate": "2019-01-03T07:21:00+00:00",
+          "bookmarks": 79032,
+          "likes": 67286,
+          "tag": "東方Project",
+          "rankingSource": "tag 東方Project popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 226,
+          "illustId": "93525290",
+          "title": "戌亥とこ キュートなカノジョ",
+          "author": "望月けい",
+          "createDate": "2021-10-18T01:21:00+00:00",
+          "bookmarks": 76246,
+          "likes": 63512,
+          "tag": "にじさんじ",
+          "rankingSource": "tag にじさんじ popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 227,
+          "illustId": "91093548",
+          "title": "小林とマキマ",
+          "author": "スカイ",
+          "createDate": "2021-07-07T23:37:00+00:00",
+          "bookmarks": 74969,
+          "likes": 57303,
+          "tag": "チェンソーマン",
+          "rankingSource": "tag チェンソーマン popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 228,
+          "illustId": "90085929",
+          "title": "生配信をするライスちゃん",
+          "author": "日下氏",
+          "createDate": "2021-05-25T05:45:00+00:00",
+          "bookmarks": 72759,
+          "likes": 58912,
+          "tag": "ウマ娘プリティーダービー",
+          "rankingSource": "tag ウマ娘プリティーダービー popular (permanent)",
+          "batch": 1
+        },
+        {
+          "id": 229,
+          "illustId": "90263277",
+          "title": ".",
+          "author": "siki",
+          "createDate": "2021-06-01T17:48:00+00:00",
+          "bookmarks": 70889,
+          "likes": 59277,
+          "tag": "ウマ娘プリティーダービー",
+          "rankingSource": "tag ウマ娘プリティーダービー popular (permanent)",
+          "batch": 1
+        }
+      ]
+    },
+    "batches": [
+      {
+        "batch": 1,
+        "ids": [
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229
+        ],
+        "readyAt": "2027-01-02T03:37:02+08:00",
+        "bookmarks": {
+          "min": 70889,
+          "median": 119496,
+          "max": 703774,
+          "mean": 139845.6
+        },
+        "likes": {
+          "min": 57303,
+          "median": 86564,
+          "max": 258733,
+          "mean": 98000.3
+        },
+        "pages": 26,
+        "classics": 24,
+        "sourceGroups": {
+          "ranking": 0,
+          "tagRecent": 0,
+          "tagPermanent": 24
+        },
+        "permanentFallback": false
+      },
+      {
+        "batch": 2,
+        "ids": [
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253
+        ],
+        "readyAt": "2027-01-02T04:24:58+08:00",
+        "bookmarks": {
+          "min": 13879,
+          "median": 16234,
+          "max": 26578,
+          "mean": 17545.8
+        },
+        "likes": {
+          "min": 8841,
+          "median": 10524,
+          "max": 16868,
+          "mean": 11269.0
+        },
+        "pages": 26,
+        "classics": 0,
+        "sourceGroups": {
+          "ranking": 24,
+          "tagRecent": 0,
+          "tagPermanent": 0
+        },
+        "permanentFallback": false
+      },
+      {
+        "batch": 3,
+        "ids": [
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          266,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          276,
+          277
+        ],
+        "readyAt": "2027-01-02T05:25:04+08:00",
+        "bookmarks": {
+          "min": 9618,
+          "median": 11339,
+          "max": 14288,
+          "mean": 11642.1
+        },
+        "likes": {
+          "min": 6020,
+          "median": 7829,
+          "max": 9546,
+          "mean": 7761.6
+        },
+        "pages": 29,
+        "classics": 0,
+        "sourceGroups": {
+          "ranking": 24,
+          "tagRecent": 0,
+          "tagPermanent": 0
+        },
+        "permanentFallback": false
+      }
+    ]
+  },
+  "media": {
+    "works": 72,
+    "pages": 81,
+    "totalBytes": 42607402,
+    "totalMB": 40.63,
+    "format": "WebP",
+    "quality": 90,
+    "maxLongEdge": 3200,
+    "pathPattern": "media/<id>/<id>.webp (p1+ -> <id>-2.webp, ...)",
+    "hrefPattern": "/public/image/original/<id>.webp"
+  },
+  "alternates": {
+    "file": "alternates.json",
+    "pool": 772
+  },
+  "validation": {
+    "ok": true,
+    "issues": [],
+    "entries": 72,
+    "ids": [
+      206,
+      277
+    ],
+    "vocaloid": 3,
+    "authorCount": 66
+  },
+  "failures": [
+    {
+      "at": "2027-01-02T05:02:06+08:00",
+      "stage": "download",
+      "illustId": "139554244",
+      "error": "RuntimeError: invalid_image:OSError:image file is truncated (41 bytes not processed)"
+    },
+    {
+      "at": "2027-01-02T05:11:00+08:00",
+      "stage": "download",
+      "illustId": "139455573",
+      "error": "RuntimeError: invalid_image:OSError:image file is truncated (0 bytes not processed)"
+    },
+    {
+      "at": "2027-01-02T05:18:00+08:00",
+      "stage": "download",
+      "illustId": "139441759",
+      "error": "RuntimeError: invalid_image:OSError:image file is truncated (21 bytes not processed)"
+    }
+  ],
+  "errors": [
+    {
+      "at": "2027-01-02T05:02:06+08:00",
+      "stage": "download",
+      "illustId": "139554244",
+      "error": "RuntimeError: invalid_image:OSError:image file is truncated (41 bytes not processed)"
+    },
+    {
+      "at": "2027-01-02T05:11:00+08:00",
+      "stage": "download",
+      "illustId": "139455573",
+      "error": "RuntimeError: invalid_image:OSError:image file is truncated (0 bytes not processed)"
+    },
+    {
+      "at": "2027-01-02T05:18:00+08:00",
+      "stage": "download",
+      "illustId": "139441759",
+      "error": "RuntimeError: invalid_image:OSError:image file is truncated (21 bytes not processed)"
+    }
+  ],
+  "recentErrors": [
+    {
+      "at": "2027-01-02T05:02:06+08:00",
+      "stage": "download",
+      "illustId": "139554244",
+      "error": "RuntimeError: invalid_image:OSError:image file is truncated (41 bytes not processed)"
+    },
+    {
+      "at": "2027-01-02T05:11:00+08:00",
+      "stage": "download",
+      "illustId": "139455573",
+      "error": "RuntimeError: invalid_image:OSError:image file is truncated (0 bytes not processed)"
+    },
+    {
+      "at": "2027-01-02T05:18:00+08:00",
+      "stage": "download",
+      "illustId": "139441759",
+      "error": "RuntimeError: invalid_image:OSError:image file is truncated (21 bytes not processed)"
+    }
+  ],
+  "files": {
+    "state": "state.json",
+    "candidates": "candidates.json",
+    "batches": "batches/batch-N.json",
+    "ready": "ready.json",
+    "status": "status.json",
+    "log": "collector.log",
+    "authorsStaged": "authors-staged.json",
+    "alternates": "alternates.json",
+    "media": "media/<id>/<id>.webp"
+  }
+}

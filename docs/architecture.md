@@ -12,7 +12,7 @@ Pising 是一个**纯静态、可长期维护的个人插画档案**。目标不
 约束：
 
 - 部署在 GitHub Pages，只有静态文件，没有服务端重写；
-- 仓库同时承载约 427 MB 图片，克隆与 Actions 构建都要考虑体积；
+- 仓库同时承载约 519 MB 图片，克隆与 Actions 构建都要考虑体积；
 - 作品版权归原作者，页面必须保留署名与撤下渠道；
 - 没有设计 / 前端团队，组件需要自解释、少依赖。
 
@@ -36,7 +36,7 @@ flowchart LR
   JSON[src/data/*.json] --> Catalog[catalog.ts]
   Catalog --> Views
   Views --> Components
-  Composables[theme / font / favorites / search / toast] --> Views
+  Composables[theme / font / favorites / search / shortcuts / swipe / toast] --> Views
   Public[public/media] --> ArtworkImage
   Router --> Views
   Views --> Meta[usePageMeta]
@@ -91,6 +91,7 @@ interface Artwork {
     createDate: string | null
     pageCount: number
     rankingSource?: string | null
+    syncedAt?: string
   }
 }
 
@@ -109,6 +110,7 @@ interface AuthorSummary {
   webpage?: string
   twitterUrl?: string
   totalIllusts?: number
+  profileUpdatedAt?: string
 }
 ```
 
@@ -134,11 +136,19 @@ interface AuthorSummary {
 - 所有写入都包在 `try/catch` 中，隐私模式或配额失败时降级为内存状态。
 - 收藏数据不做 id 有效性校验以外的迁移；新增字段需升 key 版本。
 
+### 键盘与手势层
+
+- `useShortcuts` 是小型注册表：支持单键、`Shift` 键与 `g` 前缀序列，统一处理可编辑目标、`aria-modal` 弹层与修饰键；在 `App.vue` 注册全局绑定，在 `WorkView.vue` 注册作品页绑定。
+- `useShortcutHelp` 只保存一个模块级 `isOpen` 与触发元素，`?`、页脚按钮、关于页按钮和帮助面板共享它，关闭时把焦点还给触发元素。
+- `useSwipe` 用 Pointer Events + 轴锁定实现横向滑动；`pan-y` 保留原生纵向滚动，横向滚动容器内的手势不拦截。
+- `usePinchZoom` 负责灯箱的缩放 / 平移状态：外层 canvas 只应用 `translate3d + scale`，缩放、指针捕获、双击、滚轮与边界约束都在 composable 内；`LightboxViewer.vue` 只渲染按钮与指标。
+- 移动端底部导航为 `MobileTabBar.vue`，由 `AppHeader.vue` 挂载；全局 `--tabbar-clearance`（默认 0，≤900px 为 78px，横屏短窗口 60px）协调页脚、Toast、VIIM 与回到顶部。
+
 ## 7. 图片管线
 
 `scripts/build-media.py`：
 
-1. 从 `scripts/source/artworks.meta.json` 读取 166 幅作品与图片文件名；
+1. 从 `scripts/source/artworks.meta.json` 读取 238 幅作品与图片文件名；
 2. 在 `public/media/<id>/` 找到原图；
 3. 为每张图生成 480 / 960 / 1600 / 2400（不超过原宽）的 WebP；
 4. 生成 24px LQIP data URI 与主色；
@@ -148,6 +158,12 @@ interface AuthorSummary {
 `scripts/build-brand.py` 额外生成 favicon、PWA 图标、OG 封面与看板娘 WebP。
 
 派生图与 JSON **提交进仓库**，因此 CI 与本地开发不需要 Python；只有改内容时才重新运行管线。
+
+第四轮新增两条可复现的 Pixiv 工作流：
+
+- `scripts/collect-round4.py`：扫描 2026 年 12 个月榜、近期周 / 日 / 新人榜与热门标签，按书签 / 点赞 / 排名 / 新作者加权筛选，下载并转 WebP；`--hours 2` 时按 3 批交付、持续扫描 alternates 并写心跳与 summary。
+- `scripts/import-round4.py`：把 ready 批次幂等合并进 `artworks.meta.json`、复制原图进 `public/media/`、补充作者资料并生成 `pixiv-additions-round4.json`；随后再运行 `build-media.py`。
+- 两个脚本都只通过本地 Clash 代理访问 Pixiv，不保存凭证；采集门槛、来源与限制见 [pixiv-collection.md](pixiv-collection.md)。
 
 ## 8. 构建与部署
 
@@ -171,20 +187,20 @@ flowchart LR
 - 响应式 `srcset` + `sizes`，手机不会下载桌面大图。
 - LQIP + 主色背景，加载过程不跳白。
 - 路由级拆分；`vue-vendor` 与 `icons` 单独 chunk。
-- 收藏 / 搜索 / 筛选均为内存计算（166 条数据），不做多余请求。
+- 收藏 / 搜索 / 筛选均为内存计算（当前约 200 余条数据），不做多余请求。
 - 瀑布流使用 CSS columns，避免 JS 布局计算与滚动抖动。
 - 主题 / 字体只改 CSS 变量与 `data-*`，不触发网络请求；缩放窗口不重建组件、不重复请求图片。
 - 文本总目录不加载任何图片；多图缩略图/派生图按需加载。
 
 ## 10. 已知取舍
 
-| 取舍           | 影响                               | 备注                                                |
-| -------------- | ---------------------------------- | --------------------------------------------------- |
-| SPA，不做 SSG  | 首屏依赖 JS；分享卡片靠运行时 Meta | 私人画廊主动 noindex，不依赖搜索收录                |
-| 原图进仓库     | clone / Actions 体积较大           | 当前 427 MB 媒体 / 403 MB artifact；Pages 上限 1 GB |
-| 收藏只在本地   | 换设备不同步                       | 符合“无账号”的定位；支持导出 JSON                   |
-| 下载密码在前端 | 不是安全边界                       | 仅减少误触；敏感内容不应放静态站                    |
-| 热度双轨       | 旧作品按标签折算，新作品用实际数据 | 榜单分区展示并标注来源；120 件有实际 Pixiv 数据     |
-| 不使用 UI 框架 | 组件与样式自行维护                 | 换取更小的包与完全可控的视觉                        |
+| 取舍           | 影响                                  | 备注                                                |
+| -------------- | ------------------------------------- | --------------------------------------------------- |
+| SPA，不做 SSG  | 首屏依赖 JS；分享卡片靠运行时 Meta    | 私人画廊主动 noindex，不依赖搜索收录                |
+| 原图进仓库     | clone / Actions 体积较大              | 当前 519 MB 媒体 / 521 MB artifact；Pages 上限 1 GB |
+| 收藏只在本地   | 换设备不同步                          | 符合“无账号”的定位；支持导出 JSON                   |
+| 下载密码在前端 | 不是安全边界                          | 仅减少误触；敏感内容不应放静态站                    |
+| 热度双轨       | 仅 3 幅旧作按标签折算，其余用实际数据 | 榜单分区展示并标注来源；235 / 238 件有实际数据      |
+| 不使用 UI 框架 | 组件与样式自行维护                    | 换取更小的包与完全可控的视觉                        |
 
 更细的决策记录见 [decisions.md](decisions.md)。

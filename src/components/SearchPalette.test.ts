@@ -91,4 +91,15 @@ describe('SearchPalette', () => {
     expect(palette.isOpen.value).toBe(false)
     expect(wrapper.find('.palette').exists()).toBe(false)
   })
+
+  it('offers a touch-friendly close button', async () => {
+    const palette = useSearchPalette()
+    palette.open('MiyU')
+    const { wrapper } = await mountWithRouter(SearchPalette)
+    const close = wrapper.get('.palette__close')
+    expect(close.attributes('aria-label')).toBe('关闭搜索')
+    await close.trigger('click')
+    await flushPromises()
+    expect(palette.isOpen.value).toBe(false)
+  })
 })

@@ -47,7 +47,7 @@ function runAction(toast: ToastItem): void {
 <style scoped>
 .toast-host {
   position: fixed;
-  bottom: max(22px, env(safe-area-inset-bottom));
+  bottom: calc(var(--tabbar-clearance, 0px) + 22px + env(safe-area-inset-bottom));
   left: 50%;
   z-index: 300;
   display: flex;
@@ -136,7 +136,7 @@ function runAction(toast: ToastItem): void {
 
 @media (max-width: 640px) {
   .toast-host {
-    bottom: max(14px, env(safe-area-inset-bottom));
+    bottom: calc(var(--tabbar-clearance, 0px) + 14px + env(safe-area-inset-bottom));
     width: 94vw;
   }
 

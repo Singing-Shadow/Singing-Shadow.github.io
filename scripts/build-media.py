@@ -288,6 +288,18 @@ def clean_title(raw_title: object) -> str:
     return TITLE_REPLACEMENTS.get(title, title) or "未命名"
 
 
+def format_ranking_source(value: object) -> object:
+    """Make collector source tags readable without losing ranking provenance."""
+    if value is None:
+        return None
+    text = str(value)
+    match = re.fullmatch(r"tag (.+) popular \((permanent|recent)\)", text)
+    if match:
+        label = "殿堂" if match.group(2) == "permanent" else "近期"
+        return f"高人气标签 · {label}：{match.group(1)}"
+    return text
+
+
 def build_zip(work_id: int, title: str, files: list[Path], force: bool) -> str | None:
     if len(files) < 2:
         return None
@@ -356,7 +368,7 @@ def main() -> int:
             "images": images,
         }
         if isinstance(pixiv, dict):
-            artwork["pixiv"] = {
+            pixiv_payload: dict[str, object] = {
                 "illustId": str(pixiv.get("illustId", "")),
                 "url": str(pixiv.get("url", "")),
                 "authorId": str(pixiv.get("authorId", "")),
@@ -366,8 +378,11 @@ def main() -> int:
                 "views": int(pixiv.get("views", 0)),
                 "createDate": pixiv.get("createDate"),
                 "pageCount": int(pixiv.get("pageCount", 1)),
-                "rankingSource": pixiv.get("rankingSource"),
+                "rankingSource": format_ranking_source(pixiv.get("rankingSource")),
             }
+            if pixiv.get("syncedAt"):
+                pixiv_payload["syncedAt"] = pixiv.get("syncedAt")
+            artwork["pixiv"] = pixiv_payload
         artworks.append(artwork)
         all_tags.update(tags)
 
@@ -448,6 +463,8 @@ def main() -> int:
             author_entry["twitterUrl"] = str(profile["twitterUrl"])
         if profile.get("totalIllusts") is not None:
             author_entry["totalIllusts"] = int(profile["totalIllusts"])
+        if profile.get("refreshedAt"):
+            author_entry["profileUpdatedAt"] = str(profile["refreshedAt"])
         authors.append(author_entry)
     authors.sort(key=lambda item: (-int(item["count"]), -int(item["popularity"]), str(item["name"])))
 

@@ -7,14 +7,17 @@ import {
   FileJson,
   Heart,
   Images,
+  Keyboard,
   Palette,
   RefreshCw,
   ShieldCheck,
+  Smartphone,
   Sparkles,
 } from '@lucide/vue'
 import { RouterLink } from 'vue-router'
 
 import { usePageMeta } from '@/composables/usePageMeta'
+import { useShortcutHelp } from '@/composables/useShortcutHelp'
 import { authors, series, stats } from '@/data/catalog'
 import { SITE } from '@/data/site'
 import { assetUrl } from '@/lib/asset'
@@ -22,6 +25,11 @@ import { formatBuildTime } from '@/lib/format'
 
 const BUILD_TIME = __BUILD_TIME__
 const COMMIT_SHA = __COMMIT_SHA__
+const shortcutHelp = useShortcutHelp()
+
+function openShortcutHelp(): void {
+  shortcutHelp.open()
+}
 
 usePageMeta({
   title: '关于',
@@ -46,7 +54,7 @@ const tech = [
   {
     icon: Sparkles,
     title: '细节',
-    note: '8 套主题、36 种字体搭配、随机推荐、置顶收藏与文本目录。',
+    note: '8 套主题、36 种字体搭配、随机推荐、置顶收藏、文本目录、快捷键与手势。',
   },
 ]
 
@@ -70,6 +78,9 @@ const changelog = [
   '第三轮：樱花粉设为默认主题并扩展至 8 套配色；标题与正文字体独立搭配（36 种组合 + 6 个预设）。',
   '新增 VIIM 看板娘引路、首页随机推荐、搜索分类与热门词、纯文本总目录、收藏置顶、六类排行榜。',
   '通过 Pixiv 日 / 周 / 月榜与高人气标签补充高质量作品，完善点赞、收藏、浏览、入榜记录与 95 位作者资料。',
+  '第四轮：以 2026 年 12 个月榜为年度骨架，补充周 / 日 / 新人榜；从高人气标签殿堂池收入 24 幅经典，共 72 幅新作全部入库。',
+  '21 位旧作者接入 Pixiv，原有作者资料全部刷新；46 幅缺来源旧作中 43 幅经图像相似度核验补上真实来源。',
+  'PC 快捷键与帮助面板、灯箱缩放 / 平移、作品与榜单滑动、灯箱捏合与下滑关闭；移动端改为底部五点导航，搜索与外观面板重做。',
   '全站默认 noindex、robots 禁止抓取；移除 sitemap，降低被搜索引擎收录的概率。',
   '补齐 ESLint、Prettier、Vitest 覆盖率、GitHub Actions CI 与 Pages 自动部署。',
 ]
@@ -317,6 +328,52 @@ const changelog = [
                 <p>{{ item.note }}</p>
               </div>
             </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container-wide about-section">
+        <div class="about-section__label">
+          <p class="eyebrow">Interaction</p>
+          <h2>键盘与指尖</h2>
+        </div>
+        <div class="about-section__content">
+          <div class="interaction-panel">
+            <div class="interaction-panel__item">
+              <span class="interaction-panel__icon" aria-hidden="true">
+                <Keyboard :size="18" />
+              </span>
+              <div>
+                <h3>PC 快捷键</h3>
+                <p>
+                  按 <kbd>?</kbd> 查看全部；<kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd> 搜索，<kbd
+                    >G</kbd
+                  >
+                  序列跳转，<kbd>J</kbd> / <kbd>K</kbd> 换作品，<kbd>L</kbd> 打开大图，<kbd>F</kbd>
+                  收藏，<kbd>T</kbd> 换主题。
+                </p>
+              </div>
+            </div>
+            <div class="interaction-panel__item">
+              <span class="interaction-panel__icon" aria-hidden="true">
+                <Smartphone :size="18" />
+              </span>
+              <div>
+                <h3>移动端手势</h3>
+                <p>
+                  底部五个入口快速切换；作品页左右滑动换图或换作品；灯箱内左右滑动切换、下滑关闭，双击或双指捏合放大，放大后拖动查看局部。
+                </p>
+              </div>
+            </div>
+            <div class="interaction-panel__foot">
+              <p>所有快捷键与手势都收在同一张面板里，随时可以按 <kbd>?</kbd> 再看一遍。</p>
+              <button type="button" class="btn btn--primary btn--sm" @click="openShortcutHelp">
+                <Keyboard :size="15" aria-hidden="true" />
+                打开快捷键与手势
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -674,6 +731,76 @@ const changelog = [
 
 .about-section__content {
   min-width: 0;
+}
+
+.interaction-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  background:
+    radial-gradient(circle at 100% 0%, var(--brand-soft), transparent 42%), var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.interaction-panel__item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.interaction-panel__icon {
+  display: grid;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  color: var(--brand-ink);
+  background: var(--brand-soft);
+  border-radius: 11px;
+  place-items: center;
+}
+
+.interaction-panel__item h3 {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.interaction-panel__item p {
+  max-width: 64ch;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.interaction-panel kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+.interaction-panel__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.interaction-panel__foot p {
+  flex: 1 1 220px;
+  font-size: 0.72rem;
+  color: var(--faint);
 }
 
 .about-section__label {

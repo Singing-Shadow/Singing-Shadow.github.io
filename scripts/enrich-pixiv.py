@@ -14,6 +14,7 @@ import json
 import subprocess
 import sys
 import time
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -64,6 +65,7 @@ def main() -> int:
     print(f"refreshing {len(with_pixiv)} Pixiv entries")
     updated = 0
     missing = []
+    synced_at = date.today().isoformat()
     for index, entry in enumerate(with_pixiv, start=1):
         pixiv = entry["pixiv"]
         illust_id = str(pixiv.get("illustId", ""))
@@ -86,6 +88,7 @@ def main() -> int:
                 "views": int(detail.get("viewCount", 0)),
                 "createDate": detail.get("createDate") or pixiv.get("createDate"),
                 "pageCount": int(detail.get("pageCount", pixiv.get("pageCount", 1))),
+                "syncedAt": synced_at,
             }
         )
         updated += 1

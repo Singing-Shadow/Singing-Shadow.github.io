@@ -26,12 +26,12 @@ describe('ArtworkCard', () => {
 
   it('shows popularity when available', async () => {
     const { wrapper } = await mountWithRouter(ArtworkCard, { props: { artwork } })
-    expect(wrapper.find('.artwork-card__pop').text()).toContain('4 万')
+    expect(wrapper.find('.artwork-card__pop').text()).toContain('4.9 万')
   })
 
   it('hides the popularity badge for unranked works', async () => {
     const { wrapper } = await mountWithRouter(ArtworkCard, {
-      props: { artwork: getArtwork(1)! },
+      props: { artwork: getArtwork(55)! },
     })
     expect(wrapper.find('.artwork-card__pop').exists()).toBe(false)
   })
