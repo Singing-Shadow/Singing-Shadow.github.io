@@ -26,6 +26,7 @@ export interface PixivSource {
   createDate: string | null
   pageCount: number
   rankingSource?: string | null
+  syncedAt?: string
 }
 
 export interface Artwork {
@@ -57,6 +58,7 @@ export interface AuthorSummary {
   webpage?: string
   twitterUrl?: string
   totalIllusts?: number
+  profileUpdatedAt?: string
 }
 
 export interface SeriesSummary {

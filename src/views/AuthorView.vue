@@ -81,6 +81,9 @@ const peers = computed(() =>
             <span
               ><strong>{{ author.count }}</strong> 幅作品</span
             >
+            <span v-if="author.totalIllusts">
+              <strong>{{ formatPopularity(author.totalIllusts) }}</strong> Pixiv 插画
+            </span>
             <span
               ><strong>{{ seriesList.length }}</strong> 个系列</span
             >
@@ -138,7 +141,7 @@ const peers = computed(() =>
             >
               <BookOpen :size="14" aria-hidden="true" />
               Pixiv 主页
-              <span v-if="author.totalIllusts">· {{ author.totalIllusts }} 幅作品</span>
+              <span v-if="author.totalIllusts">· {{ author.totalIllusts }} 幅插画</span>
               <ArrowUpRight :size="12" aria-hidden="true" />
             </a>
             <a
@@ -164,6 +167,11 @@ const peers = computed(() =>
               <ArrowUpRight :size="12" aria-hidden="true" />
             </a>
           </div>
+          <p v-if="author.pixivUrl" class="author-about__source">
+            简介、外部链接与插画数来自 Pixiv 公开主页<template v-if="author.profileUpdatedAt">
+              （资料更新于 {{ author.profileUpdatedAt }}）</template
+            >；收藏与点赞数据会随画师主页更新。
+          </p>
         </div>
       </section>
 
@@ -361,6 +369,13 @@ const peers = computed(() =>
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 14px;
+}
+
+.author-about__source {
+  margin-top: 14px;
+  font-size: 0.68rem;
+  line-height: 1.7;
+  color: var(--faint);
 }
 
 .author-about__link {

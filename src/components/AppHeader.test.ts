@@ -1,4 +1,3 @@
-import { flushPromises } from '@vue/test-utils'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import AppHeader from '@/components/AppHeader.vue'
@@ -27,23 +26,10 @@ describe('AppHeader', () => {
     expect(useSearchPalette().isOpen.value).toBe(true)
   })
 
-  it('opens and closes the mobile menu', async () => {
-    const { wrapper } = await mountWithRouter(AppHeader)
-    const toggle = wrapper.get('.menu-toggle')
-    expect(toggle.attributes('aria-expanded')).toBe('false')
-    await toggle.trigger('click')
-    expect(toggle.attributes('aria-expanded')).toBe('true')
-    expect(wrapper.find('.mobile-menu').exists()).toBe(true)
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
-    await flushPromises()
-    expect(wrapper.find('.mobile-menu').exists()).toBe(false)
-  })
-
-  it('closes the menu after navigation', async () => {
-    const { wrapper, router } = await mountWithRouter(AppHeader)
-    await wrapper.get('.menu-toggle').trigger('click')
-    await router.push('/gallery')
-    await flushPromises()
-    expect(wrapper.find('.mobile-menu').exists()).toBe(false)
+  it('renders the mobile bottom navigation instead of a drawer', async () => {
+    const { wrapper } = await mountWithRouter(AppHeader, { route: '/gallery' })
+    expect(wrapper.find('.mobile-tabbar').exists()).toBe(true)
+    expect(wrapper.findAll('.mobile-tabbar__item')).toHaveLength(5)
+    expect(wrapper.find('.menu-toggle').exists()).toBe(false)
   })
 })

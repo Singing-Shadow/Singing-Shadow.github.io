@@ -20,7 +20,7 @@ export const SITE = {
   arcaeaWiki: 'https://wiki.arcaea.cn/',
   arcaeaVimm: 'https://wiki.arcaea.cn/index.php?title=VIIM',
   startedYear: 2024,
-  version: '1.2.0',
+  version: '1.3.0',
   downloadPasscode: import.meta.env.VITE_DOWNLOAD_PASSCODE ?? '616',
   heroId: 164,
   featuredIds: [164, 204, 203],
@@ -114,6 +114,62 @@ export const SERIES_META: Record<string, SeriesMeta> = {
   明日方舟: {
     description: '泰拉大陆的阴云与矿石病，冷峻而克制。',
     tone: '#5c6670',
+  },
+  绝区零: {
+    description: '新艾利都的霓虹与空洞，在都市传说里闪烁。',
+    tone: '#e8674c',
+  },
+  鸣潮: {
+    description: '声骸与潮汐之间，旅人继续向前。',
+    tone: '#5b93d6',
+  },
+  '胜利女神：NIKKE': {
+    description: '把后背交给彼此，在地面之上夺回明天。',
+    tone: '#e45d7c',
+  },
+  '明日方舟：终末地': {
+    description: '塔卫二的荒原上，新的开拓刚刚开始。',
+    tone: '#778594',
+  },
+  碧蓝航线: {
+    description: '舰装与海风，在港区的午后相遇。',
+    tone: '#3b9ad9',
+  },
+  尘白禁区: {
+    description: '雪境之中，少女们守住最后的日常。',
+    tone: '#6aa9d8',
+  },
+  赛马娘: {
+    description: '奔跑的少女，与赛场上一瞬的光。',
+    tone: '#ef8a5a',
+  },
+  VTuber: {
+    description: '屏幕那端的她们，也有自己的星空。',
+    tone: '#8b7cf6',
+  },
+  鬼灭之刃: {
+    description: '刀光与呼吸，在夜色里斩开一线。',
+    tone: '#3e8e7e',
+  },
+  偶像大师: {
+    description: '舞台灯亮起，梦想一场接一场。',
+    tone: '#e86a9a',
+  },
+  'Stella Sora': {
+    description: '星与天空之间，少女们的旅途刚刚开始。',
+    tone: '#5b9fd8',
+  },
+  '超かぐや姫！': {
+    description: '月与花，在歌声里照亮夜空。',
+    tone: '#e779a8',
+  },
+  '哈利·波特': {
+    description: '魔法、飞天扫帚与一点不合时宜的心动。',
+    tone: '#a9853c',
+  },
+  物语系列: {
+    description: '怪异的夏夜，和说不完的少女心事。',
+    tone: '#9b7dd6',
   },
   其他: {
     description: '还没归入固定分类的相遇。',

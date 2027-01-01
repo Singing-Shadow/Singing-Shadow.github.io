@@ -230,6 +230,14 @@ const kindLabel: Record<EntryKind, string> = {
               <X :size="15" aria-hidden="true" />
             </button>
             <kbd class="palette__esc">Esc</kbd>
+            <button
+              type="button"
+              class="palette__close"
+              aria-label="关闭搜索"
+              @click="palette.close()"
+            >
+              <X :size="19" aria-hidden="true" />
+            </button>
           </div>
 
           <nav v-if="palette.query.value.trim()" class="palette__scopes" aria-label="搜索范围">
@@ -465,6 +473,21 @@ const kindLabel: Record<EntryKind, string> = {
   background: var(--bg-subtle);
   border: 1px solid var(--line);
   border-radius: var(--radius-xs);
+}
+
+.palette__close {
+  display: none;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-right: -6px;
+  color: var(--ink-2);
+  border-radius: 50%;
+  place-items: center;
+}
+
+.palette__close:hover {
+  background: var(--bg-subtle);
 }
 
 .palette__clear {
@@ -805,16 +828,107 @@ const kindLabel: Record<EntryKind, string> = {
   .palette__panel {
     width: 100%;
     max-height: 100dvh;
+    height: 100dvh;
     border: 0;
     border-radius: 0;
   }
 
   .palette__search {
-    padding-top: max(16px, env(safe-area-inset-top));
+    gap: 8px;
+    padding: 12px 12px 12px max(16px, env(safe-area-inset-left));
+    padding-top: max(12px, env(safe-area-inset-top));
   }
 
-  .palette__footer span:nth-child(2),
-  .palette__footer span:nth-child(3) {
+  .palette__search-icon {
+    margin-left: 2px;
+  }
+
+  .palette__input {
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .palette__esc {
+    display: none;
+  }
+
+  .palette__close {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    margin-right: -8px;
+  }
+
+  .palette__clear {
+    width: 32px;
+    height: 32px;
+  }
+
+  .palette__scopes {
+    gap: 6px;
+    padding: 0 12px 10px;
+    mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+  }
+
+  .palette__scope {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 0.8rem;
+    background: var(--bg-subtle);
+  }
+
+  .palette__scope.is-active {
+    background: var(--brand-soft);
+  }
+
+  .palette__results {
+    padding: 6px 8px 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .palette__item {
+    gap: 11px;
+    min-height: 58px;
+    padding: 8px 8px;
+  }
+
+  .palette__thumb {
+    width: 48px;
+    height: 48px;
+  }
+
+  .palette__label {
+    font-size: 0.93rem;
+  }
+
+  .palette__meta {
+    font-size: 0.72rem;
+  }
+
+  .palette__arrow {
+    opacity: 0.45;
+  }
+
+  .palette__recent-main {
+    min-height: 48px;
+    padding-left: 12px;
+    font-size: 0.9rem;
+  }
+
+  .palette__recent-remove {
+    width: 40px;
+    height: 40px;
+  }
+
+  .palette__group-label {
+    padding: 10px 8px 6px;
+  }
+
+  .palette__suggestions {
+    padding: 2px 8px 10px;
+  }
+
+  .palette__footer {
     display: none;
   }
 }

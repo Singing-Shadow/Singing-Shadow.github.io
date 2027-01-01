@@ -311,9 +311,39 @@ const displayPopularity = computed(() => props.artwork.pixiv?.bookmarks || props
 }
 
 @media (max-width: 760px) {
-  .artwork-card__favorite {
+  .artwork-card {
+    padding-bottom: 18px;
+  }
+
+  .artwork-card__series {
+    top: 8px;
+    left: 8px;
+    max-width: calc(100% - 42px);
+    padding: 3px 7px;
+    font-size: 0.6rem;
     opacity: 1;
     transform: none;
+  }
+
+  .artwork-card__multi {
+    top: 8px;
+    right: 8px;
+    padding: 3px 6px;
+  }
+
+  .artwork-card__favorite {
+    right: 8px;
+    bottom: 8px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .artwork-card__title {
+    font-size: 0.86rem;
+  }
+
+  .artwork-card__author {
+    font-size: 0.72rem;
   }
 }
 </style>

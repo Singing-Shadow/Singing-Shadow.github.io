@@ -4,7 +4,7 @@
 
 **把喜欢的画，收进一座小小的美术馆。**
 
-一座私人的插画收藏馆，收录 **166 幅**来自 Pixiv 的插画、**194 张**图像、**116 位**作者与 **16 个**系列。
+一座私人的插画收藏馆，收录 **238 幅**来自 Pixiv 的插画、**275 张**图像、**161 位**作者与 **29 个**系列。
 
 [![CI](https://github.com/Singing-Shadow/Singing-Shadow.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/Singing-Shadow/Singing-Shadow.github.io/actions/workflows/ci.yml)
 [![Deploy](https://github.com/Singing-Shadow/Singing-Shadow.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/Singing-Shadow/Singing-Shadow.github.io/actions/workflows/deploy.yml)
@@ -25,7 +25,8 @@ Pising 最初是 2024 年的一个手写静态网页，后来用 Vue 重写过�
 - 作品、原图、缩略图、元数据与构建脚本全部在同一个仓库；
 - 前端是 Vue 3 + TypeScript + Vite，部署在 GitHub Pages；
 - 浏览体验参考 Pixiv：系列 / 作者 / 标签、书签 / 点赞 / 浏览数据、多榜单、收藏与作品详情；
-- 通过 Pixiv 日 / 周 / 月榜与高人气标签补充高质量作品，记录实际书签、点赞、浏览、来源与作者资料；
+- 通过 Pixiv 2026 年 12 个月榜（年度代理）、周 / 日 / 新人榜与高人气标签殿堂池补充高质量作品，记录实际书签、点赞、浏览、来源、入榜记录与作者资料；
+- PC 端有完整快捷键与快捷键帮助面板；移动端有底部五点导航、作品 / 榜单滑动、灯箱捏合缩放、双击缩放与下滑关闭；
 - 樱花粉为默认主题，8 套配色与 36 种字体搭配可自由组合；
 - VIIM 是 Arcaea 的原创搭档，也是站内随机推荐与引路功能的看板娘；
 - 私人分享：全站 `noindex`、robots 禁止抓取、不生成 sitemap；
@@ -35,22 +36,24 @@ Pising 最初是 2024 年的一个手写静态网页，后来用 Vue 重写过�
 
 ## 功能
 
-| 模块       | 能力                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------- |
-| 画廊       | 瀑布流 / 列表 / 纯文本三视图、系列 / 作者 / 标签筛选、搜索高亮、排序、分页加载                 |
-| 文本目录   | `/catalog` 全量纯文本总表，不加载图片，支持搜索、排序、高亮，适合慢网                          |
-| 作品详情   | 多图切换、分辨率与体积、Pixiv 书签 / 点赞 / 浏览 / 入榜记录、来源链接、作者入口、相关作品      |
-| 搜索       | `Ctrl / Cmd + K` 全局面板；作品 / 作者 / 系列 / 标签 scope；最近搜索、热门标签、热门作者、系列 |
-| 作者与系列 | 作者页含简介（可展开）、Pixiv / Twitter / 个人主页与总作品数；系列页与同系列作者               |
-| 排行榜     | Pixiv 收藏 / 点赞 / 浏览、综合热度、作者榜、系列榜六类；冠军展台 + runner + 行式榜单           |
-| 随机推荐   | 首页 VIIM 随机推荐卡：加权抽取、短历史去重、每日稳定一抽；左下角引路面板                       |
-| 收藏       | 本地收藏、跨标签同步、收藏筛选、图钉置顶、导出 JSON、清空可撤销                                |
-| 外观       | 樱花粉（默认）/ 晴空 / 海盐 / 抹茶 / 暮紫 / 落日 / 墨纸 / 深夜 + 跟随系统；标题/正文 6×6 字体  |
-| 观看       | 全屏灯箱、键盘切换、原图直链、下载密码弹窗（多图自动 ZIP）                                     |
-| 无障碍     | 跳转链接、语义化标题、焦点管理、弹层焦点锁、键盘操作、减少动效、44px 触控区域                  |
-| 性能       | 多尺寸 WebP + `srcset` + LQIP + 主色占位、路由级拆分、图片懒加载、缩放复用已加载图片           |
-| 隐私       | 全站 `noindex, nofollow, noarchive, nosnippet, noimageindex`；robots `Disallow: /`；无 sitemap |
-| 工程       | ESLint、Prettier、vue-tsc、Vitest 覆盖率、CI/CD、CodeQL、Dependabot                            |
+| 模块       | 能力                                                                                            |
+| ---------- | ----------------------------------------------------------------------------------------------- |
+| 画廊       | 瀑布流 / 列表 / 纯文本三视图、系列 / 作者 / 标签筛选、搜索高亮、排序、分页加载                  |
+| 文本目录   | `/catalog` 全量纯文本总表，不加载图片，支持搜索、排序、高亮，适合慢网                           |
+| 作品详情   | 多图切换、分辨率与体积、Pixiv 书签 / 点赞 / 浏览 / 入榜记录、来源链接、作者入口、相关作品       |
+| 搜索       | `Ctrl / Cmd + K` 全局面板；作品 / 作者 / 系列 / 标签 scope；最近搜索、热门标签、热门作者、系列  |
+| 互动       | `?` 快捷键 / 手势帮助；`g` 序列跳转；`t` 主题；作品页 `j/k/f/l/d`；灯箱缩放、平移与手势         |
+| 作者与系列 | 作者页含简介（可展开）、Pixiv / Twitter / 个人主页与 Pixiv 插画数；21 位旧作者完成映射          |
+| 排行榜     | Pixiv 收藏 / 点赞 / 浏览、综合热度、作者榜、系列榜六类；冠军展台 + runner + 行式榜单            |
+| 随机推荐   | 首页 VIIM 随机推荐卡：加权抽取、短历史去重、每日稳定一抽；左下角引路面板                        |
+| 收藏       | 本地收藏、跨标签同步、收藏筛选、图钉置顶、导出 JSON、清空可撤销                                 |
+| 外观       | 樱花粉（默认）/ 晴空 / 海盐 / 抹茶 / 暮紫 / 落日 / 墨纸 / 深夜 + 跟随系统；标题/正文 6×6 字体   |
+| 观看       | 全屏灯箱、键盘 / 手势切换、`+ − 0` / 滚轮 / 双击 / 捏合缩放、原图直链、下载密码弹窗（多图 ZIP） |
+| 移动端     | 底部五点导航、全屏搜索、全宽主题 / 字体面板、筛选两列 + 分段视图、滑动切换与安全区适配          |
+| 无障碍     | 跳转链接、语义化标题、焦点管理、弹层焦点锁、键盘操作、减少动效、44px 触控区域                   |
+| 性能       | 多尺寸 WebP + `srcset` + LQIP + 主色占位、路由级拆分、图片懒加载、缩放复用已加载图片            |
+| 隐私       | 全站 `noindex, nofollow, noarchive, nosnippet, noimageindex`；robots `Disallow: /`；无 sitemap  |
+| 工程       | ESLint、Prettier、vue-tsc、Vitest 覆盖率、CI/CD、CodeQL、Dependabot                             |
 
 ### 页面预览
 
@@ -58,17 +61,21 @@ Pising 最初是 2024 年的一个手写静态网页，后来用 Vue 重写过�
 | ---------------------------------- | ---------------------------------------- | --------------------------------------- |
 | ![默认首页](docs/preview-home.png) | ![主题菜单](docs/preview-theme-menu.png) | ![字体搭配](docs/preview-font-menu.png) |
 
-| 本期精选                                           | 排行榜前三                                   | 作者榜                                        |
-| -------------------------------------------------- | -------------------------------------------- | --------------------------------------------- |
-| ![本期精选](docs/preview-home-spotlight.png)       | ![排行榜前三](docs/preview-ranking-top3.png) | ![作者榜](docs/preview-ranking-authors.png)   |
-| 文本总目录                                         | 全局搜索                                     | VIIM 引路                                     |
-| ![文本总目录](docs/preview-catalog.png)            | ![全局搜索](docs/preview-search.png)         | ![VIIM 引路](docs/preview-mascot.png)         |
-| 作品详情                                           | 作者资料                                     | 我的收藏与置顶                                |
-| ![作品详情](docs/preview-work.png)                 | ![作者资料](docs/preview-author.png)         | ![我的收藏与置顶](docs/preview-favorites.png) |
-| 画廊                                               | 界面与气质                                   | 移动端首页                                    |
-| ![画廊](docs/preview-gallery.png)                  | ![界面与气质](docs/preview-about-design.png) | ![移动端首页](docs/preview-mobile-home.png)   |
-| 移动端文本目录                                     | 深色模式                                     |                                               |
-| ![移动端文本目录](docs/preview-mobile-catalog.png) | ![深色模式](docs/preview-dark.png)           |                                               |
+| 本期精选                                      | 排行榜前三                                         | 作者榜                                           |
+| --------------------------------------------- | -------------------------------------------------- | ------------------------------------------------ |
+| ![本期精选](docs/preview-home-spotlight.png)  | ![排行榜前三](docs/preview-ranking-top3.png)       | ![作者榜](docs/preview-ranking-authors.png)      |
+| 文本总目录                                    | 全局搜索                                           | VIIM 引路                                        |
+| ![文本总目录](docs/preview-catalog.png)       | ![全局搜索](docs/preview-search.png)               | ![VIIM 引路](docs/preview-mascot.png)            |
+| 作品详情                                      | 作者资料                                           | 我的收藏与置顶                                   |
+| ![作品详情](docs/preview-work.png)            | ![作者资料](docs/preview-author.png)               | ![我的收藏与置顶](docs/preview-favorites.png)    |
+| 快捷键与手势                                  | 画廊                                               | 界面与气质                                       |
+| ![快捷键与手势](docs/preview-shortcuts.png)   | ![画廊](docs/preview-gallery.png)                  | ![界面与气质](docs/preview-about-design.png)     |
+| 移动端首页                                    | 移动端画廊                                         | 移动端作品页                                     |
+| ![移动端首页](docs/preview-mobile-home.png)   | ![移动端画廊](docs/preview-mobile-gallery.png)     | ![移动端作品](docs/preview-mobile-work.png)      |
+| 移动端搜索                                    | 移动端文本目录                                     | 深色模式                                         |
+| ![移动端搜索](docs/preview-mobile-search.png) | ![移动端文本目录](docs/preview-mobile-catalog.png) | ![深色模式](docs/preview-dark.png)               |
+| 灯箱（缩放）                                  | 键盘与指尖                                         | 移动端排行榜                                     |
+| ![灯箱](docs/preview-lightbox.png)            | ![键盘与指尖](docs/preview-about-interaction.png)  | ![移动端排行榜](docs/preview-mobile-ranking.png) |
 
 ## 技术栈
 
@@ -137,6 +144,10 @@ npm run preview
 ├─ scripts/
 │  ├─ build-media.py        # 图片管线 + 目录 JSON
 │  ├─ build-brand.py        # 图标、OG、品牌图
+│  ├─ collect-round4.py     # 2 小时 Pixiv 收集：榜单 / 筛选 / WebP / 分批
+│  ├─ import-round4.py      # 批次幂等导入 + 作者资料合并
+│  ├─ merge-legacy-pixiv.py # 旧作品图像核验后的来源回填
+│  ├─ enrich-pixiv.py       # 刷新书签 / 点赞 / 浏览与 syncedAt
 │  ├─ postbuild.mjs         # 404、robots（noindex）、资源完整性
 │  └─ source/               # 作者元数据与品牌源文件
 ├─ src/
@@ -168,7 +179,7 @@ python scripts/build-media.py
 
 脚本会：
 
-1. 校验作品与图片数量（当前 166 幅 / 194 张）；
+1. 校验作品与图片数量（当前 238 幅 / 275 张）；
 2. 为每张图生成 480 / 960 / 1600 / 2400（按原图宽度裁剪）的 WebP；
 3. 生成 24px LQIP（内联 data URI）与主色；
 4. 写入 `src/data/artworks.json`、`authors.json`、`series.json`、`stats.json`；
@@ -182,6 +193,38 @@ python scripts/build-media.py --source path/to/legacy-picture
 ```
 
 完整字段、命名规则与新增作品流程见 [docs/content.md](docs/content.md)。
+
+### 第四轮 Pixiv 收集
+
+```bash
+# 1) 2 小时收集：12 个月榜 + 周 / 日 / 新人榜 + 高人气标签；3 批、72 幅
+python scripts/collect-round4.py --hours 2
+
+# 2) 批次就绪后导入；可反复运行（幂等）
+python scripts/import-round4.py
+
+# 3) 旧作品来源图片核验后回填（43 幅）
+python scripts/merge-legacy-pixiv.py
+
+# 4) 刷新全部 Pixiv 数据与 syncedAt，再重建派生图 / JSON
+python scripts/enrich-pixiv.py
+python scripts/build-media.py
+```
+
+`collect-round4.py` 会自动切换到带 Pillow 的 DSH Python 运行时，不修改系统 Python；`build-media.py` 需要带 Pillow 的 Python（本机系统 `python` 缺少 Pillow 时可使用 DSH 自带运行时）。收集 / 核验的候选池、证据与限制见 [docs/pixiv-collection.md](docs/pixiv-collection.md)。
+
+## 键盘与手势
+
+按 **`?`** 可以随时打开完整的快捷键与手势面板（页脚和关于页也有入口）。
+
+| 范围   | 操作                                                                               |
+| ------ | ---------------------------------------------------------------------------------- |
+| 全局   | `Ctrl / Cmd + K` 搜索；`?` 帮助；`g` 后接 `h/g/r/c/f/a` 跳转；`t` / `Shift+T` 主题 |
+| 作品页 | `j` / `k` 相邻作品；`[` / `]` 或方向键切换图片；`f` 收藏；`l` 灯箱；`d` 下载       |
+| 灯箱   | 方向键切换；`+` / `=`、`-`、`0` 缩放与重置；滚轮缩放；放大后拖动                   |
+| 移动端 | 底部导航；作品 / 排行左右滑动；灯箱左右滑动、下滑关闭、双击 / 捏合放大、拖动       |
+
+输入框、下拉、可编辑区域与弹层打开时，除搜索外不会触发快捷键。实现与交互细节见 [docs/design.md](docs/design.md)。
 
 ## 部署到 GitHub Pages
 
@@ -200,11 +243,11 @@ python scripts/build-media.py --source path/to/legacy-picture
 npm run verify
 ```
 
-当前覆盖：198 个测试，语句 / 行覆盖率约 96.3%，分支约 85.8%，函数约 84.8%。覆盖率门槛写在 `vitest.config.ts`，CI 会强制检查。
+当前覆盖：52 个测试文件、294 个测试；语句 / 行覆盖率 97.52%，分支 87.23%，函数 89.78%。覆盖率门槛写在 `vitest.config.ts`，CI 会强制检查。
 
 测试覆盖：
 
-- 目录完整性（166 幅 / 194 张 / 文件存在 / 尺寸与来源）；
+- 目录完整性（238 幅 / 275 张 / 文件存在 / 尺寸与来源）；
 - 搜索、筛选、排序、URL 参数往返；
 - 收藏、主题（含樱花粉）、搜索面板、Toast、滚动锁、焦点陷阱、页面 Meta；
 - 卡片、图片、筛选栏、搜索面板、灯箱、下载弹窗、页头页脚；
@@ -230,7 +273,9 @@ npm run verify
 - `python scripts/enrich-pixiv.py` 可刷新现有 Pixiv 作品的实际数据（需要 Clash 本地代理）；
 - 新导入的原图会经 `python scripts/compress-new-originals.py` 转为高质量 WebP（最长边 3200px），避免仓库被超大 PNG 撑大；
 - 作品详情与作者页会展示 Pixiv 来源链接、书签 / 点赞 / 浏览、入榜记录与作者简介；
-- 本轮 90 件候选的端点、筛选规则、质量门槛与限制见 [docs/pixiv-collection.md](docs/pixiv-collection.md)。
+- 第四轮 72 件候选的端点、筛选规则、质量门槛、殿堂经典比例与限制见 [docs/pixiv-collection.md](docs/pixiv-collection.md)；
+- 43 幅旧作通过图像相似度（0.9996–1.0）回填来源；3 幅因失效 / 无法匹配保持原样；证据在 `scripts/source/pixiv-legacy-matches.json`；
+- 所有作者都补齐了 Pixiv 映射与 `refreshedAt`；作者页展示简介、外部链接、Pixiv 插画数与资料更新时间。
 
 ## 致谢与版权
 

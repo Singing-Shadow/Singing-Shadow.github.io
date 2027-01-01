@@ -1,15 +1,16 @@
-import { mount } from '@vue/test-utils'
+import { flushPromises } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import ThemeSwitcher from '@/components/ThemeSwitcher.vue'
 import { resetThemeForTests, useTheme } from '@/composables/useTheme'
+import { mountWithRouter } from '@/test/router'
 
 describe('ThemeSwitcher', () => {
   beforeEach(() => resetThemeForTests())
 
   it('opens the theme menu and lists all themes plus system', async () => {
-    const wrapper = mount(ThemeSwitcher, { attachTo: document.body })
+    const { wrapper } = await mountWithRouter(ThemeSwitcher)
     const button = wrapper.get('.theme-switcher')
     expect(button.attributes('aria-expanded')).toBe('false')
     await button.trigger('click')
@@ -22,7 +23,7 @@ describe('ThemeSwitcher', () => {
   })
 
   it('switches palettes and persists the selection', async () => {
-    const wrapper = mount(ThemeSwitcher, { attachTo: document.body })
+    const { wrapper } = await mountWithRouter(ThemeSwitcher)
     await wrapper.get('.theme-switcher').trigger('click')
     const ocean = wrapper
       .findAll('.theme-menu__option')
@@ -35,7 +36,7 @@ describe('ThemeSwitcher', () => {
   })
 
   it('switches back to the default sakura theme', async () => {
-    const wrapper = mount(ThemeSwitcher, { attachTo: document.body })
+    const { wrapper } = await mountWithRouter(ThemeSwitcher)
     await wrapper.get('.theme-switcher').trigger('click')
     const sakura = wrapper
       .findAll('.theme-menu__option')
@@ -47,10 +48,19 @@ describe('ThemeSwitcher', () => {
   })
 
   it('closes with Escape', async () => {
-    const wrapper = mount(ThemeSwitcher, { attachTo: document.body })
+    const { wrapper } = await mountWithRouter(ThemeSwitcher)
     await wrapper.get('.theme-switcher').trigger('click')
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
     await nextTick()
+    expect(wrapper.find('.theme-menu').exists()).toBe(false)
+  })
+
+  it('closes when the route changes', async () => {
+    const { wrapper, router } = await mountWithRouter(ThemeSwitcher, { route: '/' })
+    await wrapper.get('.theme-switcher').trigger('click')
+    expect(wrapper.find('.theme-menu').exists()).toBe(true)
+    await router.push('/gallery')
+    await flushPromises()
     expect(wrapper.find('.theme-menu').exists()).toBe(false)
   })
 })

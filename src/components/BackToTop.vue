@@ -60,4 +60,13 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
   color: var(--brand-ink);
   transform: translateY(-2px);
 }
+
+@media (max-width: 900px) {
+  .back-to-top {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: calc(var(--tabbar-clearance, 0px) + 14px + env(safe-area-inset-bottom));
+    width: 46px;
+    height: 46px;
+  }
+}
 </style>

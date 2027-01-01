@@ -26,6 +26,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body::before {
@@ -66,6 +67,11 @@ select,
 textarea {
   font: inherit;
   color: inherit;
+}
+
+button,
+a {
+  touch-action: manipulation;
 }
 
 button {
@@ -498,6 +504,20 @@ mark {
   .section {
     padding-block: 56px;
   }
+
+  .btn--sm {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --tabbar-clearance: 78px;
+  }
+
+  .chip {
+    min-height: 38px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -520,6 +540,7 @@ mark {
   :root {
     --header-height: 56px;
     --gutter: clamp(16px, 3vw, 36px);
+    --tabbar-clearance: 60px;
   }
 
   .section {

@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { ChevronLeft, ChevronRight, ExternalLink, X } from '@lucide/vue'
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { ChevronLeft, ChevronRight, ExternalLink, Minus, Plus, X } from '@lucide/vue'
+import { computed, onBeforeUnmount, ref, watch, type CSSProperties } from 'vue'
 
 import ArtworkImage from '@/components/ArtworkImage.vue'
 import { useBodyScrollLock } from '@/composables/useBodyScrollLock'
 import { useFocusTrap } from '@/composables/useFocusTrap'
+import { usePinchZoom } from '@/composables/usePinchZoom'
+import { useSearchPalette } from '@/composables/useSearchPalette'
 import type { ArtworkImage as ArtworkImageType } from '@/data/types'
 import { assetUrl } from '@/lib/asset'
 
@@ -21,43 +23,121 @@ const emit = defineEmits<{
 }>()
 
 const container = ref<HTMLElement | null>(null)
+/** The clipping viewport (also the pointer / wheel gesture surface). */
+const viewport = ref<HTMLElement | null>(null)
+/** The transformed wrapper around ArtworkImage — never the image itself. */
+const canvas = ref<HTMLElement | null>(null)
+const search = useSearchPalette()
+
 const active = computed(() => props.open)
+/**
+ * The search palette may open above the lightbox (Ctrl/Cmd+K). While it is
+ * open, the lightbox's focus trap steps aside so Escape only closes search;
+ * it re-arms as soon as the palette closes.
+ */
+const trapping = computed(() => props.open && !search.isOpen.value)
+
 const current = computed(() => props.images[props.index] ?? props.images[0])
 const multiple = computed(() => props.images.length > 1)
 const originalUrl = computed(() => (current.value ? assetUrl(current.value.original) : ''))
 
+const zoom = usePinchZoom(viewport, canvas, {
+  onSwipe: (direction) => {
+    if (direction === 'next') step(1)
+    else step(-1)
+  },
+  onDismiss: () => close(),
+})
+const {
+  transform,
+  percent,
+  isZoomed,
+  canZoomIn,
+  canZoomOut,
+  gesturing,
+  zoomIn,
+  zoomOut,
+  reset: resetZoom,
+} = zoom
+
+const canvasStyle = computed(
+  () =>
+    ({
+      '--lightbox-ratio': current.value ? current.value.width / current.value.height : 1.5,
+      transform: transform.value,
+    }) as CSSProperties,
+)
+
 useBodyScrollLock(active)
-useFocusTrap(container, active, () => emit('close'))
+useFocusTrap(container, trapping, close)
 
 function close(): void {
+  // Whatever happens next (button, Esc, swipe down, backdrop), a reopened
+  // lightbox always starts at 1×.
+  resetZoom()
   emit('close')
 }
 
 function step(delta: number): void {
   if (!multiple.value) return
+  // A different image always starts at 1×, even before the parent updates index.
+  resetZoom()
   const length = props.images.length
   const next = (props.index + delta + length) % length
   emit('update:index', next)
 }
 
 function onKeydown(event: KeyboardEvent): void {
-  if (!props.open) return
-  if (event.key === 'ArrowLeft') {
-    event.preventDefault()
-    step(-1)
-  } else if (event.key === 'ArrowRight') {
-    event.preventDefault()
-    step(1)
+  if (!props.open || search.isOpen.value) return
+  // Never steal browser zoom or other Ctrl/Cmd/Alt chords.
+  if (event.ctrlKey || event.metaKey || event.altKey) return
+  switch (event.key) {
+    case 'ArrowLeft':
+      event.preventDefault()
+      step(-1)
+      break
+    case 'ArrowRight':
+      event.preventDefault()
+      step(1)
+      break
+    case '+':
+    case '=':
+      event.preventDefault()
+      zoomIn()
+      break
+    case '-':
+    case '_':
+      event.preventDefault()
+      zoomOut()
+      break
+    case '0':
+      event.preventDefault()
+      resetZoom()
+      break
+    default:
+      break
   }
 }
 
 watch(
   () => props.open,
   (open) => {
-    if (open) window.addEventListener('keydown', onKeydown)
-    else window.removeEventListener('keydown', onKeydown)
+    if (open) {
+      resetZoom()
+      window.addEventListener('keydown', onKeydown)
+    } else {
+      window.removeEventListener('keydown', onKeydown)
+      resetZoom()
+    }
   },
   { immediate: true },
+)
+
+// The parent can change the image (thumbnails, other controls) without going
+// through `step()`, so reset on any index change too.
+watch(
+  () => props.index,
+  () => resetZoom(),
 )
 
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
@@ -113,15 +193,33 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
               <ChevronLeft :size="22" aria-hidden="true" />
             </button>
 
-            <div class="lightbox__image">
-              <ArtworkImage
-                :key="`${current.original}-${index}`"
-                :image="current"
-                :alt="`${title} 第 ${index + 1} 张`"
-                sizes="90vw"
-                fit="contain"
-                eager
-              />
+            <div
+              ref="viewport"
+              class="lightbox__image"
+              :class="{ 'is-zoomed': isZoomed, 'is-gesturing': gesturing }"
+              @pointerdown="zoom.onPointerDown"
+              @pointermove="zoom.onPointerMove"
+              @pointerup="zoom.onPointerUp"
+              @pointercancel="zoom.onPointerCancel"
+              @wheel="zoom.onWheel"
+              @dblclick="zoom.onDblclick"
+              @dragstart.prevent
+            >
+              <div
+                ref="canvas"
+                class="lightbox__canvas"
+                :class="{ 'is-gesturing': gesturing }"
+                :style="canvasStyle"
+              >
+                <ArtworkImage
+                  :key="`${current.original}-${index}`"
+                  :image="current"
+                  :alt="`${title} 第 ${index + 1} 张`"
+                  sizes="90vw"
+                  fit="contain"
+                  eager
+                />
+              </div>
             </div>
 
             <button
@@ -136,11 +234,54 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
           </div>
 
           <footer class="lightbox__footer">
-            <span>{{ current.width }} × {{ current.height }}</span>
-            <span v-if="multiple">← → 切换 · Esc 关闭</span>
-            <span v-else>Esc 关闭</span>
+            <span class="lightbox__dims">{{ current.width }} × {{ current.height }}</span>
+
+            <div class="lightbox__zoom" role="group" aria-label="缩放控制">
+              <button
+                type="button"
+                class="lightbox__zoom-btn"
+                aria-label="缩小"
+                title="缩小（-）"
+                :disabled="!canZoomOut"
+                @click="zoomOut()"
+              >
+                <Minus :size="15" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                class="lightbox__zoom-value"
+                :class="{ 'is-zoomed': isZoomed }"
+                :aria-label="`重置缩放，当前 ${percent}%`"
+                title="重置缩放（0）"
+                @click="resetZoom()"
+              >
+                {{ percent }}%
+              </button>
+              <button
+                type="button"
+                class="lightbox__zoom-btn"
+                aria-label="放大"
+                title="放大（+）"
+                :disabled="!canZoomIn"
+                @click="zoomIn()"
+              >
+                <Plus :size="15" aria-hidden="true" />
+              </button>
+            </div>
+
+            <span class="lightbox__hint lightbox__hint--desktop">
+              <template v-if="multiple">← → 切换 · </template>+ − 0 缩放 · Esc 关闭
+            </span>
+            <span class="lightbox__hint lightbox__hint--touch">
+              <template v-if="multiple">滑动切换 · </template>双击缩放 · 下滑关闭
+            </span>
+
             <a :href="originalUrl" target="_blank" rel="noopener noreferrer">查看原图</a>
           </footer>
+
+          <p class="sr-only" aria-live="polite">
+            {{ isZoomed ? `已放大至 ${percent}%` : '已恢复原始大小' }}
+          </p>
         </section>
       </div>
     </Transition>
@@ -151,11 +292,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 .lightbox {
   position: fixed;
   inset: 0;
-  z-index: 260;
+  /* Above the header / mobile tab bar, below the search palette (250), the
+     download dialog (270) and the shortcut help (290). */
+  z-index: 240;
   display: flex;
   align-items: stretch;
   justify-content: center;
   padding: clamp(0px, 2vw, 24px);
+  overscroll-behavior: contain;
   background: rgba(7, 10, 14, 0.9);
   backdrop-filter: blur(10px);
 }
@@ -231,23 +375,61 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 }
 
 .lightbox__image {
+  position: relative;
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: center;
   width: 100%;
   height: 100%;
+  min-width: 0;
   overflow: hidden;
+  cursor: zoom-in;
+  /* The lightbox owns every touch gesture on the stage: pinch, pan, swipe. */
+  touch-action: none;
+  overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.lightbox__image :deep(.artwork-image) {
-  width: auto;
+.lightbox__image.is-zoomed {
+  cursor: grab;
+}
+
+.lightbox__image.is-gesturing {
+  cursor: grabbing;
+}
+
+.lightbox__canvas {
+  /* Leave room for the header + footer + overlay padding so the fitted image is
+     never clipped by the stage's overflow: hidden. */
+  --lightbox-max-height: calc(100vh - 200px);
+  --lightbox-max-height: calc(100dvh - 200px);
+  position: relative;
+  flex: none;
+  width: min(100%, calc(var(--lightbox-max-height) * var(--lightbox-ratio, 1.5)));
   max-width: 100%;
-  height: auto;
-  max-height: calc(100dvh - 150px);
+  aspect-ratio: var(--lightbox-ratio, 1.5);
+  transform-origin: center center;
+  transition: transform 0.24s var(--ease);
+}
+
+.lightbox__canvas.is-gesturing {
+  transition: none;
+}
+
+/* ArtworkImage fills the ratio-correct wrapper; the wrapper (not the <img>)
+   carries the zoom transform. */
+.lightbox__canvas :deep(.artwork-image) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto !important;
   background: transparent;
 }
 
-.lightbox__image :deep(.artwork-image__img) {
+.lightbox__canvas :deep(.artwork-image__img) {
   object-fit: contain;
 }
 
@@ -284,11 +466,84 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
 .lightbox__footer {
   display: flex;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 10px 18px;
   align-items: center;
   padding: 10px 6px max(14px, env(safe-area-inset-bottom));
   font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.lightbox__dims {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lightbox__zoom {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(10px);
+}
+
+.lightbox__zoom-btn {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  color: rgba(255, 255, 255, 0.82);
+  border-radius: 50%;
+  place-items: center;
+  transition:
+    color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    opacity 0.2s var(--ease);
+}
+
+.lightbox__zoom-btn:hover:not(:disabled) {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.lightbox__zoom-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.32;
+}
+
+.lightbox__zoom-value {
+  min-width: 54px;
+  height: 30px;
+  padding: 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.72);
+  border-radius: var(--radius-full);
+  transition:
+    color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+
+.lightbox__zoom-value:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.lightbox__zoom-value.is-zoomed {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.lightbox__hint {
   color: rgba(255, 255, 255, 0.5);
+}
+
+.lightbox__hint--touch {
+  display: none;
 }
 
 .lightbox__footer a {
@@ -296,6 +551,26 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   color: rgba(255, 255, 255, 0.75);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .lightbox__hint--desktop {
+    display: none;
+  }
+
+  .lightbox__hint--touch {
+    display: inline;
+  }
+}
+
+/* On a dark backdrop the brand-coloured global focus ring is too dim. */
+.lightbox__tool:focus-visible,
+.lightbox__nav:focus-visible,
+.lightbox__zoom-btn:focus-visible,
+.lightbox__zoom-value:focus-visible,
+.lightbox__footer a:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.88);
+  outline-offset: 2px;
 }
 
 .lightbox-enter-active,
@@ -322,13 +597,47 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     height: 40px;
   }
 
-  .lightbox__image :deep(.artwork-image) {
-    max-height: calc(100dvh - 180px);
+  .lightbox__canvas {
+    --lightbox-max-height: calc(100vh - 220px);
+    --lightbox-max-height: calc(100dvh - 220px);
   }
 
   .lightbox__footer {
-    flex-wrap: wrap;
-    gap: 6px 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    align-items: center;
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  .lightbox__dims {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .lightbox__zoom {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .lightbox__hint {
+    grid-row: 2;
+    grid-column: 1;
+    align-self: center;
+  }
+
+  .lightbox__footer a {
+    grid-row: 2;
+    grid-column: 2;
+    justify-self: end;
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox__canvas {
+    transition: none;
   }
 }
 </style>

@@ -1,106 +1,139 @@
-# Pixiv 收藏与数据维护（第三轮）
+# Pixiv 收藏与数据维护（第四轮）
 
-第三轮的核心目标不是“再多收几张”，而是把收藏从“按作者扩展”升级为**按质量与数据筛选**：
-优先 Pixiv 日 / 周 / 月榜与高人气标签，逐件读取详情数据，再决定是否收入。
+第四轮的目标是**把质量再往上提一档，并把“数据”补成可以长期维护的档案**：
 
-## 1. 数据来源
+- 以 2026 年 12 个月榜作为“年度榜”的代理，补充近期周 / 日 / 新人榜，另从高人气标签的永久殿堂池收入 24 幅历年经典；
+- 72 幅新作分 3 批交付，收集任务从 03:24 持续运行到 05:24（至少 2 小时），期间持续刷新榜单、补充 alternates 与心跳；
+- 为 46 幅缺少来源的旧作做图像级核验，43 幅补上真实 Pixiv 数据；21 位旧作者完成账号映射；
+- 所有有来源的作品统一记录书签 / 点赞 / 浏览 / 发布时间 / 页数 / 来源记录 / 数据更新时间。
 
-### 1.1 榜单
+## 1. 本轮结果
 
-可用端点为：
+| 批次 | IDs     | 来源                              | 数量 / 页数 | 书签 min / median / max    | 点赞 min / median / max   | 作者                                      |
+| ---- | ------- | --------------------------------- | ----------- | -------------------------- | ------------------------- | ----------------------------------------- |
+| 1    | 206–229 | 高人气标签 permanent（12 个标签） | 24 / 26     | 70,889 / 119,496 / 703,774 | 57,303 / 86,565 / 258,733 | 21（16 新 + 5 已有）                      |
+| 2    | 230–253 | 2026 monthly 23 + daily 1         | 24 / 26     | 13,879 / 16,234 / 26,578   | 8,841 / 10,524 / 16,868   | 23（14 新 + 9 已有）                      |
+| 3    | 254–277 | 2026 monthly 24                   | 24 / 29     | 9,618 / 11,339 / 14,288    | 6,020 / 7,829 / 9,546     | 23（3 幅 pximg 失败后同 ID 替补）         |
+| 合计 | 206–277 | 经典 24 + 2026 年 48              | 72 / 81     | 9,618 / 16,234 / 703,774   | 6,020 / 10,524 / 258,733  | 66（45 新 + 21 已有；49 / 72 新作者作品） |
+
+三批都遵循同一条底线：**来源正确、图片可下载、内容安全、不重复**。72 幅全部满足最严 Tier A（书签 ≥6000、点赞 ≥3500、长边 ≥1400、页数 ≤3），没有启用降级档；全部 72 个 `illustId` 与原始 166 幅零重合，作者 ≤2 幅，VOCALOID 3 幅。收集从 03:24:02 运行到 05:25:29，共 **121 分 27 秒**，`complete=true`、`validation.ok=true`、`blockEvents=0`。
+
+最终仓库规模：**238 幅 / 275 张 / 161 位作者 / 29 个系列**；`stats.json` 中书签 6,302,680、点赞 4,436,097、浏览 41,478,190；235 / 238 幅有实际 Pixiv 数据。完整时间线、来源与失败替补见 [pixiv-collection-report.md](pixiv-collection-report.md)。
+
+机器可读的完整结果归档在 `scripts/source/collection-summary-round4.json`（72 条、来源 / 年份 / 经典清单 / 批次统计 / 失败记录）；作者研究与刷新明细在 `author-research-round4.json` / `author-refresh-round4.json`。
+
+## 2. 数据来源
+
+### 2.1 榜单
+
+可用端点：
 
 ```text
 https://www.pixiv.net/ranking.php?mode=daily|weekly|monthly|rookie&content=illust&p=1&format=json
 ```
 
-- 每页 50 条；`daily` / `weekly` 共 500 条，`monthly` 240 条，`rookie` 300 条；`date=YYYYMMDD` 可指定日期。
-- 旧的 `/ajax/ranking/illust` 入口目前全部 404。
-- 榜单里的 `rating_count` **不是**收藏数，不能直接用来排序；本轮一律以详情接口的 `bookmarkCount` / `likeCount` / `viewCount` 为准。
+- 每页 50 条；`date=YYYYMMDD` 可指定日期。月榜使用 2026 年 1–12 月的月末日期，共 24 页（每月 2 页）。
+- 周榜 4 期、日榜 7 天、新人榜 3 期，共 38 个榜单页、1,931 个去重候选。
+- **年榜不可用**：2026-12-31 实测 `mode=annual`、`mode=yearly`、带 `year=` 的变体都返回 404；因此用 12 个月榜的并集作为年度代理。页面与文档都称其为“年度月榜”，不冒充官方年榜。
+- 旧的 `/ajax/ranking/illust` 入口仍不可用；榜单中的 `rating_count` 不是收藏数，一律以详情接口为准。
 
-### 1.2 高人气标签
+### 2.2 高人气标签与殿堂池
 
-搜索端点：
+- 标签搜索：`/ajax/search/artworks/{word}`，匿名结果没有可靠收藏排序；读取 `body.popular.permanent` 与 `body.popular.recent` 作为高人气候选。
+- `permanent` 是历年殿堂级旧作（2011–2022，书签 3.4 万–70 万），质量信号极强但年份跨度大。本轮把它**只用于第 1 批的 24 幅**（用户确认 B 方案：质量优先，年度与经典兼得）；第 2、3 批只从 2026 月 / 周 / 日 / 新人榜选，`permanent` 仅作极端兜底并会在 summary 中标注。
+- 标签源用于 batch1 的 12 个标签：オリジナル、原神、アークナイツ、VOCALOID、Fate、ホロライブ、鬼滅の刃、ウマ娘プリティーダービー、アイドルマスター、東方Project、にじさんじ、チェンソーマン。
 
-```text
-https://www.pixiv.net/ajax/search/artworks/{word}?word=...&s_mode=s_tag&type=all&lang=zh
-```
+### 2.3 详情与作者
 
-- 必须用 `s_mode=s_tag` 做标签精确搜索；多词用 `s_tc` 往往返回 0。
-- 使用 `Arcaea10000users入り`、`東方Project10000users入り`、`ポケモン10000users入り`、`崩壊：スターレイル10000users入り`、`推しの子10000users入り`、`四月は君の嘘10000users入り`、`らき☆すた10000users入り`、`オリジナル10000users入り` 等。
-- `初音ミク10000users入り` / `初音ミク1000users入り` 并不存在，因此改为扫描 `10000users入り` 后按 `初音ミク` 标签过滤；Miku 最终硬上限 6 件。
-- 搜索列表的 `bookmarkData` 常为 `null`，仍需逐件请求详情。
+- 详情：`/ajax/illust/{id}?lang=zh` → `bookmarkCount` / `likeCount` / `viewCount` / `aiType` / `xRestrict` / `illustType` / `sl` / `pageCount` / `createDate` / `urls.original` / `userId` / `tags.tags`。
+- 作者：`/ajax/user/{uid}?full=1&lang=zh` → `name`、`comment`、`webpage`、`social.twitter.url`；`/ajax/user/{uid}/profile/all?lang=zh` → `totalIllusts = len(illusts)`（第三轮语义，不含漫画 / 小说）。
+- 旧作图像核验另用到 Pixiv 的 `s_tc` 标题搜索、作者目录与 navirank / bobopic 历史缓存（见第 5 节）。
 
-### 1.3 作者资料
+## 3. 筛选规则
 
-- `GET /ajax/user/{uid}?full=1&lang=zh`：`comment`（简介）、`webpage`、`social.twitter.url`；
-- `GET /ajax/user/{uid}/profile/all?lang=zh`：全量作品 ID，可用 `len(illusts)` 推导 `totalIllusts`；
-- `/ajax/user/{uid}/profile?lang=zh` 已 404；`/profile/top` 不含简介与社交链接。
+### 3.1 硬条件
 
-## 2. 筛选规则
+1. `xRestrict == 0`、`illustType == 0`、`aiType != 2`；
+2. `sl <= 2` 且 `urls.original` 非空（匿名可下载；大量高书签擦边作品 `sl >= 4`、`urls.original=null`，全部排除）；
+3. 榜单 `illust_content_type.sexual / grotesque / violent` 均为 false，并做违禁标签二次过滤；
+4. 长边 ≥ 1400px；页数 1–3（4 页只在低优先级兜底时允许）；
+5. 排除原始 166 幅的 `illustId`，并排除与无来源旧作相同 `title + author` 的候选；
+6. 同一作者最多 2 幅（已有作者正常档 ≤1）；VOCALOID / 初音未来最多 8 幅；新作者加权 +400。
 
-1. **硬条件**：`xRestrict == 0`、`illustType == 0`、`aiType != 2` 且标签不含 AI 生成提示、`pageCount <= 3`、长边 ≥ 1400px、非 unlisted / masked。
-2. **质量门槛**：`bookmarks >= 1500` 且 `likes >= 1000`。最终入选 90 件：书签 1,565–31,565（中位 11,582），点赞 1,117–24,548（中位 7,890）。
-3. **内容软约束**：在非 R-18 的前提下，对含强性暗示标签的高人气候选跳过；轻度标签保留并记录，供二次筛选。
-4. **去重**：排除现有目录的 illustId、作者与同名标题；本轮新增作者全部为新作者。
-5. **多样性**：同一作者最多 2 件，优先每位 1 件；Miku 最多 6 件。
-6. **入榜优先**：42 件来自日（8）/ 周（14）/ 月（20）榜，其余来自标签搜索；榜单来源写入 `pixiv.rankingSource`。
+原始 166 幅的排除集从 git HEAD 冻结为 `round4-work/baseline-existing.json`，避免 `batch1` 导入后改变后续批次的“已有作品 / 已有作者”口径。
 
-## 3. 分类
+### 3.2 质量排序
 
-本轮 90 件的分类分配：
+候选分数综合实际书签、点赞、来源权重（月榜 / 周榜 / 日榜 / 新人 / 标签）与新作者偏好；详情未拉取的一律不参与排序。门槛按 A→G 逐级放宽（6000/3500 → 4500/3000 → 3500/2500 → 2500/1800 → 1500/1200 → 800/600 → 300/200），实际入选分布见 summary。
 
-| 分类             | 数量 | 分类         | 数量 |
-| ---------------- | ---- | ------------ | ---- |
-| 原创             | 12   | Blue Archive | 11   |
-| 崩坏：星穹铁道   | 10   | 原神         | 7    |
-| Arcaea           | 6    | 初音ミク     | 6    |
-| 推しの子         | 6    | 东方Project  | 5    |
-| Pokemon          | 4    | 四月は君の嘘 | 4    |
-| Fate/Grand Order | 3    | 明日方舟     | 2    |
-| らき☆すた        | 2    | 其他         | 12   |
+### 3.3 三批的差异化策略
 
-- 原有 10 个系列全部保留；新增 `初音ミク`、`Blue Archive`、`原神`、`Fate/Grand Order`、`明日方舟`、`其他`。
-- `けいおん!` 与 `Charlotte` 没有 10000 / 5000 / 1000users入り 标签，基础标签下最高书签分别只有 58 / 57，未达到质量门槛，因此本轮没有新增。
-- Miku 共 6 件新增（另有上一轮已有的 1 件生日图），整体占比约 4%，不会喧宾夺主。
+- **第 1 批（206–229）**：高人气标签永久殿堂池，24 幅 / 26 张图（1 幅 3 页）。书签 70,889–703,774，点赞 57,303–258,733；21 位作者（16 位新作者 + 5 位已有作者 Rella、torino、絆、藤ちょこ、日下氏），17 / 24 来自新作者。年份 2011–2022（2021 年 13 幅），全部为经典高书签作品；来源记录标为「高人气标签 · 殿堂：…」。
+- **第 2 批（230–253）**：2026 月榜（23）+ 日榜（1）；24 幅全部为 2026 榜源，书签 13,879–26,578（中位 16,234），点赞 8,841–16,868；23 位作者（14 位新作者；15/24 幅来自新作者）；无 tag recent / permanent。含 4 幅月榜 #1、4 幅月榜 #2，另有 2 幅多页作品。
+- **第 3 批（254–277）**：2026 月榜 24 幅；书签 9,618–14,288（中位 11,339），点赞 6,020–9,546；23 位作者；29 页（1 幅 3 页、3 幅 2 页、20 幅单页）；无 tag recent / permanent。3 幅因 pximg 返回截断图片失败，按同 ID 用 2026 月榜替补（#255→140549130、#264→143062130、#272→140570627），失败记录保留在 `collector-summary.json.failures`。
+- 经典池出现 70 万书签的 Hiten《❀❀❀》，会显著抬高排行榜头部；这是有意的“质量锚点”，不是 2026 年新作。页面通过来源记录明确区分。
 
-## 4. 写入的数据
+## 4. 作者资料
 
-每个新作品在 `artworks.meta.json` 中记录：
+- 原有 95 位作者全部刷新：95/95 成功，简介 / Twitter / 主页 / 插画数均保留旧值并更新；`refreshedAt = 2027-01-02`。
+- 21 位旧作者全部确认 Pixiv 账号：Mika Pikazo、杏飴、potg（ぴおてぐ）、白夜ReKi、米山舞、そんぶん、TM、Zichuan、ききのき、九條、美和野らぐ、CAISENA、Uroam、orz、にじはしそら🐧、雪降つゆ、Mohu Tando、ayu🐟、kouya、村カルキ、金涛。证据（名称、简介、Twitter、历史作品标题 / 标签 / 尺寸）归档在 `scripts/source/author-research-round4.json`（刷新明细在 `author-refresh-round4.json`）。
+- 原有 116 位作者全部有 Pixiv 映射，并随新作扩展到 **161 位**：全部有 Pixiv 主页、插画数与 `refreshedAt`；bio 150、Twitter 139、个人主页 82。新批次 66 位作者（45 位新作者 + 21 位已有作者）全部补齐资料。
+- `totalIllusts` 仍为 `len(illusts)`，UI 写作「Pixiv 插画」，避免把漫画 / 小说算进去。`refreshedAt` 输出为 `profileUpdatedAt`，作者页显示“资料更新于 2027-01-02”。
+- 风险项已人工复核：雪降つゆ、kouya 当前作品不可见（历史索引确认）；ayu🐟 现存仅 2 件；金涛 1 件、九條 5 件；账号映射有交叉证据，旧作匹配另有图像校验。
 
-| 字段                                     | 说明                                        |
-| ---------------------------------------- | ------------------------------------------- |
-| `name` / `author` / `category` / `label` | 标题、作者、系列与标签                      |
-| `pixiv.illustId` / `url`                 | 作品来源与链接                              |
-| `pixiv.authorId` / `authorUrl`           | 作者 Pixiv ID 与主页                        |
-| `pixiv.bookmarks` / `likes` / `views`    | 抓取时点的实际数据                          |
-| `pixiv.createDate` / `pageCount`         | 发布日期与页数                              |
-| `pixiv.rankingSource`                    | 如 `weekly #3 (2026-12-13)`，没有入榜则为空 |
+## 5. 旧作品来源回填
 
-`build-media.py` 会把这些字段写入 `artworks.json`，并汇总为：
+46 幅无 `pixiv` 的旧作中：
 
-- `authors.json`：每位作者的作品数、最高热度、书签 / 点赞 / 浏览合计、简介、外部链接、Pixiv 作品总数；
-- `series.json`：每个系列的计数、书签 / 点赞 / 浏览合计与代表作者；
-- `stats.json`：`bookmarks` / `likes` / `views` / `withPixiv` 等总量。
+| 结果                                  | 数量 | 处理                                         |
+| ------------------------------------- | ---- | -------------------------------------------- |
+| 图像级 high                           | 42   | 40 幅写入（5、55 的 Pixiv 页面已失效，跳过） |
+| review（p0 完全一致、Pixiv 现为多页） | 3    | 4、13、15 只补元数据，不替换旧图             |
+| unmatched                             | 1    | 56（ayu🐟《親愛なるキミ》）保持无来源        |
 
-## 5. 图片处理
+- 最终 **43 幅**旧作补上 Pixiv 数据，仅 5、55、56 仍无来源。
+- 验证方法：标题 / 作者候选 → 下载 Pixiv p0 缩略图 → 与本地 1600px 封面做 64×64 灰度直接缩放相关、中心裁切相关、32×32 RGB 相关与宽高比差；45 幅找到的封面相似度为 **0.9996–1.0000**，同作者次优候选最高 0.59，不存在模糊边界。
+- 页数差异：4→93413312 现 4 页、13→101733334 现 2 页、15→104876902 现 3 页，旧归档仅首图；不补齐旧图，只补元数据。
+- 跳过：5→89952677（navirank 图相似度 1.0，但现页面 404、标题/标签有差异）、55→119902383（图相似度 0.9997，但现页面 404）、56（未找到）。
+- 证据文件：`scripts/source/pixiv-legacy-matches.json`；原始相似度矩阵与缓存位于临时目录 `round4-work/legacy-*.json`（不提交）。
+- 逐幅核对表与备注见 [pixiv-legacy-verification.md](pixiv-legacy-verification.md)。
 
-- 原图下载后统一转为 WebP：最长边 3200px、质量 90；单页 / 多页分别命名 `<id>.webp`、`<id>-<page>.webp`；
-- 派生 480 / 960 / 1600 / 2400（不超过原宽）WebP 与 LQIP，多图自动 ZIP；
-- 上一轮 61–76 号中，70 号曾因并发抓取写入了错误图片，本轮已重新下载并替换，见 `public/media/70/`；
-- **多图页修复**：Pixiv 的 `img-original` 对 p1 / p2 有时会回落到 p0，导致多图作品出现相同页面。本轮对 16 件多图作品（63、64、72、73、87、89、90、95、105、109、168、170、173、175、177、204）的后续页面改用 `img-master`（1200px）重新下载，重新生成派生图、ZIP，并在测试中加入“多图每页哈希必须不同”的回归检查；
-- 新批次 90 件中 77 件单页、8 件 2 页、5 件 3 页，共 108 张新增图像；90 件全部入库。
+## 6. 写入的数据
 
-## 6. 已知限制
+作品 `pixiv` 字段：
 
-- 书签 / 点赞 / 浏览是**抓取时点**的数据，Pixiv 之后仍会变化；`scripts/enrich-pixiv.py` 可重新刷新。
-- `totalIllusts` 为 `/profile/all` 的键数推导值，可能与 Pixiv 个人页显示略有差异。
-- 部分高人气作品带轻度性暗示标签（水着 / 谷間 / 腋 等），已按非 R-18 规则保留，并在筛选报告里记录；如不希望出现，可在元数据中手动移除。
-- 榜单只取各 mode 的第 1 页，因此是“高质量样本”，不是全站完整排名；页面上的排行榜也明确标注为浏览入口而非官方排名。
-- 旧作品（前两轮及更早）缺少实际 Pixiv 数据时，综合榜按标签热度折算；收藏 / 点赞 / 浏览榜不会收录它们。
+| 字段                            | 说明                                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `illustId` / `url`              | 来源与链接                                                                                             |
+| `authorId` / `authorUrl`        | 作者 Pixiv ID 与主页                                                                                   |
+| `bookmarks` / `likes` / `views` | 抓取时点的实际数据（2027-01-02 刷新）                                                                  |
+| `createDate` / `pageCount`      | 发布时间与 Pixiv 页数                                                                                  |
+| `rankingSource`                 | `monthly #…` / `weekly #…` / `daily #…` / `rookie #…`，或 `高人气标签 · 殿堂：<标签>`；无来源为 `null` |
+| `syncedAt`                      | 最近一次刷新日期，作品页显示「数据更新」                                                               |
 
-## 7. 入口
+作者档案（`scripts/source/author-profiles.json`）包含 `pixivUserId` / `pixivUrl` / `bio` / `webpage` / `twitterUrl` / `totalIllusts` / `refreshedAt`，并保留研究时的 `pixivName` / `avatarUrl` 供后续使用；`build-media.py` 只输出界面需要的字段。
+
+## 7. 图片处理
+
+- 新原图统一转 WebP：最长边 ≤3200px、质量 90；单页 `<id>.webp`，多页 `<id>-2.webp` 等；
+- p0 用 `img-original`；p1+ 用 `img-master/..._pN_master1200`，并逐页校验 SHA-256 / 像素哈希，避免 `img-original` 回落成 p0；
+- 派生 480 / 960 / 1600 / 2400（按原宽）WebP、LQIP、主色；多图自动 ZIP；
+- 收集阶段下载失败或重复页会重试并换候选；最终 `collector-summary.json` 记录 errors / failures / alternates。
+
+## 8. 已知限制
+
+- 书签 / 点赞 / 浏览是抓取时点的数据；`scripts/enrich-pixiv.py` 可再次刷新并更新 `syncedAt`。
+- 年榜端点不存在，12 个月榜是代理而非官方年度排名；高人气标签殿堂作品并非 2026 年新作，来源记录已区分。
+- 匿名详情偶发软封（200 但 `error=true`）；脚本有 canary、退避与重试，最终以 ready 校验为准。
+- 违禁标签使用保守的子串匹配，曾误伤 `ロンググローブ`、`ゴスロリ` 等含敏感子串的标签（相关候选未进入 72 幅交付）；后续复用脚本时建议改为整词匹配。
+- 5、55 的 Pixiv 页面已失效、56 无法匹配；它们保持无来源，不显示虚假链接或数据。
+- 3 幅 review 旧作的旧归档只有首图；页面仍显示旧归档图像数量，不自动下载 Pixiv 新页。
+- `totalIllusts` 只统计插画，不含漫画 / 小说；Pixiv 隐藏 / 删除作品会导致数值小于历史。
+
+## 9. 入口
 
 - [Pixiv 日榜](https://www.pixiv.net/ranking.php?mode=daily&content=illust)
 - [Pixiv 周榜](https://www.pixiv.net/ranking.php?mode=weekly&content=illust)
 - [Pixiv 月榜](https://www.pixiv.net/ranking.php?mode=monthly&content=illust)
+- [Pixiv 新人榜](https://www.pixiv.net/ranking.php?mode=rookie&content=illust)
 - [Arcaea Wiki · VIIM](https://wiki.arcaea.cn/index.php?title=VIIM)

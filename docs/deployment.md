@@ -60,6 +60,8 @@ dist/
 
 `postbuild.mjs` 会验证所有响应式文件、原图与 ZIP 都存在，缺失会让构建失败，避免线上出现空图。它同时复制 404 fallback、写入禁止抓取的 robots，并删除构建目录里可能残留的 sitemap。
 
+CI **不运行** Pixiv 收集、作者抓取或 Python 图片管线：这些都需要本地代理与 Python / Pillow。内容更新要在本地跑完 `collect-round4.py` → `import-round4.py` → `build-media.py`，把原图、派生图、`src/data/*.json` 与来源记录一并提交后，CI 只负责 lint / 测试 / Vite 构建与部署。
+
 ## 5. 缓存
 
 - `assets/` 带内容 hash，可长期缓存（GitHub Pages 默认行为）。
@@ -79,7 +81,7 @@ dist/
 | 深层路由 404     | 缺少 `404.html` 或 Pages Source 不是 Actions | 检查 postbuild 与 Pages 设置               |
 | 页面空白         | JS 资源 404 / base 配置错误                  | 查看 Network，确认 `VITE_BASE`             |
 | 图片 404         | media 未提交 / postbuild 未通过              | 运行 `npm run build` 看校验                |
-| 部署很慢         | 403 MB 站点 artifact                         | 正常；可考虑把原图移到对象存储             |
+| 部署很慢         | 521 MB 站点 artifact                         | 正常；可考虑把原图移到对象存储             |
 | OG 图不更新      | 社交平台缓存                                 | 换文件名或等待抓取缓存过期                 |
 | 下载文件名乱码   | 浏览器对 `download` 的处理                   | 使用 ASCII fallback 或 ZIP                 |
 | Actions 权限错误 | Pages 权限 / environment 未配置              | 检查 workflow `permissions` 与 environment |

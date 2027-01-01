@@ -36,9 +36,12 @@
       "authorId": "25782197",
       "authorUrl": "https://www.pixiv.net/users/25782197",
       "bookmarks": 2900,
+      "likes": 1800,
       "views": 18000,
       "createDate": "2026-01-01T00:00:00+09:00",
-      "pageCount": 1
+      "pageCount": 1,
+      "rankingSource": "monthly #12 (2026-08)",
+      "syncedAt": "2027-01-02"
     }
   }
 ]
@@ -46,18 +49,20 @@
 
 字段说明：
 
-| 字段             | 说明                                                                  |
-| ---------------- | --------------------------------------------------------------------- |
-| `id`             | 唯一整数，决定作品 URL `/works/<id>` 与收录顺序                       |
-| `name`           | 标题；`?`、`…undefined` 会在生成时归一为「无题」/「未命名」           |
-| `href`           | 原图相对路径；脚本只取文件名，在 `public/media/<id>/` 查找            |
-| `thumbnailsHref` | 旧字段，保留兼容，不参与生成                                          |
-| `category`       | 系列名，决定系列页与筛选                                              |
-| `author`         | 作者名，决定作者页与署名                                              |
-| `label`          | 标签数组；空串与 `*` 会被清理，保留顺序                               |
-| `pixiv`          | 可选：Pixiv 作品 ID、来源 URL、作者主页、书签 / 点赞 / 浏览、入榜记录 |
+| 字段             | 说明                                                                            |
+| ---------------- | ------------------------------------------------------------------------------- |
+| `id`             | 唯一整数，决定作品 URL `/works/<id>` 与收录顺序                                 |
+| `name`           | 标题；`?`、`…undefined` 会在生成时归一为「无题」/「未命名」                     |
+| `href`           | 原图相对路径；脚本只取文件名，在 `public/media/<id>/` 查找                      |
+| `thumbnailsHref` | 旧字段，保留兼容，不参与生成                                                    |
+| `category`       | 系列名，决定系列页与筛选                                                        |
+| `author`         | 作者名，决定作者页与署名                                                        |
+| `label`          | 标签数组；空串与 `*` 会被清理，保留顺序                                         |
+| `pixiv`          | 可选：Pixiv 作品 ID、来源 URL、作者主页、书签 / 点赞 / 浏览、来源记录与同步日期 |
 
-`pixiv` 字段会在生成时写入 `artworks.json`，并参与排行榜与综合热度（实际书签、点赞、浏览；旧作品使用标签推算）。作者资料（简介、主页、Twitter、Pixiv 作品总数）放在 `scripts/source/author-profiles.json`，按作者名合并进 `authors.json`。
+`pixiv` 字段会在生成时写入 `artworks.json`，并参与排行榜与综合热度（实际书签、点赞、浏览；仅 3 幅无来源旧作继续使用标签推算）。`rankingSource` 中的 `tag <标签> popular (permanent|recent)` 会在生成时转成「高人气标签 · 殿堂 / 近期：<标签>」，`monthly/weekly/daily/rookie` 保持原样。`syncedAt` 是最近一次刷新日期，作品页显示为「数据更新」。
+
+作者资料（简介、主页、Twitter、Pixiv 插画数、`refreshedAt`）放在 `scripts/source/author-profiles.json`，按作者名合并进 `authors.json`；`refreshedAt` 输出为 `profileUpdatedAt`。`totalIllusts` 是 `/profile/all` 中 `illusts` 的键数，不含漫画与小说（UI 写作「Pixiv 插画」）。
 
 ## 3. 图片命名
 
@@ -99,8 +104,20 @@ python scripts/build-media.py --force
 
 ### 从 Pixiv 补充作品
 
-1. 先用作者名 / 标题在 Pixiv 找到作者主页，把 `作者名 -> pixivUserId / pixivUrl` 写入 `scripts/source/pixiv-authors.json`；
-2. 下载原图到 `public/media/<id>/`，在 `artworks.meta.json` 追加条目，填写 `pixiv` 字段（含 `bookmarks` / `likes` / `views` / `rankingSource`）；
+**批量收集（第四轮推荐）**：
+
+```bash
+python scripts/collect-round4.py --hours 2   # 写 round4-work/batches、media、authors-staged
+python scripts/import-round4.py              # 幂等导入批次、复制原图、合并作者资料
+python scripts/build-media.py                # 生成派生图与 src/data
+```
+
+`collect-round4.py` 只写 `round4-work/`，不会改仓库；`import-round4.py` 按 `id` 与 `illustId` 去重，跳过不完整条目。批次文件与 `status.json` 用于断点续跑；最终 `collector-summary.json` 记录来源、年份、书签 / 点赞分布与经典作品明细。
+
+**手工补充**：
+
+1. 先用作者名 / 标题在 Pixiv 找到作者主页，把 `作者名 -> pixivUserId / pixivUrl` 写入 `scripts/source/pixiv-authors.json`（或直接写入 `author-profiles.json`）；
+2. 下载原图到 `public/media/<id>/`，在 `artworks.meta.json` 追加条目，填写 `pixiv` 字段（含 `bookmarks` / `likes` / `views` / `rankingSource` / `syncedAt`）；
 3. 运行：
 
 ```bash
@@ -108,7 +125,7 @@ python scripts/compress-new-originals.py
 python scripts/build-media.py
 ```
 
-`compress-new-originals.py` 只处理 id >= 61 的新导入文件，不会改写旧归档；`build-media.py` 会为多图作品自动生成 ZIP。
+`compress-new-originals.py` 只处理 id >= 61 的新导入文件，不会改写旧归档；`build-media.py` 会为多图作品自动生成 ZIP。`collect-round4.py` 在下载时已经转好 WebP，因此批量路径不需要再运行压缩脚本。
 
 ### 刷新 Pixiv 数据与作者资料
 
@@ -117,9 +134,20 @@ python scripts/enrich-pixiv.py
 ```
 
 - 遍历 `artworks.meta.json` 中带 `pixiv.illustId` 的作品，刷新实际书签、点赞、浏览、发布日期与页数；
+- 同时写入 `syncedAt`（当天日期）；请求失败时保留旧值，不清空；
 - 该脚本通过 Clash 的本地代理 `http://127.0.0.1:7890` 访问 Pixiv，需要先运行 Clash；
-- 作者资料通过 `/ajax/user/{uid}?full=1` 与 `/ajax/user/{uid}/profile/all` 获取，合并写入 `scripts/source/author-profiles.json`；
+- 作者资料通过 `/ajax/user/{uid}?full=1` 与 `/ajax/user/{uid}/profile/all` 获取；第四轮刷新结果在 `scripts/source/author-profiles.json`（含 `refreshedAt`），不依赖 `enrich-pixiv.py` 更新作者；
 - `totalIllusts` 是 `/profile/all` 返回的插画 ID 数，Pixiv Web 端没有直接字段。
+
+### 旧作品来源回填
+
+```bash
+python scripts/merge-legacy-pixiv.py
+```
+
+- 读取 `round4-work/legacy-matches.json`（由图像级核验产出），只把可用的 high 与 3 幅页数备注项写入 `artworks.meta.json`（跳过页面失效的 5、55）；
+- 跳过 Pixiv 页面已失效的 5、55 与无法匹配的 56；不替换旧图，只补元数据；
+- 写入 `scripts/source/pixiv-legacy-matches.json` 作为可复查证据（含相似度、方法、跳过原因）。
 
 ### 手工新增
 
@@ -144,12 +172,12 @@ python scripts/enrich-pixiv.py
 
 ## 7. 热度值
 
-热度从标签中的数字推算：
+有实际 Pixiv 数据的作品以 `pixiv.bookmarks` 为准；没有来源数据的 3 幅旧作继续从标签数字推算：
 
 - 匹配 `1000收藏`、`5000users入り`、`10000+ bookmarks` 等；
 - 取标签中 100–500000 的最大数字；
-- 没有相关标签的作品不进入排行榜；
-- 页面注明“根据 Pixiv 收藏标签推算，仅供浏览参考”。
+- 没有相关标签且没有实际数据的作品不进入排行榜；
+- 榜单页面注明数据来自 Pixiv 实际书签 / 点赞 / 浏览；综合榜对无实际数据项使用标签折算。
 
 ## 8. 系列与作者索引
 

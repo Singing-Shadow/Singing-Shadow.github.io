@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Check, Palette } from '@lucide/vue'
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 
 import {
   THEME_DESCRIPTIONS,
@@ -13,6 +14,7 @@ import {
 } from '@/composables/useTheme'
 
 const { preference, setTheme } = useTheme()
+const route = useRoute()
 const root = ref<HTMLElement | null>(null)
 const open = ref(false)
 
@@ -45,6 +47,13 @@ onBeforeUnmount(() => {
   document.removeEventListener('pointerdown', onDocumentPointerDown)
   document.removeEventListener('keydown', onDocumentKeydown)
 })
+
+watch(
+  () => route?.fullPath,
+  () => {
+    open.value = false
+  },
+)
 </script>
 
 <template>
@@ -265,8 +274,28 @@ onBeforeUnmount(() => {
 
 @media (max-width: 640px) {
   .theme-menu {
-    right: -48px;
-    width: 248px;
+    position: fixed;
+    top: calc(var(--header-height) + 6px);
+    right: max(12px, env(safe-area-inset-right));
+    left: max(12px, env(safe-area-inset-left));
+    z-index: 95;
+    width: auto;
+    max-height: calc(100dvh - var(--header-height) - 24px);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overscroll-behavior: contain;
+  }
+
+  .theme-menu__option {
+    min-height: 48px;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 900px) {
+  .theme-switcher {
+    width: 44px;
+    height: 44px;
   }
 }
 </style>

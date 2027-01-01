@@ -1,13 +1,20 @@
 <script setup lang="ts">
-import { ArrowUpRight, Code2 } from '@lucide/vue'
+import { ArrowUpRight, Code2, Keyboard } from '@lucide/vue'
 import { RouterLink } from 'vue-router'
 
 import BrandLogo from '@/components/BrandLogo.vue'
+import { useShortcutHelp } from '@/composables/useShortcutHelp'
 import { series, stats } from '@/data/catalog'
 import { SITE } from '@/data/site'
 
 const year = new Date().getFullYear()
 const topSeries = series.slice(0, 5)
+
+const shortcutHelp = useShortcutHelp()
+
+function openShortcutHelp(event: MouseEvent): void {
+  shortcutHelp.open(event.currentTarget instanceof HTMLElement ? event.currentTarget : null)
+}
 </script>
 
 <template>
@@ -26,6 +33,17 @@ const topSeries = series.slice(0, 5)
           <a :href="SITE.pixiv" target="_blank" rel="noopener noreferrer">Pixiv</a>
           <a :href="SITE.arcaeaWiki" target="_blank" rel="noopener noreferrer">Arcaea Wiki</a>
         </div>
+        <button
+          type="button"
+          class="site-footer__shortcut"
+          aria-haspopup="dialog"
+          title="查看全部快捷键与触控手势"
+          @click="openShortcutHelp"
+        >
+          <Keyboard :size="16" aria-hidden="true" />
+          <span>快捷键与手势</span>
+          <kbd aria-hidden="true">?</kbd>
+        </button>
       </div>
 
       <div class="site-footer__columns">
@@ -129,6 +147,55 @@ const topSeries = series.slice(0, 5)
   color: var(--brand-ink);
 }
 
+.site-footer__shortcut {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px 8px 11px;
+  margin-top: 22px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-xs);
+  transition:
+    color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.site-footer__shortcut:hover {
+  color: var(--brand-ink);
+  background: var(--brand-softer);
+  border-color: color-mix(in srgb, var(--brand) 24%, var(--line));
+  transform: translateY(-1px);
+}
+
+.site-footer__shortcut kbd {
+  display: inline-grid;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--brand-ink);
+  background: var(--brand-soft);
+  border: 1px solid color-mix(in srgb, var(--brand) 18%, var(--line));
+  border-radius: 6px;
+  place-items: center;
+}
+
+@media (pointer: coarse) {
+  .site-footer__shortcut kbd {
+    display: none;
+  }
+}
+
 .site-footer__columns {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -193,6 +260,14 @@ const topSeries = series.slice(0, 5)
   text-decoration: underline;
   text-decoration-color: var(--line-strong);
   text-underline-offset: 3px;
+}
+
+/* Keep the footer's last row and the shortcut button clear of the fixed mobile
+   tab bar (≈64px + safe area) that the shell mounts on small screens. */
+@media (max-width: 900px) {
+  .site-footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
 }
 
 @media (max-width: 860px) {

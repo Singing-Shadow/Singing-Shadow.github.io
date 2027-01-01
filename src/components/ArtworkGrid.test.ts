@@ -41,7 +41,7 @@ describe('ArtworkRow', () => {
     })
     expect(wrapper.get('.artwork-row__rank').text()).toBe('01')
     expect(wrapper.find('.artwork-row__tags').exists()).toBe(false)
-    expect(wrapper.text()).toContain('4 万')
+    expect(wrapper.text()).toContain('4.9 万')
   })
 
   it('renders tags in the normal list layout', async () => {

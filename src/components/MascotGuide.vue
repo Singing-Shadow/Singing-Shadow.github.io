@@ -21,11 +21,12 @@ const open = ref(false)
 
 const TIPS: Record<string, Tip> = {
   home: {
-    message: '今天想从哪里开始？让我替你抽一幅，或者直接去画廊慢慢翻。',
+    message:
+      '今天想从哪里开始？让我替你抽一幅，或者直接去画廊慢慢翻。按 ? 可以看全部快捷键与手势。',
     secondary: { label: '打开搜索', action: 'search' },
   },
   gallery: {
-    message: '图太多挑花眼？按 / 直接搜；按 Ctrl K 还能全局搜作者和标签。',
+    message: '图太多挑花眼？按 / 直接搜，或 Ctrl K 全局搜作者和标签；手机上可以左右滑筛选条。',
     secondary: { label: '去排行榜', to: '/ranking' },
   },
   ranking: {
@@ -37,7 +38,7 @@ const TIPS: Record<string, Tip> = {
     secondary: { label: '去画廊', to: '/gallery' },
   },
   work: {
-    message: '按 ← → 可以换一幅；想找同作者，点上面的作者卡片。',
+    message: '按 ← → 可以换图或换作品；大图里双击或捏合放大，左右滑动切图、下滑关闭。',
     secondary: { label: '打开搜索', action: 'search' },
   },
   author: {
@@ -309,7 +310,6 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onDocumentKeydown)
 
 @media (max-width: 560px) {
   .mascot-guide {
-    bottom: max(14px, env(safe-area-inset-bottom));
     left: max(12px, env(safe-area-inset-left));
   }
 
@@ -323,6 +323,51 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onDocumentKeydown)
 
   .mascot-guide__panel {
     margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 900px) {
+  .mascot-guide {
+    bottom: calc(var(--tabbar-clearance, 0px) + 12px + env(safe-area-inset-bottom));
+    left: max(14px, env(safe-area-inset-left));
+  }
+
+  .mascot-guide__trigger {
+    min-height: 48px;
+    padding: 4px 12px 4px 4px;
+  }
+
+  .mascot-guide__trigger img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .mascot-guide__panel {
+    width: min(346px, calc(100vw - 28px - env(safe-area-inset-left)));
+    max-height: calc(100dvh - var(--tabbar-clearance, 0px) - 128px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mascot-guide__close {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 560px) {
+  .mascot-guide__trigger {
+    padding: 4px;
+  }
+
+  .mascot-guide__trigger-label {
+    display: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 620px) {
+  .mascot-guide__panel {
+    max-height: calc(100dvh - var(--tabbar-clearance, 0px) - 96px);
   }
 }
 

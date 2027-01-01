@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Check, Type } from '@lucide/vue'
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 
 import {
   FONT_OPTIONS,
@@ -11,6 +12,7 @@ import {
 } from '@/composables/useFont'
 
 const { uiFont, displayFont, activePreset, setUiFont, setDisplayFont, applyPreset } = useFont()
+const route = useRoute()
 const root = ref<HTMLElement | null>(null)
 const open = ref(false)
 
@@ -54,6 +56,13 @@ onBeforeUnmount(() => {
   document.removeEventListener('pointerdown', onDocumentPointerDown)
   document.removeEventListener('keydown', onDocumentKeydown)
 })
+
+watch(
+  () => route?.fullPath,
+  () => {
+    open.value = false
+  },
+)
 </script>
 
 <template>
@@ -360,8 +369,32 @@ onBeforeUnmount(() => {
 
 @media (max-width: 640px) {
   .font-menu {
-    right: -86px;
-    width: min(320px, calc(100vw - 24px));
+    position: fixed;
+    top: calc(var(--header-height) + 6px);
+    right: max(12px, env(safe-area-inset-right));
+    left: max(12px, env(safe-area-inset-left));
+    z-index: 95;
+    width: auto;
+    max-height: calc(100dvh - var(--header-height) - 24px);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overscroll-behavior: contain;
+  }
+
+  .font-menu__preset {
+    min-height: 36px;
+    padding: 6px 12px;
+  }
+
+  .font-menu__option {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 900px) {
+  .font-switcher {
+    width: 44px;
+    height: 44px;
   }
 }
 </style>

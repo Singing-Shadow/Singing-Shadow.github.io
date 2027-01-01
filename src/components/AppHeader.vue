@@ -1,20 +1,20 @@
 <script setup lang="ts">
-import { Heart, Menu, Search, X } from '@lucide/vue'
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
+import { Heart, Search } from '@lucide/vue'
+import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
 
 import BrandLogo from '@/components/BrandLogo.vue'
 import FontSwitcher from '@/components/FontSwitcher.vue'
+import MobileTabBar from '@/components/MobileTabBar.vue'
 import ThemeSwitcher from '@/components/ThemeSwitcher.vue'
-import { useBodyScrollLock } from '@/composables/useBodyScrollLock'
 import { useFavorites } from '@/composables/useFavorites'
 import { useSearchPalette } from '@/composables/useSearchPalette'
-import { stats } from '@/data/catalog'
 
-const route = useRoute()
 const favorites = useFavorites()
 const search = useSearchPalette()
-const menuOpen = ref(false)
+const searchKeyHint = computed(() =>
+  typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K',
+)
 
 const navItems = [
   { to: '/gallery', label: '画廊' },
@@ -22,29 +22,6 @@ const navItems = [
   { to: '/catalog', label: '总目录' },
   { to: '/about', label: '关于' },
 ]
-
-useBodyScrollLock(menuOpen)
-
-function closeMenu(): void {
-  menuOpen.value = false
-}
-
-function openMobileSearch(): void {
-  search.open()
-  closeMenu()
-}
-
-function onKeydown(event: KeyboardEvent): void {
-  if (event.key === 'Escape') closeMenu()
-}
-
-watch(
-  () => route.fullPath,
-  () => closeMenu(),
-)
-
-onMounted(() => document.addEventListener('keydown', onKeydown))
-onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
@@ -75,7 +52,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
         >
           <Search :size="17" :stroke-width="2" aria-hidden="true" />
           <span class="search-trigger__text">搜索作品、作者、标签</span>
-          <kbd class="search-trigger__kbd">Ctrl K</kbd>
+          <kbd class="search-trigger__kbd">{{ searchKeyHint }}</kbd>
         </button>
 
         <RouterLink to="/favorites" class="header-favorite" aria-label="打开收藏夹" title="收藏夹">
@@ -87,54 +64,10 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 
         <FontSwitcher />
         <ThemeSwitcher />
-
-        <button
-          type="button"
-          class="menu-toggle"
-          :aria-expanded="menuOpen"
-          aria-controls="mobile-menu"
-          aria-label="打开菜单"
-          @click="menuOpen = !menuOpen"
-        >
-          <X v-if="menuOpen" :size="20" aria-hidden="true" />
-          <Menu v-else :size="20" aria-hidden="true" />
-        </button>
       </div>
     </div>
-
-    <Transition name="drawer">
-      <div v-if="menuOpen" id="mobile-menu" class="mobile-menu" aria-label="移动端导航">
-        <button
-          type="button"
-          class="mobile-menu__search"
-          aria-label="搜索作品、作者与标签"
-          @click="openMobileSearch"
-        >
-          <Search :size="18" aria-hidden="true" />
-          搜索作品、作者、标签
-        </button>
-        <nav class="mobile-menu__nav" aria-label="移动端主导航">
-          <RouterLink
-            v-for="item in navItems"
-            :key="item.to"
-            :to="item.to"
-            class="mobile-menu__link"
-          >
-            {{ item.label }}
-          </RouterLink>
-          <RouterLink to="/favorites" class="mobile-menu__link">
-            收藏
-            <span v-if="favorites.count.value > 0" class="mobile-menu__badge">
-              {{ favorites.count.value }}
-            </span>
-          </RouterLink>
-        </nav>
-        <p class="mobile-menu__note">
-          {{ stats.artworks }} 幅插画 · {{ stats.series }} 个系列 · {{ stats.authors }} 位作者
-        </p>
-      </div>
-    </Transition>
   </header>
+  <MobileTabBar />
 </template>
 
 <style scoped>
@@ -306,36 +239,6 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
   place-items: center;
 }
 
-.menu-toggle {
-  display: none;
-  width: 40px;
-  height: 40px;
-  color: var(--ink-2);
-  border-radius: var(--radius-full);
-  place-items: center;
-}
-
-.menu-toggle:hover {
-  background: var(--bg-subtle);
-}
-
-.mobile-menu {
-  display: none;
-}
-
-.drawer-enter-active,
-.drawer-leave-active {
-  transition:
-    opacity 0.2s var(--ease),
-    transform 0.25s var(--ease);
-}
-
-.drawer-enter-from,
-.drawer-leave-to {
-  opacity: 0;
-  transform: translateY(-8px);
-}
-
 @media (max-width: 1080px) {
   .search-trigger {
     min-width: 40px;
@@ -356,66 +259,14 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
     display: none;
   }
 
-  .menu-toggle {
-    display: grid;
+  .site-header__inner {
+    gap: 12px;
   }
 
-  .mobile-menu {
-    display: block;
-    padding: 16px var(--gutter) 28px;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
-    box-shadow: var(--shadow-md);
-  }
-
-  .mobile-menu__search {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    width: 100%;
-    height: 46px;
-    padding: 0 16px;
-    font-size: 0.88rem;
-    color: var(--muted);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-  }
-
-  .mobile-menu__nav {
-    display: flex;
-    flex-direction: column;
-    margin-top: 18px;
-  }
-
-  .mobile-menu__link {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    padding: 14px 4px;
-    font-family: var(--font-display);
-    font-size: 1.7rem;
-    color: var(--ink);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .mobile-menu__badge {
-    display: grid;
-    min-width: 22px;
-    height: 22px;
-    padding: 0 6px;
-    font-family: var(--font-ui);
-    font-size: 0.68rem;
-    color: var(--rose-strong);
-    background: var(--rose-soft);
-    border-radius: var(--radius-full);
-    place-items: center;
-  }
-
-  .mobile-menu__note {
-    margin-top: 18px;
-    font-size: 0.74rem;
-    color: var(--faint);
+  .search-trigger,
+  .header-favorite {
+    width: 44px;
+    height: 44px;
   }
 }
 
@@ -426,6 +277,10 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 
   .site-header__inner {
     gap: 12px;
+  }
+
+  .site-header__actions {
+    gap: 2px;
   }
 }
 </style>

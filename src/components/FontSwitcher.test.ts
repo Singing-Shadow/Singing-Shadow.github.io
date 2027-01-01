@@ -1,15 +1,16 @@
-import { mount } from '@vue/test-utils'
+import { flushPromises } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import FontSwitcher from '@/components/FontSwitcher.vue'
 import { resetFontsForTests, useFont } from '@/composables/useFont'
+import { mountWithRouter } from '@/test/router'
 
 describe('FontSwitcher', () => {
   beforeEach(() => resetFontsForTests())
 
   it('opens a menu with presets and both font roles', async () => {
-    const wrapper = mount(FontSwitcher, { attachTo: document.body })
+    const { wrapper } = await mountWithRouter(FontSwitcher)
     await wrapper.get('.font-switcher').trigger('click')
     expect(wrapper.findAll('.font-menu__preset')).toHaveLength(6)
     expect(wrapper.findAll('.font-menu__option')).toHaveLength(12)
@@ -18,7 +19,7 @@ describe('FontSwitcher', () => {
   })
 
   it('switches heading and body fonts independently', async () => {
-    const wrapper = mount(FontSwitcher, { attachTo: document.body })
+    const { wrapper } = await mountWithRouter(FontSwitcher)
     await wrapper.get('.font-switcher').trigger('click')
     const options = wrapper.findAll('.font-menu__option')
     const displaySerif = options.find(
@@ -34,7 +35,7 @@ describe('FontSwitcher', () => {
   })
 
   it('applies a preset and closes the menu', async () => {
-    const wrapper = mount(FontSwitcher, { attachTo: document.body })
+    const { wrapper } = await mountWithRouter(FontSwitcher)
     await wrapper.get('.font-switcher').trigger('click')
     const preset = wrapper
       .findAll('.font-menu__preset')
@@ -47,11 +48,20 @@ describe('FontSwitcher', () => {
   })
 
   it('closes with Escape and restores focus to the trigger', async () => {
-    const wrapper = mount(FontSwitcher, { attachTo: document.body })
+    const { wrapper } = await mountWithRouter(FontSwitcher)
     await wrapper.get('.font-switcher').trigger('click')
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
     await nextTick()
     expect(wrapper.find('.font-menu').exists()).toBe(false)
     expect(document.activeElement).toBe(wrapper.get('.font-switcher').element)
+  })
+
+  it('closes when the route changes', async () => {
+    const { wrapper, router } = await mountWithRouter(FontSwitcher, { route: '/' })
+    await wrapper.get('.font-switcher').trigger('click')
+    expect(wrapper.find('.font-menu').exists()).toBe(true)
+    await router.push('/gallery')
+    await flushPromises()
+    expect(wrapper.find('.font-menu').exists()).toBe(false)
   })
 })
